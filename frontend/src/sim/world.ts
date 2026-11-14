@@ -722,8 +722,10 @@ export class PhysicsWorld {
   /**
    * Execute a joint-space path. It is timed so that no joint exceeds `speed` x its velocity / acceleration limit,
    * then tracked by the joint servos. Resolves when the arm has settled on the goal (or was stopped).
+   * `minDuration` (s) stretches the move for a slow approach; `shouldAbort` is checked every step, so it can
+   * also serve as the stop condition of a guarded move (the joints then brake to rest).
    */
-  followPath(path: number[][], opts: { speed?: number; shouldAbort?: () => boolean } = {}): Promise<TrajectoryResult> {
+  followPath(path: number[][], opts: { speed?: number; minDuration?: number; shouldAbort?: () => boolean } = {}): Promise<TrajectoryResult> {
     if (this.traj) this.endTrajectory(false);
     const speed = Math.max(0.05, Math.min(1, opts.speed ?? 0.5));
     const full = [this.q.slice(), ...path.slice(1).map((p) => p.slice(0, 6))]; // start from where the arm really is
@@ -741,7 +743,7 @@ export class PhysicsWorld {
       prev = cur;
     }
     // s(t) = (1 - cos(pi t / T)) / 2: peak ds/dt = pi / 2T, peak d2s/dt2 = pi^2 / 2T^2
-    const T = Math.max((Math.PI / 2) * tv, Math.sqrt((Math.PI * Math.PI * ta) / 2), 0.12);
+    const T = Math.max((Math.PI / 2) * tv, Math.sqrt((Math.PI * Math.PI * ta) / 2), 0.12, opts.minDuration ?? 0);
     return new Promise((resolve) => {
       this.traj = { path: full, T, t: 0, goal: full[full.length - 1].slice(), prevRef: this.q.slice(), peakError: 0, peakTorqueRatio: 0, saturatedSteps: [0, 0, 0, 0, 0, 0], shouldAbort: opts.shouldAbort, resolve };
     });

@@ -28,6 +28,17 @@ def generate_launch_description() -> LaunchDescription:
         semantic = {"robot_description_semantic": f.read()}
 
     moveit = {
+        # planning only: no controllers are configured, so do not create the trajectory execution manager (it needs a
+        # moveit_controller_manager plugin and aborts move_group when none is set)
+        "allow_trajectory_execution": False,
+        "moveit_manage_controllers": False,
+        "publish_robot_description_semantic": True,
+        "planning_scene_monitor": {
+            "publish_planning_scene": True,
+            "publish_geometry_updates": True,
+            "publish_state_updates": True,
+            "publish_transforms_updates": True,
+        },
         "robot_description_kinematics": {
             "arm": {
                 "kinematics_solver": "kdl_kinematics_plugin/KDLKinematicsPlugin",
