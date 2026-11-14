@@ -897,6 +897,8 @@ class RosBridgeService {
   }
 
   public init(url: string = 'ws://localhost:9090'): void {
+    // App re-runs this on re-renders; reconnecting mid-task would drop service calls and subscriptions.
+    if (this.ros && this.connected && url === this.wsUrl) return;
     this.wsUrl = url;
     this.connect();
   }
@@ -1523,7 +1525,8 @@ class RosBridgeService {
         nodeName: msg.name || 'ros2_node',
         message: msg.msg || '',
         file: msg.file,
-        line: msg.line
+        line: msg.line,
+        fromRos: true
       });
     });
 
@@ -5399,7 +5402,9 @@ class RosBridgeService {
       });
       topicBus.publish('/tf', 'tf2_msgs/msg/TFMessage', { transforms });
     });
-    this.logListeners.add((log) => topicBus.publish('/rosout', 'rcl_interfaces/msg/Log', log));
+    this.logListeners.add((log) => {
+      if (!log.fromRos) topicBus.publish('/rosout', 'rcl_interfaces/msg/Log', log);
+    });
     this.pipelineListeners.add((data) => topicBus.publish('/nora/orchestrator/state', 'nora_interfaces/msg/PipelineState', data));
     this.perceptionListeners.add((evt) => topicBus.publish('/nora/perception/scan', 'nora_interfaces/msg/PerceptionScan', evt));
   }

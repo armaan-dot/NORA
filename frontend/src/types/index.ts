@@ -43,6 +43,8 @@ export interface RosLog {
   message: string;
   file?: string;
   line?: number;
+  /** Received from ROS /rosout: shown in the UI but not published back to ROS. */
+  fromRos?: boolean;
 }
 
 export interface JointState {
