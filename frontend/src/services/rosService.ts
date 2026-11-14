@@ -3537,8 +3537,10 @@ class RosBridgeService {
         const sideDest = pred.target_location === 'left' || pred.target_location === 'right' ? pred.target_location : null;
         if (sideDest) return { ...base, action: 'place', target_object: target.id, target_location: sideDest, parameters: params };
         if (pred.action === 'pick') {
+          // A need with no object named ("I am thirsty", "I am bored"): the robot chose the object, so it is for the user.
           const handover =
             pred.target_location === 'user' ||
+            pred.target_object === null ||
             /\b(give|hand|pass|bring|fetch|serve|get me)\b/.test(lower);
           return handover
             ? { ...base, action: 'deliver_to_user', target_object: target.id, target_location: 'user', parameters: { ...params, activity_context: text } }
