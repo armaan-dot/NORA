@@ -17,6 +17,7 @@ import time
 
 import rclpy
 from geometry_msgs.msg import PoseStamped, TransformStamped
+from rclpy.duration import Duration
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from rclpy.time import Time
@@ -73,6 +74,12 @@ class WorldModelNode(Node):
     # -- inputs ------------------------------------------------------------
 
     def _on_detections(self, msg: Detection3DArray) -> None:
+        # Use the capture time, not arrival time: TF is looked up at the moment the
+        # frame was taken, and the scene graph is told how old the observation is.
+        # A zero stamp (publisher didn't set one) falls back to latest TF, age 0.
+        captured = Time.from_msg(msg.header.stamp)
+        stamped = captured.nanoseconds > 0
+        age = max(0.0, (self.get_clock().now() - captured).nanoseconds / 1e9) if stamped else 0.0
         detections = []
         for det in msg.detections:
             hyp = det.results[0] if det.results else None
@@ -83,7 +90,10 @@ class WorldModelNode(Node):
             if pose.header.frame_id != self._world_frame:
                 try:
                     tf = self._tf_buffer.lookup_transform(
-                        self._world_frame, pose.header.frame_id, Time()
+                        self._world_frame,
+                        pose.header.frame_id,
+                        captured if stamped else Time(),
+                        timeout=Duration(seconds=0.1),
                     )
                 except TransformException as exc:
                     # An untransformable frame says nothing about what is visible.
@@ -100,7 +110,7 @@ class WorldModelNode(Node):
                 "orientation": [rot.x, rot.y, rot.z, rot.w],
                 "score": hyp.hypothesis.score if hyp else 1.0,
             })
-        self._graph.observe(detections, self._world_frame, time.time())
+        self._graph.observe(detections, self._world_frame, time.time() - age)
         self._publish()
 
     def _ee_pose(self):
