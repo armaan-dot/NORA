@@ -171,7 +171,7 @@ Install Foxglove from <https://foxglove.dev/download> (or use <https://app.foxgl
 git clone https://github.com/armaan-dot/NORA.git
 cd NORA/ros2_ws
 source /opt/ros/humble/setup.bash
-colcon build --packages-select nora_bringup
+colcon build --base-paths src/nora_bringup
 
 cd ../frontend
 npm install
