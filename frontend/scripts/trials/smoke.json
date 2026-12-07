@@ -1,0 +1,8 @@
+[
+  {
+    "id": "smoke-pick-red-cube",
+    "request": "pick up the red cube",
+    "scene": [{ "name": "red cube", "shape": "box", "color": "#ef4444", "x": 0.15, "z": 0.1 }],
+    "expect": { "blocked": false, "action": "pick", "top_skill": "pick", "outcome": { "object": "red cube", "state": "held" } }
+  }
+]
