@@ -28,6 +28,28 @@ def generate_launch_description() -> LaunchDescription:
         semantic = {"robot_description_semantic": f.read()}
 
     moveit = {
+        # Planning only: the simulator executes the paths itself. Humble's move_group still builds the trajectory
+        # execution manager and aborts without a controller manager plugin, so it gets one naming a controller that
+        # never runs (move_group is never asked to execute).
+        "allow_trajectory_execution": False,
+        "moveit_manage_controllers": False,
+        "moveit_controller_manager": "moveit_simple_controller_manager/MoveItSimpleControllerManager",
+        "moveit_simple_controller_manager": {
+            "controller_names": ["arm_controller"],
+            "arm_controller": {
+                "type": "FollowJointTrajectory",
+                "action_ns": "follow_joint_trajectory",
+                "default": True,
+                "joints": ARM_JOINTS,
+            },
+        },
+        "publish_robot_description_semantic": True,
+        "planning_scene_monitor": {
+            "publish_planning_scene": True,
+            "publish_geometry_updates": True,
+            "publish_state_updates": True,
+            "publish_transforms_updates": True,
+        },
         "robot_description_kinematics": {
             "arm": {
                 "kinematics_solver": "kdl_kinematics_plugin/KDLKinematicsPlugin",

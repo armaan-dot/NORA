@@ -897,6 +897,8 @@ class RosBridgeService {
   }
 
   public init(url: string = 'ws://localhost:9090'): void {
+    // App re-runs this on re-renders; reconnecting mid-task would drop service calls and subscriptions.
+    if (this.ros && this.connected && url === this.wsUrl) return;
     this.wsUrl = url;
     this.connect();
   }
@@ -1523,7 +1525,8 @@ class RosBridgeService {
         nodeName: msg.name || 'ros2_node',
         message: msg.msg || '',
         file: msg.file,
-        line: msg.line
+        line: msg.line,
+        fromRos: true
       });
     });
 
@@ -3534,8 +3537,10 @@ class RosBridgeService {
         const sideDest = pred.target_location === 'left' || pred.target_location === 'right' ? pred.target_location : null;
         if (sideDest) return { ...base, action: 'place', target_object: target.id, target_location: sideDest, parameters: params };
         if (pred.action === 'pick') {
+          // A need with no object named ("I am thirsty", "I am bored"): the robot chose the object, so it is for the user.
           const handover =
             pred.target_location === 'user' ||
+            pred.target_object === null ||
             /\b(give|hand|pass|bring|fetch|serve|get me)\b/.test(lower);
           return handover
             ? { ...base, action: 'deliver_to_user', target_object: target.id, target_location: 'user', parameters: { ...params, activity_context: text } }
@@ -4821,7 +4826,12 @@ class RosBridgeService {
     return q;
   }
 
-  /** Approach from above, then probe down slowly until the held object touches a supporting surface. */
+  /**
+   * Approach from above, then lower in one slow guarded move that stops the moment the held object touches a
+   * supporting surface. (It used to creep down in 0.5 mm moves. Each of those is its own trajectory, at least
+   * 0.12 s long, and cannot start before the next display frame or timer tick, so on a slow or throttled page
+   * the set-down took minutes and looked stuck.)
+   */
   private async placeHeldObject(step: PlanStep, execId: number): Promise<boolean> {
     const held = this.gripHolding;
     if (!held) return false;
@@ -4832,27 +4842,70 @@ class RosBridgeService {
     // Keep the fingertips above the fixture even if the camera's height estimate is wrong.
     const minimumY = Math.max(surface + FINGER_TIP_Z - TCP_OFFSET_Z + 0.001, target.y - 0.03);
     const name = this.known().find((o) => o.id === held.id)?.name ?? held.id;
+    const startY = target.y + 0.008;
+    const descentSpeed = 0.004; // m/s on average; the eased profile peaks at 1.6x this, about what the 0.5 mm moves reached
+    const tcpY = () => tcpPosition(simWorld.jointPositions(), this.robotBasePos).y;
+    const simT0 = simWorld.time, wallT0 = performance.now();
+    // One log line per placement (it also goes out on /rosout): what the sensors read and how long it took.
+    const report = (ok: boolean, why: string) => {
+      const t = simWorld.tactile;
+      const sim = simWorld.time - simT0, wall = (performance.now() - wallT0) / 1000;
+      const rtf = wall > 0 ? sim / wall : 1;
+      this.emitLog({
+        level: ok ? 20 : 30,
+        levelName: ok ? 'INFO' : 'WARN',
+        nodeName: 'nora_gripper',
+        message: `[Placement] ${name}: ${why}. Lowered ${((startY - tcpY()) * 1000).toFixed(1)} mm of the ${((startY - minimumY) * 1000).toFixed(1)} mm allowed; tool point ${((tcpY() - surface) * 1000).toFixed(1)} mm above the surface. Sensors: supported=${t.supported}, pinched=${t.pinched}, slip ${(t.slipSpeed * 1000).toFixed(1)} mm/s, finger gap ${(simWorld.fingerGap * 1000).toFixed(1)} mm. Took ${sim.toFixed(1)} s simulated, ${wall.toFixed(1)} s on the clock (real-time factor ${rtf.toFixed(2)}${rtf < 0.5 ? '; the simulator page is running slowly: is its window hidden or throttled?' : ''}).`
+      });
+    };
     this.emitArmSpeech({ message: `Setting down ${name}.`, subtext: 'Lowering slowly; waiting for surface contact', type: 'info' });
-    if (!await this.moveLinear({ ...target, y: target.y + 0.008 }, null, { execId, abortable: true, label: 'place approach', speed: 0.25, allow: held.id })) return false;
-    for (let y = target.y + 0.008; y >= minimumY - 1e-6; y = Math.max(minimumY, y - 0.0005)) {
-      if (aborted() || this.gripLost()) return false;
+    if (!await this.moveLinear({ ...target, y: startY }, null, { execId, abortable: true, label: 'place approach', speed: 0.25, allow: held.id })) {
+      if (!aborted()) report(false, 'not released, the move to above the set-down point did not complete');
+      return false;
+    }
+    let bottomed = false;
+    // A few passes at most: each one is either the confirmation of a contact or a descent that a contact (or the lowest height) ended.
+    for (let pass = 0; pass < 12; pass++) {
+      if (aborted()) return false;
+      if (this.gripLost()) {
+        report(false, 'not released, it slipped out of the fingers on the way down');
+        return false;
+      }
       if (simWorld.tactile.supported) {
         await simWorld.sleep(0.2);
         if (aborted()) return false;
-        if (simWorld.tactile.supported && simWorld.tactile.pinched && simWorld.tactile.slipSpeed < 0.005) {
-          this.emitLog({ level: 20, levelName: 'INFO', nodeName: 'nora_gripper', message: `[Placement] ${name}: supporting surface contact confirmed before opening the fingers.` });
+        const t = simWorld.tactile;
+        if (t.supported && t.pinched && t.slipSpeed < 0.005) {
+          report(true, 'supporting surface contact confirmed before opening the fingers');
           await this.openGripper();
           if (aborted()) return false;
           this.emitArmSpeech({ message: `Placed ${name}.`, subtext: 'Surface contact confirmed; fingers opened and arm withdrawn', type: 'info' });
           return true;
         }
         // Contact without a stable hold is not permission to open or push farther into the surface.
-        if (simWorld.tactile.supported) return false;
+        if (t.supported) {
+          report(false, t.pinched ? 'not released, it touches a surface but is still sliding in the fingers' : 'not released, it touches a surface but the pads no longer hold it');
+          return false;
+        }
+        continue; // the contact went away again (a brush or a bounce): keep lowering
       }
-      if (y <= minimumY) break;
-      const nextY = Math.max(minimumY, y - 0.0005);
-      if (!await this.moveLinear({ ...target, y: nextY }, null, { execId, abortable: true, label: 'contact descent', speed: 0.1, allow: held.id })) return false;
+      if (bottomed) break;
+      const remaining = tcpY() - minimumY;
+      if (remaining < 0.0003) {
+        bottomed = true;
+        continue;
+      }
+      bottomed = await this.moveLinear({ ...target, y: minimumY }, null, {
+        execId,
+        abortable: true,
+        label: 'contact descent',
+        speed: 0.1,
+        allow: held.id,
+        minDuration: remaining / descentSpeed,
+        stopWhen: () => simWorld.tactile.supported || this.gripLost() // checked every physics step: the arm brakes on first contact
+      });
     }
+    if (!aborted()) report(false, bottomed ? 'not released, no supporting surface was sensed before the fingertips reached their lowest allowed height' : 'not released, the descent kept being interrupted (surface contact coming and going)');
     return false;
   }
 
@@ -5128,11 +5181,16 @@ class RosBridgeService {
   }
 
   /** Hand a joint path to the trajectory controller and wait until the arm has settled on its end (or was stopped). */
-  private async executePath(path: number[][], opts: { execId?: number; abortable: boolean; label: string; speed?: number }): Promise<boolean> {
+  private async executePath(
+    path: number[][],
+    opts: { execId?: number; abortable: boolean; label: string; speed?: number; minDuration?: number; stopWhen?: () => boolean }
+  ): Promise<boolean> {
     const aborted = () =>
       this.isEStopped || (opts.abortable && (this.isCancelled || Boolean(opts.execId && opts.execId !== this.currentExecutionId)));
     if (aborted()) return false;
-    const res = await simWorld.followPath(path, { speed: opts.speed ?? (this.gripHolding ? 0.45 : 0.6), shouldAbort: aborted });
+    // `stopWhen` makes this a guarded move: the arm brakes (and this returns false) as soon as the condition holds.
+    const stop = opts.stopWhen;
+    const res = await simWorld.followPath(path, { speed: opts.speed ?? (this.gripHolding ? 0.45 : 0.6), minDuration: opts.minDuration, shouldAbort: stop ? () => aborted() || stop() : aborted });
     topicBus.publish('/nora/controller/state', 'control_msgs/msg/JointTrajectoryControllerState', {
       label: opts.label,
       completed: res.completed,
@@ -5162,7 +5220,7 @@ class RosBridgeService {
   private async moveLinear(
     to: { x: number; y: number; z: number },
     yaw: number | null,
-    opts: { execId?: number; abortable: boolean; label: string; speed?: number; allow?: string | null }
+    opts: { execId?: number; abortable: boolean; label: string; speed?: number; allow?: string | null; minDuration?: number; stopWhen?: () => boolean }
   ): Promise<boolean> {
     await simWorld.ready;
     const q0 = this.currentJointPositions.slice(0, 6);
@@ -5399,7 +5457,9 @@ class RosBridgeService {
       });
       topicBus.publish('/tf', 'tf2_msgs/msg/TFMessage', { transforms });
     });
-    this.logListeners.add((log) => topicBus.publish('/rosout', 'rcl_interfaces/msg/Log', log));
+    this.logListeners.add((log) => {
+      if (!log.fromRos) topicBus.publish('/rosout', 'rcl_interfaces/msg/Log', log);
+    });
     this.pipelineListeners.add((data) => topicBus.publish('/nora/orchestrator/state', 'nora_interfaces/msg/PipelineState', data));
     this.perceptionListeners.add((evt) => topicBus.publish('/nora/perception/scan', 'nora_interfaces/msg/PerceptionScan', evt));
   }

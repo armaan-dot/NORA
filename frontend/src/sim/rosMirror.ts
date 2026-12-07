@@ -11,7 +11,7 @@ import { topicBus } from './topicBus';
 import { simWorld } from './world';
 import { cameraFeed, type CameraFrame } from './wristCamera';
 import { physicsFor } from './objectPhysics';
-import { MAT, TABLE, toteBoxes } from './physics';
+import { MAT, TABLE, TOTE_GEOM, toteBoxes } from './physics';
 import type { CollisionWorld } from './collision';
 import type { TabletopObject } from '../types';
 
@@ -54,7 +54,7 @@ function fixtures(): { id: string; b: number[]; rgb: number[] }[] {
   return [
     { id: 'table', b: [-TABLE.halfX, TABLE.halfX, top - TABLE.thickness, top, -TABLE.halfZ, TABLE.halfZ], rgb: [0.72, 0.6, 0.45] },
     ...toteBoxes().map(({ name, box: t }, i) => ({ id: `${name}_${i}`, b: [t[0], t[1], top + t[2], top + t[3], t[4], t[5]], rgb: [0.2, 0.35, 0.6] })),
-    { id: 'handover_mat', b: [MAT.x0, MAT.x1, top, top + MAT.top, MAT.z0, MAT.z1], rgb: [0.15, 0.5, 0.35] }
+    { id: 'handover_mat', b: [MAT.x0, MAT.x1, top, top + MAT.top, MAT.z0, MAT.z1], rgb: [0.1, 0.9, 0.5] }
   ];
 }
 
@@ -73,6 +73,11 @@ function sceneMarkers(): Msg[] {
     const b = box(f.b[0], f.b[1], f.b[2], f.b[3], f.b[4], f.b[5]);
     out.push(marker('fixtures', id++, 1, b.c, Q0, b.s, f.rgb));
   }
+  // Name the two places things get put: the mat is only 4 mm thick and easy to miss in the 3D view.
+  const label = (text: string, x: number, y: number, z: number, rgb: number[]) =>
+    out.push(marker('fixture_labels', id++, 9, pos(x, y, z), Q0, { x: 0, y: 0, z: 0.03 }, rgb, { text }));
+  label('Handover mat', (MAT.x0 + MAT.x1) / 2, base.y + 0.02, MAT.z1 + 0.03, [0.3, 1, 0.65]);
+  label('Storage tote', TOTE_GEOM.cx, base.y + TOTE_GEOM.wallH + 0.03, TOTE_GEOM.cz - TOTE_GEOM.size / 2 - 0.03, [0.55, 0.75, 1]);
   const wp = new THREE.Vector3();
   const wq = new THREE.Quaternion();
   const ws = new THREE.Vector3();
