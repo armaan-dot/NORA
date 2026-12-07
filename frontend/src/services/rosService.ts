@@ -26,6 +26,7 @@ import { planWithMoveIt, startRosMirror } from '../sim/rosMirror';
 import type { CameraFrame } from '../sim/wristCamera';
 import { associate, type Perceived } from '../sim/vision';
 import { libraryObject } from '../sim/objectLibrary';
+import { AFFORDANCE_THRESHOLD, isBlockedByAffordance, isLoopIntent, isTargetMissing, isUngroundedAction, scoreAffordances, zeroAffordances } from './affordance';
 
 export { UR5E_GEOMETRY, MAX_TABLE_REACH };
 
@@ -1687,7 +1688,7 @@ class RosBridgeService {
         title: 'Safety Interlock: Explicit Words Blocked',
         reason: 'Cannot process explicit words.',
         score: 0.0,
-        threshold: 0.30,
+        threshold: AFFORDANCE_THRESHOLD,
         type: 'explicit',
         timestamp: Date.now()
       };
@@ -1858,11 +1859,7 @@ class RosBridgeService {
     // SayCan Safety Guardrail: Block immediately ONLY for explicit violations, impossible actions, or guardrail test triggers.
     // Manipulation commands with target objects always execute on-arm camera visual search first!
     if (
-      !topAff ||
-      topAff.combined_score < 0.30 ||
-      intent.action === 'unknown' ||
-      intent.action === 'impossible' ||
-      intent.action === 'guardrail_test'
+      isBlockedByAffordance(topAff, intent.action)
     ) {
       const fallbackAff: AffordanceScore = isMissingObject
         ? {
@@ -1924,7 +1921,7 @@ class RosBridgeService {
         title: guardrailTitle,
         reason: guardrailReason,
         score: topAff ? topAff.combined_score : 0.0,
-        threshold: 0.30,
+        threshold: AFFORDANCE_THRESHOLD,
         timestamp: Date.now()
       };
 
@@ -2417,7 +2414,7 @@ class RosBridgeService {
               title: 'Object Grounding Guardrail',
               reason: `SayCan Perception Guardrail: "${catInfo.defaultName}" (matching category "${catInfo.category}") was not detected by the camera on the tabletop. Please click "+ Place ${catInfo.defaultName} on Tabletop" to place one in the workspace.`,
               score: 0.15,
-              threshold: 0.30,
+              threshold: AFFORDANCE_THRESHOLD,
               targetObject: catInfo.defaultId,
               timestamp: Date.now()
             };
@@ -2534,7 +2531,7 @@ class RosBridgeService {
               title: 'Object Grounding Guardrail',
               reason: `SayCan Perception Guardrail: "${friendlyTarget}" is not visible in camera field-of-view. Please click "+ Add Object" to place one in the workspace.`,
               score: 0.15,
-              threshold: 0.30,
+              threshold: AFFORDANCE_THRESHOLD,
               targetObject: obj || step.targetObject,
               timestamp: Date.now()
             };
@@ -3876,36 +3873,11 @@ class RosBridgeService {
   }
 
   private computeLocalAffordances(intent: Intent): AffordanceScore[] {
-    const candidateSkills = [
-      'deliver_to_user',
-      'search_object',
-      'pick',
-      'place',
-      'move_to_pose',
-      'open_gripper',
-      'close_gripper',
-      'go_home'
-    ];
-
-    if (intent.action === 'unknown' || intent.action === 'impossible' || intent.action === 'guardrail_test' || intent.action === 'explicit_blocked') {
-      return candidateSkills
-        .map((skill) => {
-          return {
-            skill_name: skill,
-            usefulness: 0.0,
-            feasibility: 0.0,
-            combined_score: 0.0,
-            breakdown: { reachability: 0.0, collision_free: 0.0, object_state: 0.0 }
-          };
-        })
-        .sort((a, b) => b.combined_score - a.combined_score);
-    }
+    if (isUngroundedAction(intent.action)) return zeroAffordances();
 
     const isHoldingObject = this.gripHolding !== null;
 
-    const isLoopAction =
-      Boolean(intent.parameters?.is_loop) ||
-      ['clean_table', 'rerack_table', 'loop_task'].includes(intent.action);
+    const isLoopAction = isLoopIntent(intent.action, intent.parameters?.is_loop);
 
     // Dynamic Kinematic Reachability & Tabletop Presence Grounding
     let targetDistFromBase: number | null = null;
@@ -3943,173 +3915,19 @@ class RosBridgeService {
     const isTargetOutOfReach =
       planTarget !== null &&
       !checkReach(planTarget.position.x, Math.max(planTarget.position.y, this.robotBasePos.y + GRASP_MIN_TCP_HEIGHT), planTarget.position.z, this.robotBasePos).reachable;
-    const isTargetMissing = Boolean(
-      targetObjName &&
-      targetObjName !== 'none' &&
-      targetObjName !== 'all_objects' &&
-      targetObjName !== 'all' &&
-      targetObjName !== 'tabletop_workspace' &&
-      !isLoopAction &&
-      intent.action !== 'clean_table' &&
-      !targetExistsOnTable
-    );
+    const targetMissing = isTargetMissing(targetObjName, intent.action, isLoopAction, targetExistsOnTable);
 
     // Real motion check: can the arm reach the pre-grasp pose and descend to the object without hitting anything?
     const approach = planTarget && !isTargetOutOfReach ? this.assessApproach(planTarget) : null;
 
-    const results: AffordanceScore[] = candidateSkills.map((skill) => {
-      let usefulness = 0.15;
-      let reachability = 0.94;
-      let collision_free = 0.96;
-      let object_state = 0.98;
-
-      // Active Perception Grounding: Do not assume precondition failure upfront.
-      // The robot arm always schedules and executes an on-arm camera search first!
-      if (isTargetMissing) {
-        if (skill === 'search_object') {
-          reachability = 0.95;
-          collision_free = 0.98;
-          object_state = 0.95;
-        } else if (['pick', 'deliver_to_user', 'place', 'move_to_pose'].includes(skill)) {
-          reachability = 0.94;
-          collision_free = 0.96;
-          object_state = 0.90;
-        }
-      } else if (targetDistFromBase !== null) {
-        if (isTargetOutOfReach) {
-          if (['pick', 'deliver_to_user', 'place', 'move_to_pose'].includes(skill)) {
-            // IK cannot reach the target (verified through forward kinematics): drop reachability to trigger the SayCan guardrail
-            reachability = 0.05;
-            collision_free = 0.30;
-          }
-        } else {
-          reachability = Math.min(0.99, Math.max(0.78, 0.98 - (targetDistFromBase / MAX_TABLE_REACH) * 0.10));
-        }
-      }
-
-      // 1. Physical Feasibility Grounding
-      if (isHoldingObject) {
-        if (skill === 'pick') {
-          reachability = 0.25;
-          collision_free = 0.40;
-          object_state = 0.10; // Gripper occupied!
-        } else if (skill === 'place' || skill === 'deliver_to_user') {
-          reachability = 0.96;
-          collision_free = 0.98;
-          object_state = 0.99;
-        } else if (skill === 'open_gripper') {
-          reachability = 1.0;
-          collision_free = 0.99;
-          object_state = 0.99;
-        } else if (skill === 'close_gripper') {
-          reachability = 0.3;
-          collision_free = 0.5;
-          object_state = 0.15;
-        }
-      } else {
-        // Gripper empty
-        if (skill === 'place') {
-          reachability = 0.30;
-          collision_free = 0.50;
-          object_state = 0.10; // Nothing in gripper to place!
-        } else if (skill === 'pick') {
-          if (!isTargetOutOfReach) {
-            reachability = 0.95;
-            collision_free = 0.97;
-            object_state = 0.98;
-          }
-        } else if (skill === 'deliver_to_user') {
-          if (!isTargetOutOfReach) {
-            reachability = 0.94;
-            collision_free = 0.96;
-            object_state = 0.97;
-          }
-        } else if (skill === 'search_object') {
-          reachability = 0.99;
-          collision_free = 0.99;
-          object_state = 0.99;
-        }
-      }
-
-      // Collision feasibility comes from the planner, not a constant
-      if (approach && ['pick', 'deliver_to_user', 'move_to_pose'].includes(skill)) {
-        collision_free = Math.min(collision_free, approach.score);
-      }
-
-      // 2. Semantic Task Usefulness Grounding
-      if (skill === intent.action) {
-        usefulness = 0.98;
-      } else if (intent.action === 'deliver_to_user') {
-        if (skill === 'deliver_to_user') usefulness = 0.98;
-        else if (skill === 'search_object') usefulness = 0.92;
-        else if (skill === 'pick') usefulness = 0.82;
-        else if (skill === 'move_to_pose') usefulness = 0.72;
-        else if (skill === 'open_gripper') usefulness = 0.60;
-        else if (skill === 'close_gripper') usefulness = 0.45;
-        else usefulness = 0.18;
-      } else if (intent.action === 'search_object') {
-        if (skill === 'search_object') usefulness = 0.99;
-        else if (skill === 'move_to_pose') usefulness = 0.70;
-        else if (skill === 'pick') usefulness = 0.25;
-        else usefulness = 0.12;
-      } else if (intent.action === 'place') {
-        if (skill === 'place') usefulness = 0.98;
-        else if (skill === 'open_gripper') usefulness = 0.75;
-        else if (skill === 'move_to_pose') usefulness = 0.70;
-        else if (skill === 'search_object') usefulness = 0.45;
-        else usefulness = 0.15;
-      } else if (intent.action === 'pick') {
-        if (skill === 'pick') usefulness = 0.97;
-        else if (skill === 'search_object') usefulness = 0.92;
-        else if (skill === 'move_to_pose') usefulness = 0.70;
-        else if (skill === 'open_gripper') usefulness = 0.60;
-        else if (skill === 'close_gripper') usefulness = 0.55;
-        else usefulness = 0.15;
-      } else if (isLoopAction) {
-        if (skill === 'search_object') usefulness = 0.96;
-        else if (skill === 'pick') usefulness = 0.95;
-        else if (skill === 'place') usefulness = 0.92;
-        else if (skill === 'move_to_pose') usefulness = 0.85;
-        else if (skill === 'open_gripper') usefulness = 0.75;
-        else if (skill === 'go_home') usefulness = 0.85;
-        else usefulness = 0.40;
-      } else if (intent.action === 'reset_table' || intent.action === 'scatter_objects') {
-        if (skill === 'go_home') usefulness = 0.96;
-        else usefulness = 0.35;
-      } else if (intent.action === 'delete_all_objects' || intent.action === 'delete_object') {
-        if (skill === 'go_home') usefulness = 0.98;
-        else usefulness = 0.35;
-      } else if (intent.action === 'go_home') {
-        if (skill === 'go_home') usefulness = 0.98;
-        else if (skill === 'move_to_pose') usefulness = 0.55;
-        else usefulness = 0.15;
-      } else if (intent.action === 'open_gripper') {
-        if (skill === 'open_gripper') usefulness = 0.98;
-        else usefulness = 0.15;
-      } else if (intent.action === 'close_gripper') {
-        if (skill === 'close_gripper') usefulness = 0.98;
-        else usefulness = 0.15;
-      }
-
-      const feasibility = Math.min(1.0, reachability * collision_free * object_state);
-      const combined = Math.pow(usefulness, 0.6) * Math.pow(feasibility, 0.4);
-
-      return {
-        skill_name: skill,
-        usefulness,
-        feasibility,
-        combined_score: Math.min(1.0, Math.max(0.0, combined)),
-        breakdown: {
-          reachability,
-          collision_free,
-          object_state,
-          fusion: 'weighted_product'
-        }
-      };
+    return scoreAffordances(intent.action, isLoopAction, {
+      isHolding: isHoldingObject,
+      targetDistFromBase,
+      isTargetOutOfReach,
+      isTargetMissing: targetMissing,
+      approachScore: approach ? approach.score : null,
+      maxTableReach: MAX_TABLE_REACH
     });
-
-    results.sort((a, b) => b.combined_score - a.combined_score);
-    return results;
   }
 
   /** Pick one object and store it in the tray. It begins with a fresh camera check, so a vanished object is skipped. */
