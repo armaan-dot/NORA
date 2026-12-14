@@ -1,5 +1,6 @@
 import * as ROSLIB from 'roslib';
 import { NluModel } from './nluModel';
+import { routeDestination } from './destination';
 import {
   solveIK,
   checkReach,
@@ -1809,7 +1810,7 @@ class RosBridgeService {
       if (this.isEStopped || this.isCancelled || execId !== this.currentExecutionId) return;
 
       await this.nluReady;
-      const intent = this.parseSimulatedIntent(text);
+      const intent = routeDestination(this.parseSimulatedIntent(text), text);
       if (intent.action === 'cancel_task') {
         await this.cancelTask();
         return;
