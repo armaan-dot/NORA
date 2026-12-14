@@ -818,11 +818,10 @@ class RosBridgeService {
         this.reconcileWorld();
         let lastMirror = 0;
         simWorld.onFrame(() => {
-          if (!this.connected) {
-            // encoders: six joint angles and the measured gap between the finger pads
-            this.currentJointPositions = [...simWorld.jointPositions(), simWorld.fingerGap];
-            this.publishJointState();
-          }
+          // encoders: six joint angles and the measured gap between the finger pads. The simulated arm is the robot with
+          // or without ROS (rosMirror.ts sends the same readings to /joint_states), so they are read here either way.
+          this.currentJointPositions = [...simWorld.jointPositions(), simWorld.fingerGap];
+          this.publishJointState();
           const now = performance.now();
           if (now - lastMirror > 120) {
             lastMirror = now;
