@@ -87,11 +87,13 @@ export const App: React.FC = () => {
     fsmState === 'PLANNING' ||
     fsmState === 'EXECUTING';
 
+  // Connect once, when the page opens. Later ones are made from the settings dialog, or when a command starts with none open.
   useEffect(() => {
-    // 1. Initialize ROS bridge service
     rosService.init(wsUrl);
+  }, []);
 
-    // 2. Register listeners
+  // Register listeners
+  useEffect(() => {
     const unConnection = rosService.onConnection((conn, url) => {
       setIsConnected(conn);
       setWsUrl(url);
@@ -258,7 +260,7 @@ export const App: React.FC = () => {
 
   const handleConnectSettings = (e: React.FormEvent) => {
     e.preventDefault();
-    rosService.init(customUrl);
+    rosService.init(customUrl, true);
     setShowSettings(false);
   };
 

@@ -693,7 +693,7 @@ class RosBridgeService {
   private ros: ROSLIB.Ros | null = null;
   private wsUrl: string = 'ws://localhost:9090';
   private connected: boolean = false;
-  private reconnectInterval: any = null;
+  private stayDisconnected = false; // set by disconnect(), until init() is asked for a connection again
 
   // Table-mounted side arm base location (attached to the side of the table like an architect lamp!)
   public readonly robotBasePos: ObjectPosition = { x: -0.35, y: 0.45, z: -0.05 };
@@ -895,26 +895,32 @@ class RosBridgeService {
     });
   }
 
-  public init(url: string = 'ws://localhost:9090'): void {
-    // App re-runs this on re-renders; reconnecting mid-task would drop service calls and subscriptions.
-    if (this.ros && this.connected && url === this.wsUrl) return;
+  /** `force` reconnects even to the address already open (the settings dialog). */
+  public init(url: string = 'ws://localhost:9090', force = false): void {
+    this.stayDisconnected = false;
+    // Open or still being opened: a second connection would duplicate every subscription and command.
+    if (this.ros && url === this.wsUrl && !force) return;
     this.wsUrl = url;
     this.connect();
   }
 
   public connect(): void {
-    if (this.ros) {
-      try {
-        this.ros.close();
-      } catch (e) {
-        // ignore
-      }
+    this.ros?.close();
+    this.ros = null;
+    if (this.connected) {
+      this.connected = false; // the old connection's own close event is ignored below
+      this.notifyConnection(false);
     }
 
     try {
-      this.ros = new ROSLIB.Ros({ url: this.wsUrl });
+      const ros = new ROSLIB.Ros({ url: this.wsUrl });
+      this.ros = ros;
 
-      this.ros.on('connection', () => {
+      ros.on('connection', () => {
+        if (this.ros !== ros) {
+          ros.close(); // replaced while its socket was still opening, when close() had nothing to close yet
+          return;
+        }
         this.connected = true;
         this.notifyConnection(true);
         this.emitLog({
@@ -923,33 +929,33 @@ class RosBridgeService {
           nodeName: 'web_bridge',
           message: `Connected to ROS 2 bridge at ${this.wsUrl}`
         });
-        startRosMirror(this.ros!, this.robotBasePos, () => this.tabletopObjects);
+        startRosMirror(ros, this.robotBasePos, () => this.tabletopObjects);
         this.subscribeTopics();
       });
 
-      this.ros.on('error', (_error: any) => {
-        this.connected = false;
-        this.notifyConnection(false);
+      // roslib also reports a message it cannot decode as an error, with the socket still open. A socket that
+      // really fails is followed by 'close', so the state only changes there.
+      ros.on('error', (error: any) => {
+        if (this.ros === ros) console.warn('rosbridge error:', error);
       });
 
-      this.ros.on('close', () => {
+      ros.on('close', () => {
+        if (this.ros !== ros) return;
+        this.ros = null; // lets init() connect to the same address again
         this.connected = false;
         this.notifyConnection(false);
       });
     } catch (e) {
+      this.ros = null;
       this.connected = false;
       this.notifyConnection(false);
     }
   }
 
   public disconnect(): void {
-    if (this.reconnectInterval) {
-      clearInterval(this.reconnectInterval);
-      this.reconnectInterval = null;
-    }
-    if (this.ros) {
-      this.ros.close();
-    }
+    this.stayDisconnected = true;
+    this.ros?.close();
+    this.ros = null;
     this.connected = false;
     this.notifyConnection(false);
   }
@@ -1777,6 +1783,8 @@ class RosBridgeService {
     const execId = ++this.currentExecutionId;
     this.ungraspable.clear(); // a new task gets a fresh try at everything
     this.isCancelled = false;
+    // ROS may have been started, or restarted, since the last try. Once per command and not waited for: without ROS the task runs as it is.
+    if (!this.ros && !this.stayDisconnected) this.init(this.wsUrl);
     this.isExecuting = true;
 
     try {
