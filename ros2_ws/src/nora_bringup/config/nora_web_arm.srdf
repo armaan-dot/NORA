@@ -12,6 +12,9 @@
   <end_effector name="gripper" parent_link="gripper_link" group="gripper" parent_group="arm"/>
 
   <disable_collisions link1="base_link" link2="link1" reason="Adjacent"/>
+  <!-- The collision shapes of base_link and link2 overlap at |joint2| = 0.36 to 1.02 rad and beyond 2.08 rad. The drawn
+       parts touch only beyond 2.58 rad, with link2 already below the table top. -->
+  <disable_collisions link1="base_link" link2="link2" reason="Never"/>
   <disable_collisions link1="link1" link2="link2" reason="Adjacent"/>
   <disable_collisions link1="link2" link2="link3" reason="Adjacent"/>
   <disable_collisions link1="link3" link2="link4" reason="Adjacent"/>
