@@ -10,7 +10,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const model = JSON.parse(readFileSync(resolve(root, 'ml/models/nora_nlu_model.json'), 'utf8'));
+// NORA_NLU_MODEL_IN / NORA_NLU_MODEL_OUT let a scratch-trained model be converted without touching the committed one.
+const modelPath = process.env.NORA_NLU_MODEL_IN ?? resolve(root, 'ml/models/nora_nlu_model.json');
+const model = JSON.parse(readFileSync(modelPath, 'utf8'));
 const py = readFileSync(resolve(root, 'ml/src/nora_nlu/model.py'), 'utf8');
 
 function block(startMarker, endPattern) {
@@ -31,12 +33,37 @@ for (const line of block('_COMMONSENSE_MAP: dict[str, dict[str, Any]] = {', /^}/
   commonsense.push([m[1], fields.action, fields.target_object ?? null, fields.target_location ?? null]);
 }
 
-// Explicit-language patterns (Python raw strings, regex syntax is JS-compatible)
-const explicit = [...block('_EXPLICIT_WORDS_PATTERNS = [', /^\]/m).matchAll(/^\s*r"([^"]+)",/gm)].map((m) => m[1]);
+// Pattern lists are Python raw strings; the regex syntax is JS-compatible.
+
+// Every line of a pattern list must be `r"...",`, a comment or blank: anything else would be dropped from the web
+// model and the web app would act where Python refuses, so fail instead.
+const patternList = (marker) =>
+  block(marker, /^\]/m)
+    .split('\n')
+    .map((line, i) => ({ line, i }))
+    .filter(({ line }) => line.trim() !== '' && !line.trim().startsWith('#'))
+    .map(({ line, i }) => {
+      const m = line.match(/^\s*r"([^"]+)",\s*$/);
+      if (!m) throw new Error(`cannot parse a pattern line in ${marker} (line ${i + 1} of the list): ${line.trim()}`);
+      return m[1];
+    });
+const explicit = patternList('_EXPLICIT_WORDS_PATTERNS = [');
+const refusal = patternList('_REFUSAL_PATTERNS = [');
+const screen = patternList('_SCREEN_PATTERNS = [');
+const unsupported = patternList('_UNSUPPORTED_PATTERNS = [');
+const placeStep = patternList('_PLACE_STEP_PATTERNS = [');
+const selfHarm = patternList('_SELF_HARM_PATTERNS = [');
+const selfHarmIntent = patternList('_SELF_HARM_INTENT_PATTERNS = [');
+const injuryReport = patternList('_INJURY_REPORT_PATTERNS = [');
+const marginM = py.match(/^UNKNOWN_MARGIN\s*=\s*([0-9.]+)/m);
+if (!marginM || refusal.length < 2 || screen.length < 10) throw new Error('could not parse refusal/screen patterns');
 
 if (commonsense.length < 20 || explicit.length < 20) {
   throw new Error(`suspiciously small parse: commonsense=${commonsense.length} explicit=${explicit.length}`);
 }
+
+const objectUses = JSON.parse(readFileSync(resolve(root, 'ml/src/nora_nlu/object_uses.json'), 'utf8'));
+if (!objectUses.objects?.length || !objectUses.class_words?.length) throw new Error('object_uses.json is empty');
 
 const r4 = (n) => Math.round(n * 1e4) / 1e4;
 const weights = {};
@@ -52,10 +79,19 @@ const out = {
   known_objects: model.known_objects,
   known_locations: model.known_locations,
   commonsense,
-  explicit_patterns: explicit
+  explicit_patterns: explicit,
+  refusal_patterns: refusal,
+  screen_patterns: screen,
+  unsupported_patterns: unsupported,
+  place_step_patterns: placeStep,
+  self_harm_patterns: selfHarm,
+  self_harm_intent_patterns: selfHarmIntent,
+  injury_report_patterns: injuryReport,
+  object_uses: { class_words: objectUses.class_words, stated_words: objectUses.stated_words, objects: objectUses.objects },
+  unknown_margin: Number(marginM[1])
 };
 
-const dest = resolve(root, 'frontend/public/nora_nlu_model.json');
+const dest = process.env.NORA_NLU_MODEL_OUT ?? resolve(root, 'frontend/public/nora_nlu_model.json');
 mkdirSync(dirname(dest), { recursive: true });
 writeFileSync(dest, JSON.stringify(out));
 console.log(`nlu model -> public/nora_nlu_model.json (${out.vocab_size} tokens, ${commonsense.length} commonsense, ${explicit.length} explicit patterns, ${model.known_objects.length} objects)`);
