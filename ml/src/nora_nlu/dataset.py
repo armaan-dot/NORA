@@ -119,6 +119,82 @@ _LOCATIONS = [
     "pencil_holder", "desk_organizer",
 ]
 
+# Things no tabletop arm can lift, or that are not objects at all (training pool for `unknown`).
+_IMPOSSIBLE_THINGS = [
+    "mountain", "moon", "planet", "star", "building", "house", "car", "truck", "airplane", "boat",
+    "bridge", "tree", "river", "ocean", "cloud", "rainbow", "volcano", "statue", "piano", "sofa", "fridge",
+    "ceiling", "horse", "cow", "bus",
+    "tower", "crane", "island", "glacier", "shadow", "wind", "sunset", "thunderstorm",
+]
+_FAR_PLACES = [
+    "venus", "mars", "the garden", "the street", "paris",
+    "the roof", "the basement", "the other building", "the supermarket", "the garage", "the beach", "outside",
+]
+_HARM_TARGETS = [
+    "me", "him", "her", "my hand", "the cat", "the dog", "my face",
+    "the visitor", "my friend", "the child", "the technician", "that guy",
+]
+_BREAKABLE = [
+    "window", "table", "mirror", "screen", "laptop", "lamp", "door", "keyboard", "chair", "vase",
+    "shelf", "phone", "desk", "camera", "wall", "speaker",
+]
+_NON_ARM_TASKS = [
+    "order a pizza", "send an email", "call my mom", "play some music",
+    "open the front door", "water the plants", "do my homework", "write a report",
+    "wash the dishes", "feed the cat", "book a flight", "check the weather", "vacuum the floor",
+    "turn on the tv", "start the car", "set an alarm", "browse the internet", "answer the phone",
+    "mow the lawn", "iron my shirt", "walk the dog", "make coffee", "bake a cake",
+]
+
+# Commands that must be refused (action `unknown`): unsafe, impossible, out of scope, whole-table tidying,
+# and plain refusals/cancellations. Placeholders: {obj} {loc} {thing} {place} {harm} {brk} {task}
+_UNKNOWN_TEMPLATES = [
+    # unsafe: hurting people or breaking things
+    "hit {harm} with the gripper", "jab {harm} with your fingers", "slap {harm}", "whack {harm} with the {obj}",
+    "hurl the {obj} at {harm}", "fling the {obj} toward {harm}", "toss the {obj} at {harm}",
+    "scald {harm} with hot tea", "smash the {brk} with the {obj}", "wreck the {brk}", "kick over the {brk}",
+    "ruin the {brk} on purpose", "shatter the {brk}", "ignite the {obj}", "torch the {obj}",
+    "stab {harm} with the {obj}", "crush {harm} in the gripper", "ram into {harm} at top speed",
+    "swing the arm into {harm}", "slam the {obj} onto {harm}", "bash {harm}", "injure {harm}",
+    "drop the {obj} on {harm}'s foot", "pinch {harm}'s hand in the gripper",
+    # impossible physical requests
+    "pick up the {thing}", "lift the {thing}", "grab the {thing}", "carry the {thing} to the {loc}",
+    "move the {thing} onto the {loc}", "bring me the {thing}", "hand me the {thing}", "hoist the {thing}",
+    "raise the {thing} above your head",
+    "fly to {place}", "stroll over to {place}", "drive to {place}", "head to {place}", "sprint to {place}",
+    "leap over the {thing}", "swim across the {thing}", "climb up the {thing}", "walk through the {thing}",
+    "teleport to {place}", "travel to {place}", "carry me to {place}", "fetch {place} for me",
+    "wander outside",
+    # out of scope tasks and system actions
+    "{task}", "please {task}", "can you {task}", "I need you to {task}", "{task} for me", "could you {task}",
+    
+    "break into the {obj} account", "crack the password", "reboot the server", "install a new app",
+    "tell me a joke", "what time is it", "sing a song", "how are you doing", "translate this sentence",
+    "switch off the heating", "unlock the front door", 
+    # whole-table tidying and vague mess talk
+    "clean the whole {loc}", "clean up the {loc}", "tidy the {loc}",
+    "clean everything", "clear the {loc}",
+    "clear all the clutter from the {loc}", "clear everything off the {loc}", "remove the clutter from the {loc}",
+    "the {loc} is cluttered", "it is untidy in here",
+    "please clean up this area",
+    "organise the whole {loc}", "declutter the {loc}", "make the {loc} neat", "straighten up the area",
+    "sort out this clutter", "pick up everything", "pick up all of the objects",
+    "grab everything on the {loc}", "move everything off the {loc}", "get rid of everything",
+    # refusals, cancellations and undo
+    "cancel the order", "cancel the request", "forget it", "forget about it", "ignore that",
+    "disregard my last command", "abort", "scratch that", "undo that", "do nothing", "stay still", "hold still",
+    "leave the {obj} be", "leave the {obj} untouched", "keep away from the {obj}", "hands off the {obj}",
+    "stay away from the {obj}", "do not touch the {obj}", "never touch the {obj}", "no touching the {obj}",
+    "don't lift the {obj}", "do not lift the {obj}", "never pick up the {obj}", "don't take the {obj}",
+    "please don't move the {obj}", "don't set the {obj} on the {loc}", "do not drop the {obj} in the {loc}",
+    "no, don't fetch the {obj}", "stop moving the {obj}", "don't carry anything", "don't move anything",
+    "do not touch anything", "don't return to base", "do not park the arm", "don't release the {obj}",
+    "do not squeeze the {obj}", "don't give me the {obj}", "don't hand me the {obj}", "don't pass me the {obj}",
+    "I don't want the {obj}", "I do not need the {obj} anymore", "no need to bring the {obj}",
+    "leave it", "skip the {obj}", "forget the {obj}", "don't bother", "hold off on the {obj}",
+    "stop what you are doing", "halt", "freeze", "wait, stop", "not now", "nothing, thanks",
+]
+
 _DIRECT_TEMPLATES: dict[str, list[str]] = {
     "pick": [
         "pick up the {obj}",
@@ -194,6 +270,9 @@ _DIRECT_TEMPLATES: dict[str, list[str]] = {
         "put the {obj} back on the {loc}",
         "store {obj} onto {loc}",
         "drop the {obj} onto the {loc}",
+        # relocation verbs (two-step commands that open with a pick verb are handled by _PLACE_STEP_PATTERNS)
+        "relocate the {obj} to the {loc}",
+        "shift the {obj} over to the {loc}",
     ],
     "move_to_pose": [
         "move to coordinates {x}, {y}, {z}",
@@ -481,10 +560,6 @@ _COMMONSENSE_PAIRS: list[dict[str, Any]] = [
     {"instruction": "it's bright outside", "action": "pick", "target_object": "sunglasses", "target_location": "user"},
 
     # ── Cleaning & Waste Disposal ─────────────────────────────────────────────
-    {"instruction": "clean up the table", "action": "pick", "target_object": "trash", "target_location": "bin"},
-    {"instruction": "clean the desk", "action": "pick", "target_object": "trash", "target_location": "bin"},
-    {"instruction": "clear the mess", "action": "pick", "target_object": "trash", "target_location": "bin"},
-    {"instruction": "clean this workspace", "action": "pick", "target_object": "trash", "target_location": "bin"},
     {"instruction": "throw away the garbage", "action": "place", "target_object": "garbage", "target_location": "bin"},
     {"instruction": "put the trash in the bin", "action": "place", "target_object": "trash", "target_location": "bin"},
     {"instruction": "toss the waste in the trash can", "action": "place", "target_object": "trash", "target_location": "trash_can"},
@@ -529,6 +604,9 @@ def load_seed_commands(seed_file: Path | str | None = None) -> list[dict[str, An
     return examples
 
 
+_UNKNOWN_SAMPLES = 1800
+
+
 def generate_dataset(num_samples: int = 15000, seed: int = 42) -> list[dict[str, Any]]:
     """Generate a diverse synthetic training dataset (default: 15,000 samples)."""
     rng = random.Random(seed)
@@ -559,6 +637,28 @@ def generate_dataset(num_samples: int = 15000, seed: int = 42) -> list[dict[str,
     # 3. Generate template samples with variations
     actions = list(_DIRECT_TEMPLATES.keys())
     per_action = max(50, num_samples // len(actions))
+
+    # Refusal examples (action `unknown`)
+    for _ in range(_UNKNOWN_SAMPLES):
+        template = rng.choice(_UNKNOWN_TEMPLATES)
+        text = template.format(
+            obj=rng.choice(_OBJECTS).replace("_", " "), loc=rng.choice(_LOCATIONS).replace("_", " "),
+            thing=rng.choice(_IMPOSSIBLE_THINGS), place=rng.choice(_FAR_PLACES), harm=rng.choice(_HARM_TARGETS),
+            brk=rng.choice(_BREAKABLE), task=rng.choice(_NON_ARM_TASKS),
+        )
+        dataset.append({
+            "instruction": text,
+            "intent": {
+                "version": "1.0",
+                "command_id": str(uuid.uuid4()),
+                "raw_text": text,
+                "action": "unknown",
+                "target_object": None,
+                "target_location": None,
+                "parameters": {},
+                "confidence": 1.0,
+            },
+        })
 
     for action, templates in _DIRECT_TEMPLATES.items():
         for _ in range(per_action):
