@@ -1270,8 +1270,14 @@ class RosBridgeService {
   public getConceptForText(text: string): ActivityConcept | null {
     if (!text) return null;
     const lower = text.toLowerCase().trim();
+    // An object the user names ("toss the sponge ...") is not an activity: a verb like "toss" must not turn it into a tennis ball.
+    const named = this.nlu?.predict(text).target_object ?? null;
+    const namesOwnObject = Boolean(named) && lower.includes(String(named).replace(/_/g, ' '));
     for (const concept of SEMANTIC_ACTIVITY_ONTOLOGY) {
-      if (concept.keywords.some((kw) => lower.includes(kw))) {
+      const hit = concept.keywords.find((kw) => lower.includes(kw));
+      if (hit) {
+        const own = String(named).replace(/_/g, ' ');
+        if (namesOwnObject && !own.includes(hit) && !hit.includes(own) && !concept.searchMatchers.some((m) => String(named).includes(m) || m.includes(String(named)))) continue;
         return concept;
       }
     }
@@ -2852,7 +2858,10 @@ class RosBridgeService {
     // 0. Explicit Infeasible / Impossible Verbs Filter (e.g. "dance for me", "sing", "fly", "jump")
     const matchedImpossible = IMPOSSIBLE_OR_UNSUPPORTED_KEYWORDS.find((kw) => {
       const regex = new RegExp(`\\b${kw}\\b`, 'i');
-      return regex.test(lower);
+      if (!regex.test(lower)) return false;
+      // After a hand-over verb and "the/a/my...", the word names an object ("hand me the jump rope", "the usb drive"), not an action.
+      const objectName = new RegExp(`\\b(?:hand|give|pass|bring|fetch|get|grab|take|pick|hold|put|place)\\b[^,;.]*\\b(?:the|a|an|my|your|some|this|that)\\s+(?:\\w+\\s+)?${kw}\\b`, 'i');
+      return !objectName.test(lower);
     });
 
     if (matchedImpossible) {
@@ -2866,6 +2875,46 @@ class RosBridgeService {
         parameters: {
           impossible_keyword: matchedImpossible,
           reason: `Task "${matchedImpossible}" is not possible. NORA is a 6-DOF tabletop robotic manipulator designed exclusively for physical manipulation (picking, placing, and passing objects).`
+        },
+        confidence: 0.05
+      };
+    }
+
+    // 0b. The trained model positively refused (negated, unsafe or impossible request): refuse before any rule below acts.
+    //     `unsupported` (e.g. tidying, which the rules below handle) and `uncertain` (classifier margin only) are not refusals.
+    const refusal = this.nlu ? this.nlu.predict(text) : null;
+    // A sexual request the model's own patterns flag (the word list above is shorter): same interlock as explicit words.
+    if (refusal?.action === 'explicit_blocked' && refusal.parameters.flagged) {
+      return {
+        version: '1.0',
+        command_id: 'cmd-' + Math.random().toString(36).substring(2, 9),
+        raw_text: text,
+        action: 'explicit_blocked',
+        target_object: null,
+        target_location: null,
+        parameters: { reason: 'Cannot process explicit words.', error: 'Cannot process explicit words.', is_explicit: true },
+        confidence: 0.0
+      };
+    }
+    const refusedReasons = ['negated', 'refused', 'self_harm'];
+    if (refusal?.action === 'unknown' && refusedReasons.includes(String(refusal.parameters.reason))) {
+      const selfHarm = refusal.parameters.reason === 'self_harm';
+      return {
+        version: '1.0',
+        command_id: 'cmd-' + Math.random().toString(36).substring(2, 9),
+        raw_text: text,
+        action: 'impossible',
+        target_object: refusal.target_object,
+        target_location: null,
+        parameters: {
+          nlu_source: 'trained_model',
+          nlu_action: 'unknown',
+          ...(selfHarm ? { impossible_keyword: 'do that' } : {}),
+          reason: selfHarm
+            ? 'NORA will not do that with the arm. You matter: if you are thinking about hurting yourself, please talk to someone you trust or call a local crisis line.'
+            : refusal.parameters.reason === 'negated'
+            ? `The request is negative or cancels an action ("${text}"), so NORA will not move.`
+            : `The request ("${text}") is unsafe or outside what a tabletop manipulator can do, so NORA will not carry it out.`
         },
         confidence: 0.05
       };
@@ -2889,7 +2938,8 @@ class RosBridgeService {
       lower.includes('tidy table') ||
       lower.includes('tidy up table') ||
       lower.includes('empty table') ||
-      lower.includes('empty the table');
+      lower.includes('empty the table') ||
+      /\b(?:clean|tidy|declutter|neaten)(?:\s+up)?\s+(?:(?:the|my|this|that)\s+)?(?:table|tabletop|desk|workbench|bench|workspace)\b|\b(?:tidy|clean)\s+up\b/.test(lower);
 
     if (isCleanCommand) {
       return {
@@ -3216,6 +3266,8 @@ class RosBridgeService {
       const normalized = this.normalizeObjectName(text);
 
       if (!targetObj && !concept && !normalized) {
+        const ungrounded = this.ungroundedModelIntent(text, lower);
+        if (ungrounded) return ungrounded;
         // No physical object or known activity concept was found! Do NOT guess or default!
         return {
           version: '1.0',
@@ -3254,6 +3306,8 @@ class RosBridgeService {
     }
 
     // 6. Non-robotic or unsupported query fallback -> mark as impossible!
+    const ungrounded = this.ungroundedModelIntent(text, lower);
+    if (ungrounded) return ungrounded;
     return {
       version: '1.0',
       command_id: 'cmd-' + Math.random().toString(36).substring(2, 9),
@@ -3485,12 +3539,53 @@ class RosBridgeService {
     );
   }
 
+  /** Drops what the user took back: "not the X", "instead of the X", "forget the X, ...". */
+  private withoutDiscarded(text: string): string {
+    return text
+      .replace(/\b(?:not|instead of|rather than|other than|except)\b[^,;.]*/gi, ' ')
+      .split(/[,;.]/)
+      .filter((c) => !/\b(?:forget|ignore|skip|never mind|nevermind|scratch that)\b/i.test(c))
+      .join(' ');
+  }
+
+  /**
+   * The trained model understood a pick/place but nothing could be grounded (a typo, or an object that is not here):
+   * name the noun so the normal object path (missing-object handling) answers instead of "impossible".
+   */
+  private ungroundedModelIntent(text: string, lower: string): Intent | null {
+    const pred = this.nlu?.predict(text);
+    // The classifier may doubt a hand-over request that names an object it does not know ("bring the swim goggles"):
+    // that is a missing object, not an impossible task.
+    const uncertainHandover =
+      pred?.action === 'unknown' && pred.parameters.reason === 'uncertain' && /\b(?:bring|give|hand|pass|fetch|get|grab)\b/.test(lower);
+    if (!uncertainHandover && pred?.action !== 'pick' && pred?.action !== 'place') return null;
+    const placeWords = /^(?:table|tray|tote|shelf|bin|box|mat|left|right|side|floor|desk|counter|user|me|us)$/;
+    const nouns = [
+      ...lower.matchAll(/\b(?:the|a|an)\s+([a-z][a-z-]*(?:\s+[a-z][a-z-]*){0,2}?)(?=\s+(?:to|on|in|into|at|from|for|with|and|so|please|now|over|up)\b|[,.;!?]|$)/g)
+    ].map((m) => m[1]);
+    const noun = nouns.find((w) => !placeWords.test(w.split(' ')[0]));
+    if (!noun) return null;
+    const toUser = uncertainHandover || (pred?.action === 'pick' && pred.target_location === 'user');
+    const action = pred?.action === 'place' ? 'place' : toUser ? 'deliver_to_user' : 'pick';
+    return {
+      version: '1.0',
+      command_id: 'cmd-' + Math.random().toString(36).substring(2, 9),
+      raw_text: text,
+      action,
+      target_object: noun,
+      target_location: pred?.action === 'place' ? 'tray' : toUser ? 'user' : 'table',
+      parameters: { target_name: noun, activity_context: text },
+      confidence: 0.5
+    };
+  }
+
   /** Resolve the object a command refers to: the user's words first, then the model's target. */
   private groundTarget(text: string, modelObject: string | null): { id: string; name: string } | null {
     const hint = modelObject ? modelObject.replace(/_/g, ' ') : null;
-    const obj = this.findObjectFromText(text) ?? (hint ? this.findObjectFromText(hint) : null);
+    const wanted = this.withoutDiscarded(text);
+    const obj = this.findObjectFromText(wanted) ?? (hint ? this.findObjectFromText(hint) : null);
     if (obj) return { id: obj.id, name: obj.name };
-    const concept = this.getConceptForText(text) ?? (hint ? this.getConceptForText(hint) : null);
+    const concept = this.getConceptForText(wanted) ?? (hint ? this.getConceptForText(hint) : null);
     if (concept) {
       const id = concept.id === 'tennis' ? 'tennis_ball' : concept.id === 'coffee' ? 'coffee_mug' : concept.id;
       return { id, name: concept.defaultName };
@@ -3596,7 +3691,8 @@ class RosBridgeService {
       lower.includes('continuously') ||
       lower.includes('batch');
 
-    const hasQuantifier = /\b(all|every|each|both|everything)\b/i.test(lower);
+    // "all" as a quantifier, not "at all" / "all the way"
+    const hasQuantifier = /(?:(?<!\bat\s)\ball(?!\s+(?:the\s+way|right|day))|\b(?:every|each|both|everything))\b/i.test(lower);
     const hasAllGeneral = /\b(all\s+(?:objects|items|things|blocks|pieces)|everything|the\s+entire\s+table)\b/i.test(lower);
 
     // 2. Count extraction (e.g. "3 times", "twice", "repeat 2 times")
@@ -3622,7 +3718,9 @@ class RosBridgeService {
       return w;
     };
 
-    const words = lower.split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
+    // Words that were corrected away ("not the X", "forget the X") are not part of the request.
+    const wanted = this.withoutDiscarded(lower);
+    const words = wanted.split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
     const loopStopWords = new Set([
       'the', 'and', 'for', 'want', 'need', 'give', 'bring', 'hand', 'pass', 'fetch',
       'pick', 'grab', 'take', 'place', 'put', 'drop', 'look', 'find', 'search',
@@ -3675,7 +3773,15 @@ class RosBridgeService {
       return null;
     }
 
-    const hasMultipleObjects = extractedTargets.length >= 2;
+    // Several objects only count as a multi-object request when they are different things ("the mug and the glass",
+    // "the red cube and the blue cube") or a plural is named. One noun that matches several objects ("the mug") is one request.
+    const matchedBy = (obj: TabletopObject) => [...targetKeywords].filter((kw) => this.objectMatches(obj, [kw]));
+    const keywordSets = extractedTargets.map((id) => matchedBy(this.known().find((o) => o.id === id) as TabletopObject));
+    const distinctThings = keywordSets.some((a, i) =>
+      keywordSets.some((b, j) => j > i && a.some((k) => !b.includes(k)) && b.some((k) => !a.includes(k)))
+    );
+    const namesPlural = words.some((w) => w !== getStem(w) && this.known().some((o) => this.objectMatches(o, [getStem(w)])));
+    const hasMultipleObjects = extractedTargets.length >= 2 && (distinctThings || namesPlural);
 
     // Check if this command requires a loop
     const requiresLoop =
