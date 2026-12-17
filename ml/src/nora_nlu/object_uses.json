@@ -1,0 +1,352 @@
+{
+ "_comment": "What each tabletop object (frontend/src/sim/objectLibrary.ts) is for. A command that describes a need or a use instead of naming an object is matched against these terms. Rule for every term and object alike: a term is a word (prefix match for words of 5+ letters) or a phrase, worth 1 point; the object with the most points wins, the file order breaks ties. A term must describe the use, never a robot command (pick, put, stack, throw ...), the object's own name, a colour or a shape, and not be so general that it does not point at one object. Words in stated_words (colours, shapes) mean the user named the object, so nothing is replaced. `aliases` are the library's other names for the object: a model answer that already uses one is kept. Objects that are only a shape or a colour (yellow_box, canister) have no use terms: they are reached by name.",
+ "class_words": [
+  "drink",
+  "beverage",
+  "snack",
+  "food",
+  "fruit",
+  "meal",
+  "thing",
+  "stuff",
+  "item",
+  "something",
+  "anything"
+ ],
+ "objects": [
+  {
+   "object": "water_glass",
+   "uses": [
+    "drink",
+    "water",
+    "thirsty",
+    "thirst",
+    "parched",
+    "hydrate",
+    "hydration",
+    "quench",
+    "sip",
+    "gulp",
+    "throat",
+    "swallow"
+   ],
+   "aliases": [
+    "water",
+    "glass",
+    "water_bottle"
+   ]
+  },
+  {
+   "object": "mug",
+   "uses": [
+    "coffee",
+    "tea",
+    "cocoa",
+    "hot drink",
+    "warm drink",
+    "brew",
+    "caffeine",
+    "espresso",
+    "latte",
+    "cuppa",
+    "steaming"
+   ],
+   "aliases": [
+    "coffee",
+    "coffee_mug",
+    "cup"
+   ]
+  },
+  {
+   "object": "soda_can",
+   "uses": [
+    "soda",
+    "fizz",
+    "cola",
+    "sparkling",
+    "carbonated",
+    "sugary",
+    "bubbly"
+   ],
+   "aliases": [
+    "soda",
+    "can",
+    "coke",
+    "energy_drink"
+   ]
+  },
+  {
+   "object": "tea_cup",
+   "uses": [
+    "teacup",
+    "tea cup",
+    "porcelain",
+    "saucer",
+    "herbal",
+    "afternoon tea",
+    "tea set"
+   ],
+   "aliases": [
+    "tea"
+   ]
+  },
+  {
+   "object": "apple",
+   "uses": [
+    "eat",
+    "hungry",
+    "hunger",
+    "snack",
+    "food",
+    "fruit",
+    "crunchy",
+    "bite",
+    "munch",
+    "starving",
+    "peckish"
+   ],
+   "aliases": [
+    "red_apple",
+    "snack",
+    "food",
+    "fruit"
+   ]
+  },
+  {
+   "object": "green_apple",
+   "uses": [
+    "tart",
+    "sour",
+    "granny",
+    "green fruit",
+    "tangy"
+   ],
+   "aliases": []
+  },
+  {
+   "object": "orange",
+   "uses": [
+    "juicy",
+    "peel",
+    "segment",
+    "tangy fruit",
+    "zesty",
+    "juice"
+   ],
+   "aliases": [
+    "orange_fruit"
+   ]
+  },
+  {
+   "object": "pen",
+   "uses": [
+    "write",
+    "writing",
+    "signature",
+    "ink",
+    "autograph",
+    "jot",
+    "fill in",
+    "ballpoint",
+    "letter",
+    "note down",
+    "blue ink"
+   ],
+   "aliases": [
+    "writing_pen"
+   ]
+  },
+  {
+   "object": "pencil",
+   "uses": [
+    "sketch",
+    "draw",
+    "drawing",
+    "shade",
+    "graphite",
+    "doodle",
+    "lead",
+    "outline",
+    "sharpen",
+    "erasable"
+   ],
+   "aliases": [
+    "yellow_pencil"
+   ]
+  },
+  {
+   "object": "highlighter",
+   "uses": [
+    "highlight",
+    "emphasize",
+    "emphasise",
+    "neon",
+    "stand out",
+    "fluorescent",
+    "colour the text",
+    "color the text"
+   ],
+   "aliases": [
+    "marker"
+   ]
+  },
+  {
+   "object": "notebook",
+   "uses": [
+    "journal",
+    "diary",
+    "read",
+    "reading",
+    "write down",
+    "jotter",
+    "novel",
+    "chapter",
+    "story",
+    "booklet"
+   ],
+   "aliases": [
+    "book",
+    "notepad",
+    "journal"
+   ]
+  },
+  {
+   "object": "ruler",
+   "uses": [
+    "measure",
+    "measuring",
+    "length",
+    "centimetre",
+    "centimeter",
+    "inch",
+    "how long",
+    "how wide",
+    "distance",
+    "draw a line"
+   ],
+   "aliases": []
+  },
+  {
+   "object": "scissors",
+   "uses": [
+    "cut",
+    "trim",
+    "snip",
+    "slice",
+    "shears",
+    "cut paper",
+    "blade",
+    "shorten"
+   ],
+   "aliases": []
+  },
+  {
+   "object": "stapler",
+   "uses": [
+    "staple",
+    "stapling",
+    "bind",
+    "fasten",
+    "pages together",
+    "join papers",
+    "attach"
+   ],
+   "aliases": []
+  },
+  {
+   "object": "eraser",
+   "uses": [
+    "erase",
+    "rub out",
+    "correction",
+    "smudge",
+    "remove pencil",
+    "rubber"
+   ],
+   "aliases": [
+    "rubber"
+   ]
+  },
+  {
+   "object": "sponge",
+   "uses": [
+    "wipe",
+    "spill",
+    "spilled",
+    "scrub",
+    "soak",
+    "wash",
+    "damp",
+    "absorb",
+    "mop up"
+   ],
+   "aliases": [
+    "wipe",
+    "wet_wipes",
+    "cleaning_sponge"
+   ]
+  },
+  {
+   "object": "yellow_box",
+   "uses": [],
+   "aliases": [
+    "block",
+    "cube"
+   ]
+  },
+  {
+   "object": "blue_package",
+   "uses": [
+    "shipment",
+    "courier",
+    "postage",
+    "shipping",
+    "mailing"
+   ],
+   "aliases": [
+    "package",
+    "parcel"
+   ]
+  },
+  {
+   "object": "canister",
+   "uses": [],
+   "aliases": []
+  },
+  {
+   "object": "tennis_ball",
+   "uses": [
+    "play",
+    "bounce",
+    "game",
+    "sport",
+    "tennis",
+    "juggle"
+   ],
+   "aliases": [
+    "ball",
+    "stress_ball"
+   ]
+  }
+ ],
+ "stated_words": [
+  "red",
+  "blue",
+  "green",
+  "yellow",
+  "purple",
+  "pink",
+  "black",
+  "white",
+  "brown",
+  "grey",
+  "gray",
+  "cube",
+  "block",
+  "box",
+  "sphere",
+  "cylinder",
+  "cuboid",
+  "brick"
+ ]
+}

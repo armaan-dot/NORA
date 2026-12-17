@@ -6,6 +6,7 @@ Usage:
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 import sys
 
@@ -17,13 +18,19 @@ from nora_nlu.model import NLUModel  # noqa: E402
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description="Train the NORA NLU model.")
+    ap.add_argument("--output", type=Path, default=Path(__file__).parent / "models" / "nora_nlu_model.json",
+                    help="where to write the model JSON (default: the committed ml/models file)")
+    ap.add_argument("--seed", type=int, default=42, help="dataset seed")
+    args = ap.parse_args()
+
     print("=" * 60)
     print("NORA NLU Model Training")
     print("=" * 60)
 
     # 1. Generate dataset (including direct and commonsense examples)
     print("1. Generating dataset with direct & commonsense intents...")
-    dataset = generate_dataset(num_samples=15000, seed=42)
+    dataset = generate_dataset(num_samples=15000, seed=args.seed)
     print(f"   Total training examples generated: {len(dataset)}")
 
     # Split 80/20 train/val
@@ -53,7 +60,7 @@ def main() -> None:
     print(f"   Validation Action Accuracy: {accuracy * 100:.2f}% ({correct_actions}/{len(val_data)})")
 
     # 4. Save trained model
-    output_path = Path(__file__).parent / "models" / "nora_nlu_model.json"
+    output_path = args.output
     output_path.parent.mkdir(parents=True, exist_ok=True)
     model.save(output_path)
     print(f"\n4. Successfully saved trained model to: {output_path.resolve()}")
