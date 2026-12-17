@@ -200,14 +200,18 @@ async function installObserver(canvas) {
   ros.assessApproach = (obj) => { const r = assess(obj); T.approaches.push({ id: obj.id, score: r.score, clearance: r.clearance === null ? null : r3(r.clearance * 1000) / 1000 }); return r; };
 
   // The scene as the scorer saw it, taken when it scores, and the grounded signals for the requested target.
-  const compute = ros.computeLocalAffordances.bind(ros);
-  ros.computeLocalAffordances = (intent) => {
-    T.approaches = [];
-    const before = { holding: ros.gripHolding ? nameOf(ros.gripHolding.id) : null, belief: T.belief() };
-    const out = compute(intent);
-    T.scoring = { intent_action: intent.action, holding: before.holding, belief: before.belief, signals: signalsFor(intent, before) };
-    return out;
+  // The app scores with computeGroundedAffordances (earlier builds: computeLocalAffordances); wrap whichever it calls.
+  const wrapScoring = (method) => {
+    const compute = ros[method].bind(ros);
+    ros[method] = (intent) => {
+      T.approaches = [];
+      const before = { holding: ros.gripHolding ? nameOf(ros.gripHolding.id) : null, belief: T.belief() };
+      const out = compute(intent);
+      T.scoring = { intent_action: intent.action, holding: before.holding, belief: before.belief, signals: signalsFor(intent, before) };
+      return out;
+    };
   };
+  wrapScoring(ros.computeGroundedAffordances ? 'computeGroundedAffordances' : 'computeLocalAffordances');
   function signalsFor(intent, before) {
     const s = { nlu_confidence: intent.confidence ?? null, target: intent.target_object ?? null };
     try {

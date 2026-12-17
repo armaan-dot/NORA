@@ -27,6 +27,7 @@ import type { CameraFrame } from '../sim/wristCamera';
 import { associate, type Perceived } from '../sim/vision';
 import { libraryObject } from '../sim/objectLibrary';
 import { AFFORDANCE_THRESHOLD, isBlockedByAffordance, isLoopIntent, isTargetMissing, isUngroundedAction, scoreAffordances, zeroAffordances } from './affordance';
+import { groundedScoreAffordances, type GroundedSignals } from './grounded';
 
 export { UR5E_GEOMETRY, MAX_TABLE_REACH };
 
@@ -740,6 +741,8 @@ class RosBridgeService {
       refined?: boolean;
     }
   > = {};
+  /** The detector's confidence at the latest sighting of each object (kept for the affordance score). */
+  private detectionConfidence: Record<string, number> = {};
   // What the robot infers it is holding from the finger-gap sensor (null = open, or closed on nothing).
   // `drop` is how far the object's underside hangs below the tool point, remembered from the grasp.
   private gripHolding: { id: string; width: number; drop: number; major: number } | null = null;
@@ -1835,7 +1838,7 @@ class RosBridgeService {
     // 2. Affordance Scoring
     await this.delay(350);
     if (this.isEStopped || this.isCancelled) return;
-    const affordances = this.computeLocalAffordances(intent);
+    const affordances = this.computeGroundedAffordances(intent);
     const topAff = affordances[0];
 
     const isExplicit = intent.action === 'explicit_blocked';
@@ -3376,6 +3379,7 @@ class RosBridgeService {
     const seen = new Set<string>();
     for (const d of detections) {
       seen.add(d.id);
+      this.detectionConfidence[d.id] = d.confidence;
       const prev = this.perceived[d.id];
       if (d.truncated && prev) {
         // a cropped view only confirms an object it already has; it must not drag the position around
@@ -3872,7 +3876,54 @@ class RosBridgeService {
     };
   }
 
-  private computeLocalAffordances(intent: Intent): AffordanceScore[] {
+  /**
+   * The affordance score the app uses: the grounded one (see grounded.ts). The signals are what the app already computes here:
+   * the parser's confidence, the belief about the target, reach from the kinematics, the planner's approach check and the
+   * object's fit to the gripper. computeLocalAffordances below is the earlier hand-set score, kept for comparison.
+   */
+  private computeGroundedAffordances(intent: Intent): AffordanceScore[] {
+    if (isUngroundedAction(intent.action)) return zeroAffordances();
+    const holding = this.gripHolding !== null;
+    const target = intent.target_object;
+    const signals: GroundedSignals = { nlu_confidence: intent.confidence ?? null, target: target ?? null, target_believed: false };
+    if (target && target !== 'null' && target !== 'none') {
+      let found =
+        this.findObjectFromText(target) ||
+        this.known().find((o) => o.id.toLowerCase() === target.toLowerCase() || o.name.toLowerCase() === target.toLowerCase());
+      if (!found) {
+        const cat = CATEGORY_SEARCH_MAP[target.toLowerCase()];
+        if (cat) {
+          found = this.known().find((o) => {
+            const oId = o.id.toLowerCase();
+            const oName = o.name.toLowerCase();
+            return cat.candidateIds.some((c) => oId === c || oId.includes(c) || oName.includes(c) || o.shape === c);
+          });
+        }
+      }
+      const pos = found ? this.beliefPosition(found.id) : null;
+      if (found && pos) {
+        const b = this.perceived[found.id];
+        const base = this.robotBasePos;
+        const reach = checkReach(pos.x, Math.max(pos.y, base.y + GRASP_MIN_TCP_HEIGHT), pos.z, base);
+        signals.target_believed = true;
+        signals.detection_confidence = this.detectionConfidence[found.id] ?? null;
+        signals.reach_radius = reach.radius;
+        signals.max_table_reach = MAX_TABLE_REACH;
+        signals.reachable = reach.reachable;
+        signals.outline_minor = b?.top?.minor ?? null;
+        signals.grasp_width = GRASP_WIDTH[objectKind(found)];
+        signals.gripper_max_open = GRIPPER_MAX_OPEN;
+        if (reach.reachable) {
+          const approach = this.assessApproach({ ...found, position: { ...found.position, ...pos } });
+          signals.approach_score = approach.score;
+          signals.approach_clearance_m = approach.clearance;
+        }
+      }
+    }
+    return groundedScoreAffordances(intent.action, holding, signals);
+  }
+
+  public computeLocalAffordances(intent: Intent): AffordanceScore[] {
     if (isUngroundedAction(intent.action)) return zeroAffordances();
 
     const isHoldingObject = this.gripHolding !== null;
