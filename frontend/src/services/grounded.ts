@@ -38,6 +38,9 @@ export interface GroundedSignals {
   gripper_max_open?: number | null;
 }
 
+/** The parser's confidence is the classifier's raw probability for its best action; for a parse the app accepts it can be near 0
+ * (many close actions), which says nothing against the request. It scales usefulness only down to this floor. */
+export const NLU_FLOOR = 0.5;
 const USES: Record<string, string[]> = {
   reach: ['pick', 'deliver_to_user', 'place', 'move_to_pose'],
   clearance: ['pick', 'deliver_to_user', 'move_to_pose'],
@@ -69,7 +72,7 @@ export function groundedScoreAffordances(action: string, holding: boolean, s: Gr
   const reachMargin = believed && radius !== null && maxReach ? (s.reachable === false ? 0 : clamp01((maxReach - radius) / maxReach)) : null;
   const clearanceSig = believed && approach !== null ? (approach <= 0.1 ? 0 : clearance === null ? null : clamp01(clearance / 0.02)) : null;
   const widthFit = believed && width !== null && open ? clamp01((open - width) / (open / 2)) : null;
-  const conf = num(s.nlu_confidence) ?? 1;
+  const conf = Math.max(num(s.nlu_confidence) ?? 1, NLU_FLOOR);
   const named = Boolean(s.target);
   const asked = askedSkill(action, holding);
 

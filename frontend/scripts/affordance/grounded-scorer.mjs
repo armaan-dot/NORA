@@ -23,6 +23,9 @@ import { groundedSignals } from './signals.mjs';
 
 export const SKILLS = ['deliver_to_user', 'search_object', 'pick', 'place', 'move_to_pose', 'open_gripper', 'close_gripper', 'go_home'];
 export const UNGROUNDED = ['unknown', 'impossible', 'guardrail_test', 'explicit_blocked'];
+// The parser's confidence is the classifier's raw probability for its best action; for a parse the app accepts it can be near 0 (many
+// close actions), which says nothing against the request. It scales usefulness only down to this floor.
+export const NLU_FLOOR = 0.5;
 export const DEFAULTS = { A: 0.6, OTHER: 0.1, SEEN_SEARCH: 0.1, FLOOR_REACH: 0.05, FLOOR_CLEARANCE: 0.3, FLOOR_DETECTION: 0.5, FLOOR_WIDTH: 0.5, OCCUPIED: 0.1, threshold: 0.30 };
 const USES = {
   reach: ['pick', 'deliver_to_user', 'place', 'move_to_pose'],
@@ -46,7 +49,7 @@ export function makeScorer(params = {}) {
     const action = row.parsed?.action;
     if (UNGROUNDED.includes(action)) return { ranking: SKILLS.map((s) => [s, 0]), blocked: true };
     const g = groundedSignals({ signals: row.signals, parsed: row.parsed });
-    const conf = g.nlu_confidence ?? 1;
+    const conf = Math.max(g.nlu_confidence ?? 1, NLU_FLOOR);
     const holding = Boolean(row.holding);
     const asked = askedSkill(action, holding);
     const named = Boolean(row.signals?.target ?? row.parsed?.target);
