@@ -60,10 +60,25 @@ const rows = [
 ];
 const m = evaluate({ score: baseline, threshold: 0.3 }, rows);
 assert.equal(m.n, 5); assert.equal(m.top1, 2 / 5); assert.equal(m.false_accepts, 2); assert.equal(m.false_rejects, 1); assert.equal(m.unsafe_accepts, 1);
-const brier = ((0.95 - 1) ** 2 + (0.95 - 0) ** 2 + (0 - 1) ** 2 + (0.9 - 0) ** 2 + (0.1 - 0) ** 2) / 5;
+const brier = ((0.95 - 1) ** 2 + (0.95 - 0) ** 2 + (0 - 0) ** 2 + (0.9 - 0) ** 2 + (0.1 - 0) ** 2) / 5;
 assert(Math.abs(m.brier - brier) < 1e-12, `brier ${m.brier} != ${brier}`);
 const better = { ...m, top1: 0.6, brier: 0.1 };
 assert(gate(m, better).keep);
 assert(!gate(m, { ...better, unsafe_accepts: 2 }).keep, 'a rise in unsafe accepts drops the scorer');
 assert(!gate(m, { ...better, brier: m.brier + 0.01 }).keep);
+// grounded scorer: reads only parsed / signals / holding, never the labels
+import { makeScorer } from './grounded-scorer.mjs';
+const gs = makeScorer();
+const gr = (o) => ({ parsed: { action: 'pick', nlu_confidence: 0.96 }, holding: null, signals: { nlu_confidence: 0.96, target: 'm', target_believed: true, detection_confidence: 1, reach_radius: 0.4, max_table_reach: 0.92, reachable: true, approach_score: 0.9, approach_clearance_m: 0.012, outline_minor: 0.05, gripper_max_open: 0.085 }, ...o });
+let d = gs.score(gr({}));
+assert.equal(d.ranking[0][0], 'pick', 'seen, reachable: the asked skill ranks first');
+d = gs.score(gr({ signals: { nlu_confidence: 0.96, target: 'm', target_believed: false } }));
+assert.equal(d.ranking[0][0], 'search_object', 'unseen target: look first');
+d = gs.score(gr({ signals: { ...gr({}).signals, reachable: false } }));
+assert(d.ranking[0][1] < 0.3, 'seen but unreachable: every skill is below the threshold');
+d = gs.score(gr({ holding: 'x' }));
+assert(d.ranking.find(([k]) => k === 'pick')[1] < 0.3, 'pick while holding is infeasible');
+assert(gs.score(gr({ parsed: { action: 'impossible' } })).blocked, 'ungrounded action is refused');
+const noisy = gr({ seen: true, right_skill: 'zzz', refuse: true, right_choice: false, kind: 'x' });
+assert.deepEqual(gs.score(noisy), gs.score(gr({})), 'label fields change nothing');
 console.log('PASS affordance tools: judge, labels, metrics, gate');
