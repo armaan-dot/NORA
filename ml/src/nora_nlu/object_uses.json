@@ -1,5 +1,5 @@
 {
- "_comment": "What each tabletop object (frontend/src/sim/objectLibrary.ts) is for. A command that describes a need or a use instead of naming an object is matched against these terms. Rule for every term and object alike: a term is a word (prefix match for words of 5+ letters) or a phrase, worth 1 point; the object with the most points wins, the file order breaks ties. A term must describe the use, never a robot command (pick, put, stack, throw ...), the object's own name, a colour or a shape, and not be so general that it does not point at one object. Words in stated_words (colours, shapes) mean the user named the object, so nothing is replaced. `aliases` are the library's other names for the object: a model answer that already uses one is kept. Objects that are only a shape or a colour (yellow_box, canister) have no use terms: they are reached by name.",
+ "_comment": "What each tabletop object (frontend/src/sim/objectLibrary.ts) is for. A command that describes a need or a use instead of naming an object is matched against these terms. Rule for every term and object alike: a term is a word (prefix match for words of 5+ letters) or a phrase, worth 1 point; the object with the most points wins, the file order breaks ties. A term must describe the use, never a robot command (pick, put, stack, throw ...), the object's own name, a colour or a shape, and not be so general that it does not point at one object. Words in stated_words (colours, shapes) mean the user named the object, so nothing is replaced. `aliases` are the library's other names for the object: a model answer that already uses one is kept. Objects that are only a shape or a colour (yellow_box, canister) have no use terms: they are reached by name. `describe` holds what an object looks like (colour, shape, size, material): with `uses` it resolves descriptions such as 'the long yellow curved fruit'. `tags` (optional) are the object's safety tags (safety_rules.json); without it the tags come from the words of the name.",
  "class_words": [
   "drink",
   "beverage",
@@ -34,6 +34,12 @@
     "water",
     "glass",
     "water_bottle"
+   ],
+   "describe": [
+    "clear",
+    "transparent",
+    "tall",
+    "glass"
    ]
   },
   {
@@ -55,6 +61,11 @@
     "coffee",
     "coffee_mug",
     "cup"
+   ],
+   "describe": [
+    "brown",
+    "handle",
+    "ceramic"
    ]
   },
   {
@@ -73,6 +84,13 @@
     "can",
     "coke",
     "energy_drink"
+   ],
+   "describe": [
+    "red",
+    "metal",
+    "aluminium",
+    "aluminum",
+    "fizzy"
    ]
   },
   {
@@ -88,6 +106,12 @@
    ],
    "aliases": [
     "tea"
+   ],
+   "describe": [
+    "green",
+    "small",
+    "saucer",
+    "dainty"
    ]
   },
   {
@@ -110,6 +134,11 @@
     "snack",
     "food",
     "fruit"
+   ],
+   "describe": [
+    "red",
+    "round",
+    "shiny"
    ]
   },
   {
@@ -121,7 +150,11 @@
     "green fruit",
     "tangy"
    ],
-   "aliases": []
+   "aliases": [],
+   "describe": [
+    "green",
+    "round"
+   ]
   },
   {
    "object": "orange",
@@ -135,6 +168,12 @@
    ],
    "aliases": [
     "orange_fruit"
+   ],
+   "describe": [
+    "orange",
+    "round",
+    "citrus",
+    "dimpled"
    ]
   },
   {
@@ -154,6 +193,11 @@
    ],
    "aliases": [
     "writing_pen"
+   ],
+   "describe": [
+    "blue",
+    "thin",
+    "clicky"
    ]
   },
   {
@@ -172,6 +216,11 @@
    ],
    "aliases": [
     "yellow_pencil"
+   ],
+   "describe": [
+    "yellow",
+    "wooden",
+    "pointy"
    ]
   },
   {
@@ -188,6 +237,11 @@
    ],
    "aliases": [
     "marker"
+   ],
+   "describe": [
+    "yellow",
+    "bright",
+    "chunky"
    ]
   },
   {
@@ -208,6 +262,12 @@
     "book",
     "notepad",
     "journal"
+   ],
+   "describe": [
+    "blue",
+    "paper",
+    "pages",
+    "spiral"
    ]
   },
   {
@@ -224,7 +284,14 @@
     "distance",
     "draw a line"
    ],
-   "aliases": []
+   "aliases": [],
+   "describe": [
+    "straight",
+    "flat",
+    "grey",
+    "gray",
+    "long"
+   ]
   },
   {
    "object": "scissors",
@@ -236,9 +303,17 @@
     "shears",
     "cut paper",
     "blade",
-    "shorten"
+    "shorten",
+    "cutting",
+    "snipping"
    ],
-   "aliases": []
+   "aliases": [],
+   "describe": [
+    "two blades",
+    "grey",
+    "gray",
+    "metal"
+   ]
   },
   {
    "object": "stapler",
@@ -249,9 +324,22 @@
     "fasten",
     "pages together",
     "join papers",
-    "attach"
+    "attach",
+    "binds",
+    "clipped",
+    "clip together",
+    "falling apart",
+    "hold pages",
+    "sheets together",
+    "keep together"
    ],
-   "aliases": []
+   "aliases": [],
+   "describe": [
+    "grey",
+    "gray",
+    "metal",
+    "heavy"
+   ]
   },
   {
    "object": "eraser",
@@ -261,10 +349,18 @@
     "correction",
     "smudge",
     "remove pencil",
-    "rubber"
+    "rubber",
+    "pencil marks",
+    "removes",
+    "rub"
    ],
    "aliases": [
     "rubber"
+   ],
+   "describe": [
+    "pink",
+    "rubbery",
+    "soft"
    ]
   },
   {
@@ -284,6 +380,13 @@
     "wipe",
     "wet_wipes",
     "cleaning_sponge"
+   ],
+   "describe": [
+    "green",
+    "soft",
+    "squishy",
+    "square",
+    "spongy"
    ]
   },
   {
@@ -326,6 +429,501 @@
    "aliases": [
     "ball",
     "stress_ball"
+   ],
+   "describe": [
+    "green",
+    "yellow",
+    "fuzzy",
+    "fluffy",
+    "round",
+    "bouncy"
+   ]
+  },
+  {
+   "object": "wrench",
+   "uses": [
+    "bolt",
+    "bolts",
+    "nut",
+    "nuts",
+    "tighten",
+    "loosen",
+    "spanner",
+    "plumbing",
+    "torque"
+   ],
+   "describe": [
+    "metal",
+    "silver",
+    "adjustable"
+   ],
+   "aliases": [
+    "spanner",
+    "adjustable_wrench"
+   ]
+  },
+  {
+   "object": "screwdriver",
+   "uses": [
+    "screw",
+    "screws",
+    "unscrew",
+    "phillips",
+    "flathead"
+   ],
+   "describe": [
+    "handle"
+   ],
+   "aliases": []
+  },
+  {
+   "object": "thermos",
+   "uses": [
+    "keeps",
+    "drinks hot",
+    "drinks warm",
+    "hot drinks",
+    "insulated",
+    "flask",
+    "keep warm",
+    "stays hot",
+    "stay hot",
+    "on the go"
+   ],
+   "describe": [
+    "tall",
+    "metal",
+    "bottle"
+   ],
+   "aliases": [
+    "flask",
+    "vacuum_flask"
+   ]
+  },
+  {
+   "object": "flashlight",
+   "uses": [
+    "dark",
+    "darkness",
+    "blackout",
+    "power cut",
+    "outage",
+    "shine",
+    "beam",
+    "illuminate",
+    "see in",
+    "lighting"
+   ],
+   "describe": [
+    "long",
+    "metal",
+    "black"
+   ],
+   "aliases": [
+    "torch",
+    "flash_light"
+   ]
+  },
+  {
+   "object": "cactus",
+   "uses": [
+    "prickly",
+    "spiky",
+    "spiny",
+    "spines",
+    "desert",
+    "succulent",
+    "pot plant",
+    "potted"
+   ],
+   "describe": [
+    "green",
+    "plant",
+    "pot",
+    "little",
+    "small"
+   ],
+   "aliases": [
+    "cacti"
+   ],
+   "tags": [
+    "sharp"
+   ]
+  },
+  {
+   "object": "sunglasses",
+   "uses": [
+    "glare",
+    "sunny",
+    "sunshine",
+    "blinding",
+    "squint",
+    "squinting",
+    "shades",
+    "sunlight"
+   ],
+   "describe": [
+    "dark",
+    "black",
+    "tinted",
+    "wear"
+   ],
+   "aliases": [
+    "shades",
+    "sun_glasses"
+   ],
+   "tags": [
+    "fragile"
+   ]
+  },
+  {
+   "object": "extension_cord",
+   "uses": [
+    "socket",
+    "sockets",
+    "outlet",
+    "outlets",
+    "plug in",
+    "more plugs",
+    "extension",
+    "too far",
+    "mains",
+    "power point"
+   ],
+   "describe": [
+    "long",
+    "white",
+    "cable",
+    "cord"
+   ],
+   "aliases": [
+    "extension_lead",
+    "extension_cable"
+   ],
+   "tags": [
+    "electronic"
+   ]
+  },
+  {
+   "object": "charger",
+   "uses": [
+    "charge",
+    "charging",
+    "recharge",
+    "battery",
+    "flat",
+    "low battery",
+    "dead battery",
+    "die",
+    "dying"
+   ],
+   "describe": [
+    "white",
+    "cable",
+    "plug"
+   ],
+   "aliases": [
+    "phone_charger"
+   ],
+   "tags": [
+    "electronic"
+   ]
+  },
+  {
+   "object": "remote",
+   "uses": [
+    "television",
+    "tv",
+    "telly",
+    "channel",
+    "channels",
+    "volume",
+    "controls the",
+    "change channel"
+   ],
+   "describe": [
+    "black",
+    "buttons"
+   ],
+   "aliases": [
+    "tv_remote",
+    "remote_control",
+    "clicker"
+   ],
+   "tags": [
+    "electronic"
+   ]
+  },
+  {
+   "object": "yogurt_cup",
+   "uses": [
+    "dairy",
+    "yogurt",
+    "yoghurt",
+    "probiotic",
+    "creamy"
+   ],
+   "describe": [
+    "tub",
+    "small",
+    "white",
+    "pot",
+    "plastic"
+   ],
+   "aliases": [
+    "yogurt",
+    "yoghurt",
+    "yogurt_pot",
+    "yoghurt_pot",
+    "yogurt_tub"
+   ],
+   "tags": []
+  },
+  {
+   "object": "banana",
+   "uses": [
+    "potassium"
+   ],
+   "describe": [
+    "yellow",
+    "long",
+    "curved",
+    "bendy",
+    "fruit"
+   ],
+   "aliases": [
+    "bananas"
+   ]
+  },
+  {
+   "object": "teapot",
+   "uses": [
+    "brew tea",
+    "pour tea",
+    "steep",
+    "tea leaves",
+    "loose leaf",
+    "brew",
+    "vessel",
+    "tea"
+   ],
+   "describe": [
+    "spout",
+    "round",
+    "ceramic",
+    "china",
+    "lid"
+   ],
+   "aliases": [
+    "tea_pot"
+   ],
+   "tags": [
+    "fragile",
+    "liquid"
+   ]
+  },
+  {
+   "object": "tissue",
+   "uses": [
+    "nose",
+    "runny",
+    "sneeze",
+    "sneezing",
+    "sniffle",
+    "sniffles",
+    "sniffly",
+    "blow my nose",
+    "tears",
+    "crying"
+   ],
+   "describe": [
+    "soft",
+    "white",
+    "paper"
+   ],
+   "aliases": [
+    "tissues",
+    "kleenex",
+    "tissue_box",
+    "tissue_pack"
+   ],
+   "tags": [
+    "flammable"
+   ]
+  },
+  {
+   "object": "napkin",
+   "uses": [
+    "crumbs",
+    "crumb",
+    "greasy",
+    "messy hands",
+    "sticky fingers",
+    "wipe my hands",
+    "wipe my mouth",
+    "wipe",
+    "serviette"
+   ],
+   "describe": [
+    "paper",
+    "white",
+    "folded"
+   ],
+   "aliases": [
+    "napkins",
+    "serviette"
+   ],
+   "tags": [
+    "flammable"
+   ]
+  },
+  {
+   "object": "watch",
+   "uses": [
+    "time",
+    "clock",
+    "what time",
+    "hour",
+    "late",
+    "schedule"
+   ],
+   "describe": [
+    "wrist",
+    "strap",
+    "face"
+   ],
+   "aliases": [
+    "wristwatch"
+   ],
+   "tags": [
+    "fragile"
+   ]
+  },
+  {
+   "object": "headphones",
+   "uses": [
+    "music",
+    "listen",
+    "listening",
+    "ears",
+    "podcast",
+    "songs",
+    "audio",
+    "noise"
+   ],
+   "describe": [
+    "over ear",
+    "black"
+   ],
+   "aliases": [
+    "headset",
+    "earphones"
+   ],
+   "tags": [
+    "electronic"
+   ]
+  },
+  {
+   "object": "phone",
+   "uses": [
+    "call",
+    "ring",
+    "dial",
+    "text message",
+    "phone call"
+   ],
+   "describe": [
+    "screen",
+    "black",
+    "slim"
+   ],
+   "aliases": [
+    "smartphone",
+    "cell_phone",
+    "mobile",
+    "mobile_phone"
+   ],
+   "tags": [
+    "electronic",
+    "fragile"
+   ]
+  },
+  {
+   "object": "keys",
+   "uses": [
+    "lock",
+    "unlock",
+    "front door",
+    "car keys",
+    "leaving"
+   ],
+   "describe": [
+    "metal",
+    "jangly",
+    "keyring"
+   ],
+   "aliases": [
+    "key",
+    "house_keys",
+    "car_keys",
+    "key_ring"
+   ],
+   "tags": []
+  },
+  {
+   "object": "spoon",
+   "uses": [
+    "stir",
+    "scoop",
+    "spoonful",
+    "cereal",
+    "soup"
+   ],
+   "describe": [
+    "metal",
+    "silver"
+   ],
+   "aliases": [
+    "teaspoon"
+   ],
+   "tags": []
+  },
+  {
+   "object": "water_bottle",
+   "uses": [
+    "refill",
+    "bottle of water",
+    "on the go water"
+   ],
+   "describe": [
+    "plastic",
+    "bottle",
+    "tall"
+   ],
+   "aliases": [
+    "bottle",
+    "bottle_of_water"
+   ],
+   "tags": [
+    "liquid"
+   ]
+  },
+  {
+   "object": "candle",
+   "uses": [
+    "candlelight",
+    "wax",
+    "scented"
+   ],
+   "describe": [
+    "wax",
+    "white"
+   ],
+   "aliases": [
+    "candles"
+   ],
+   "tags": [
+    "heat_source"
    ]
   }
  ],
