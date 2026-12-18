@@ -97,6 +97,24 @@ class TestSayCanPlanner:
         assert plan.steps == []
         assert plan.completed is False
 
+    @pytest.mark.parametrize(
+        ("query", "actions"),
+        [
+            ("open the gripper", ["open_gripper", "done"]),
+            ("close the gripper", ["close_gripper", "done"]),
+            ("go home", ["go_home", "done"]),
+        ],
+    )
+    def test_gripper_and_home_actions_run_once(self, query: str, actions: list[str]) -> None:
+        plan = self.planner.plan(query)
+        assert [s.option.action_type for s in plan.steps] == actions
+
+    def test_two_different_actions_both_run(self) -> None:
+        world = WorldState.default()
+        world.robot.gripper_state = "closed"
+        plan = self.planner.plan("open the gripper and go home", initial_world_state=world)
+        assert [s.option.action_type for s in plan.steps] == ["open_gripper", "go_home", "done"]
+
     def test_spill_sequential_plan(self) -> None:
         plan = self.planner.plan("I spilled my drink, can you help?")
         assert len(plan.steps) >= 2

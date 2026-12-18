@@ -183,6 +183,16 @@ class TestAffordanceWorkflow:
         assert best.skill_name != "pick"
         assert result.executed_skill == "pick"
 
+    def test_explicit_words_are_refused_without_an_error(self) -> None:
+        workflow = AffordanceWorkflow()
+
+        result = workflow.run("pick up the damn apple")
+
+        assert result.success is False
+        assert result.executed_skill is None
+        assert "Cannot process explicit words" in result.message
+        assert workflow.world_state.robot.held_object is None
+
     def test_metrics_logger_saves_valid_csv(self) -> None:
         logger = AffordanceMetricsLogger()
         workflow = AffordanceWorkflow(metrics_logger=logger)

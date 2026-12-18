@@ -161,6 +161,10 @@ class AffordanceWorkflow:
         """Parse natural language command into validated Intent."""
         if self._parser is not None:
             raw_dict = self._parser.parse(utterance)
+            if raw_dict["action"] == "explicit_blocked":
+                # Not an Intent action: the arm does nothing, and run() reports the error as the reason
+                parameters = {"error": "Cannot process explicit words.", **raw_dict["parameters"]}
+                raw_dict = {**raw_dict, "action": "unknown", "parameters": parameters}
             return Intent.from_dict(raw_dict)
 
         # Basic fallback parser if no ML parser is loaded
@@ -236,7 +240,10 @@ class AffordanceWorkflow:
         asked = next((s for s in scores if s.skill_name == action), None)
         refusal = ""
         if asked is None:
-            refusal = f"Nothing executed: no skill matches the request (parsed as '{action}')."
+            reason = intent.parameters.get("error") or (
+                f"no skill matches the request (parsed as '{action}')."
+            )
+            refusal = f"Nothing executed: {reason}"
         elif asked.combined_score < self.score_threshold:
             refusal = (
                 f"No viable skill passed affordance threshold ({self.score_threshold}). "

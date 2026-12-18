@@ -261,9 +261,13 @@ class SayCanScorer:
             # Every exemplar ends pick, place, done: above any pick (0.98 at most), so the plan does not loop
             if hist and hist[-1] == "place":
                 return 0.99
-            # If at least one productive skill has been executed, 'done' becomes attractive
-            if any("pick" in h or "place" in h for h in hist):
+            # Once any skill has been executed, 'done' becomes attractive
+            if hist:
                 return 0.85
+            return _NOT_REQUESTED
+
+        # A gripper or home action that has been done is not needed again
+        if option.action_type in {"open_gripper", "close_gripper", "go_home"} and option.action_type in hist:
             return _NOT_REQUESTED
 
         # 2. Check direct object mention in query
