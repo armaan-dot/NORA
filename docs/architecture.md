@@ -347,7 +347,7 @@ Physical/Simulated Robot
 | Orchestrator | Skill Library | In-process call (Phase 1) / ROS 2 topic (Phase 2+) | `SkillPlan` |
 | Skill Library | MoveIt2 | ROS 2 action | `moveit_msgs/MoveGroup` |
 | Skill Library | Gripper | ROS 2 action | `control_msgs/GripperCommand` |
-| Config | All | YAML config file | `nora_config.yaml` |
+| Config | ROS 2 nodes | ROS 2 parameters | `config/*.yaml` in each package |
 
 ---
 
@@ -366,23 +366,15 @@ Physical/Simulated Robot
 
 ## Configuration and Tunability
 
-All tunable parameters live in `config/nora_config.yaml`:
+There is no single config file. Each ROS 2 package keeps its own settings, and a few are parameters with defaults in the code. Paths are relative to `ros2_ws/src/` unless they start with `core/`.
 
-```yaml
-nlu:
-  confidence_threshold: 0.7
+| Setting | Default | Where |
+|---|---|---|
+| NLU `model_path`, `confidence_threshold` | `""`, `0.5` | `nora_nlu_node/config/nlu.yaml` |
+| Affordance `usefulness_weight`, `feasibility_weight` | `0.6`, `0.4` | `nora_affordance/config/weights.yaml` |
+| Orchestrator `score_threshold` (lowest score it acts on) | `0.3` | parameter in `nora_orchestrator/nora_orchestrator/orchestrator_node.py` |
+| Orchestrator `max_replanning_attempts` | `3` | parameter in `nora_orchestrator/nora_orchestrator/orchestrator_node.py` |
+| Planner `top_k` | `5` | argument in `core/nora_core/planner.py` |
+| Joint limits | per joint | `nora_description/config/joint_limits.yaml`, `nora_moveit_config/config/joint_limits.yaml` |
 
-affordance:
-  weights:
-    usefulness: 0.6
-    feasibility: 0.4
-  min_combined_score: 0.3
-
-planner:
-  top_k: 3
-  max_replan_attempts: 3
-
-robot:
-  description: ur5e      # ur5e | xarm7
-  home_joint_positions: [0.0, -1.57, 0.0, -1.57, 0.0, 0.0]
-```
+Perception, the world model, the skills, the behaviour tree executor and the controllers also have their own files under each package's `config/` folder.

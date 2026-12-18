@@ -12,7 +12,6 @@
   <!-- ROS 2 runtime deps -->
   <exec_depend>rclpy</exec_depend>
   <exec_depend>nora_interfaces</exec_depend>
-  <!-- Install the model runtime with: pip install transformers torch -->
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

@@ -362,12 +362,11 @@ class LocalMLParser(IntentParser):
     Parameters
     ----------
     model_path:
-        Path to ``nora_nlu_model.json`` or Hugging Face directory.
+        Path to a model JSON file. Empty finds ``ml/models/nora_nlu_model.json``.
     """
 
     def __init__(self, model_path: str = "") -> None:
         self.model_data: dict[str, Any] | None = None
-        self._hf_pipeline = None
 
         candidate_path = Path(model_path) if model_path else self._find_default_model_path()
 
@@ -376,13 +375,6 @@ class LocalMLParser(IntentParser):
                 self.model_data = json.loads(candidate_path.read_text(encoding="utf-8"))
             except Exception:
                 self.model_data = None
-        elif candidate_path and candidate_path.is_dir():
-            # Optional Hugging Face pipeline if directory is provided
-            try:
-                from transformers import pipeline
-                self._hf_pipeline = pipeline("text-generation", model=str(candidate_path))
-            except Exception:
-                pass
 
     @staticmethod
     def _find_default_model_path() -> Path | None:

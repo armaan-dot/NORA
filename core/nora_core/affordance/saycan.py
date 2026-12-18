@@ -165,7 +165,7 @@ class SayCanPlan:
         for idx, step in enumerate(self.steps, 1):
             opt = step.option.description
             lines.append(
-                f"  {idx}. {opt:<35} | LLM P: {step.language_prob:.3f} | "
+                f"  {idx}. {opt:<35} | Language P: {step.language_prob:.3f} | "
                 f"Affordance V: {step.affordance_val:.3f} | Score: {step.combined_score:.3f}"
             )
         lines.append(f"Plan Status: {'Completed' if self.completed else 'Truncated'}")

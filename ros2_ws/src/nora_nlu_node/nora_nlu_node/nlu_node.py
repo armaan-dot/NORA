@@ -12,7 +12,7 @@ publishes the resulting Intent, and returns it in the service response.
 
 ROS Parameters
 --------------
-model_path           : str = ""         — path to local ML model JSON or HuggingFace dir
+model_path           : str = ""         — path to local ML model JSON
 confidence_threshold : float = 0.5      — intents below this are flagged low-confidence
 """
 
