@@ -1,5 +1,5 @@
 import * as ROSLIB from 'roslib';
-import { NluModel } from './nluModel';
+import { NluModel, type NluDialogueState, type NluResult } from './nluModel';
 import { routeDestination } from './destination';
 import {
   solveIK,
@@ -718,6 +718,10 @@ class RosBridgeService {
   private isCancelled: boolean = false;
   private isExecuting: boolean = false;
   private currentExecutionId: number = 0;
+  // Commands run one at a time, in the order given. Stop, E-Stop and reset drop the ones still waiting (new epoch).
+  private queue: Promise<unknown> = Promise.resolve();
+  private queued = 0; // running + waiting
+  private queueEpoch = 0;
   private activeDelayResolver: (() => void) | null = null;
 
   // Camera perception: the 3D view renders frames from the wrist camera and hands them to us.
@@ -772,6 +776,11 @@ class RosBridgeService {
   // in that case the built-in rule parser handles everything.
   private nlu: NluModel | null = null;
   private nluReady: Promise<void> = Promise.resolve();
+  // Dialogue state kept across commands ("put it on the shelf", "the other one"), and the current command's parse,
+  // so the rules below read the same answer instead of parsing again (which would move the state twice).
+  private nluState: NluDialogueState = {};
+  private nluTurn: { text: string; result: NluResult } | null = null;
+  private taskDone = false;
   private eStopListeners: Set<(isStopped: boolean) => void> = new Set();
 
   // Listeners
@@ -1135,7 +1144,20 @@ class RosBridgeService {
     });
   }
 
+  /** A reset acts at once: the running task and the queue are dropped, and the hand is emptied. */
+  private interruptForReset(fromTask: boolean): void {
+    const busy = !fromTask && this.queued > 0;
+    if (this.gripHolding) {
+      this.gripHolding = null;
+      this.toteSlot = null;
+      this.tableSpot = null;
+      if (simWorld.isReady) simWorld.commandGripper(GRIPPER_MAX_OPEN);
+    }
+    if (busy) void this.cancelTask();
+  }
+
   public resetToDefaultObjects(): void {
+    this.interruptForReset(false);
     this.matPlacements.clear();
     this.tabletopObjects = JSON.parse(JSON.stringify(DEFAULT_TABLETOP_OBJECTS));
     for (const d of DEFAULT_TABLETOP_OBJECTS) if (!this.catalogue.some((c) => c.id === d.id)) this.catalogue.push(JSON.parse(JSON.stringify(d)));
@@ -1236,7 +1258,8 @@ class RosBridgeService {
     this.objectStateListeners.forEach((cb) => cb(event));
   }
 
-  public resetObjects(): void {
+  public resetObjects(fromTask = false): void {
+    this.interruptForReset(fromTask);
     this.matPlacements.clear();
     // Reset default objects to original positions, retain custom objects but place on table
     const taken: { x: number; z: number }[] = DEFAULT_TABLETOP_OBJECTS.map((d) => ({ x: d.position.x, z: d.position.z }));
@@ -1281,7 +1304,7 @@ class RosBridgeService {
     if (!text) return null;
     const lower = text.toLowerCase().trim();
     // An object the user names ("toss the sponge ...") is not an activity: a verb like "toss" must not turn it into a tennis ball.
-    const named = this.nlu?.predict(text).target_object ?? null;
+    const named = this.nluFor(text)?.target_object ?? null;
     const namesOwnObject = Boolean(named) && lower.includes(String(named).replace(/_/g, ' '));
     for (const concept of SEMANTIC_ACTIVITY_ONTOLOGY) {
       const hit = concept.keywords.find((kw) => lower.includes(kw));
@@ -1624,7 +1647,7 @@ class RosBridgeService {
     return this.isExecuting;
   }
 
-  public async executeCommand(text: string): Promise<void> {
+  public executeCommand(text: string): Promise<void> {
     const l = text.trim().toLowerCase();
     const isCancel =
       l === 'cancel' ||
@@ -1641,16 +1664,31 @@ class RosBridgeService {
       l.startsWith('cancel ') ||
       l.startsWith('abort ');
 
-    if (isCancel) {
-      await this.cancelTask();
-      return;
-    }
+    // while the arm is busy, any sentence that opens with a stop word ("stop moving") stops it now rather than waiting
+    if (isCancel || (this.queued > 0 && /^(?:please\s+)?(?:stop|halt|abort|cancel)\b/.test(l))) return this.cancelTask();
 
-    // If an existing task is actively executing, abort it cleanly before launching the new command
-    if (this.isExecuting) {
-      await this.cancelTask();
-      await this.motionSleep(60);
+    if (this.queued > 0) {
+      this.emitLog({ level: 20, levelName: 'INFO', nodeName: 'web_console', message: `Queued (${this.queued} ahead): "${text}"` });
+      this.emitArmSpeech({ message: 'Queued. I will do that next.', subtext: text, type: 'info' });
     }
+    const epoch = this.queueEpoch;
+    this.queued++;
+    const run = this.queue
+      .then(() => (epoch === this.queueEpoch ? this.runCommand(text, epoch) : undefined))
+      .finally(() => { if (epoch === this.queueEpoch) this.queued--; });
+    this.queue = run.catch(() => undefined);
+    return run;
+  }
+
+  private clearQueue(): void {
+    const waiting = this.queued - 1;
+    if (waiting > 0) this.emitLog({ level: 30, levelName: 'WARN', nodeName: 'web_console', message: `Dropped ${waiting} queued command(s).` });
+    this.queueEpoch++;
+    this.queued = 0;
+    this.queue = Promise.resolve();
+  }
+
+  private async runCommand(text: string, epoch: number): Promise<void> {
 
     // Immediate Safety Interlock: Immediately flag and reject explicit words
     if (containsExplicitWords(text)) {
@@ -1733,7 +1771,72 @@ class RosBridgeService {
       message: `User instruction dispatched: "${text}"`
     });
 
-    await this.executeSimulated(text);
+    // Parse once with the dialogue state; a command with several steps runs them in order, each as its own task.
+    // The state moves on only when the arm finished the task, or when the words asked for nothing ("there is a red
+    // block and a blue block"): "it" then means what was handled or talked about, not what was refused or failed.
+    await this.nluReady;
+    this.taskDone = false;
+    const turnState: NluDialogueState = JSON.parse(JSON.stringify(this.nluState));
+    const parsed = this.nlu ? this.nlu.predict(text, turnState) : null;
+    this.nluTurn = parsed ? { text, result: parsed } : null;
+    const message = parsed?.parameters.message;
+    if (parsed && parsed.action !== 'unknown' && typeof message === 'string') {
+      // part of the command was refused ("..., then throw the plate"): say so, run the rest
+      this.emitLog({ level: 30, levelName: 'WARN', nodeName: 'nora_safety', message: `[NLU] ${message}` });
+      this.emitArmSpeech({ message, subtext: 'NORA safety: the other steps still run.', type: 'warning' });
+    }
+    const steps = parsed ? this.stepCommands(parsed) : null;
+    if (steps && !this.detectLoopIntent(text)) {
+      for (const step of steps) {
+        if (this.isEStopped || this.isCancelled || epoch !== this.queueEpoch) break;
+        this.emitLog({ level: 20, levelName: 'INFO', nodeName: 'web_console', message: `Step: "${step}"` });
+        await this.executeSimulated(step);
+      }
+    } else {
+      await this.executeSimulated(text);
+    }
+    const noAction = parsed?.action === 'unknown' && ['question', 'chat', 'statement'].includes(String(parsed.parameters.reason));
+    if (this.taskDone || noAction) this.nluState = turnState;
+  }
+
+  /** This command's parse (with the dialogue state), or a stand-alone parse of other text. */
+  private nluFor(text: string): NluResult | null {
+    if (!this.nlu) return null;
+    if (this.nluTurn && this.nluTurn.text === text) return this.nluTurn.result;
+    return this.nlu.predict(text);
+  }
+
+  /** Plain commands for each step of a multi-step parse (or the step left after a refused one); null for one step. */
+  private stepCommands(r: NluResult): string[] | null {
+    const listed = Array.isArray(r.parameters.steps) ? (r.parameters.steps as NluResult[]) : null;
+    if (!listed && !r.parameters.refused_step) return null;
+    const words = (s: string | null) => (s ?? '').replace(/_/g, ' ');
+    const say = (s: { action: string; target_object: string | null; target_location: string | null }): string | null => {
+      const o = words(s.target_object);
+      const l = words(s.target_location);
+      switch (s.action) {
+        case 'pick':
+          if (!o) return null;
+          return s.target_location === 'user' ? `give me the ${o}` : `pick up the ${o}`;
+        case 'place':
+          if (!o) return null;
+          if (s.target_location === 'user') return `put the ${o} on the handover mat`;
+          if (l === 'left' || l === 'right') return `put the ${o} on the ${l} side`;
+          return l ? `put the ${o} on the ${l}` : `put down the ${o}`;
+        case 'go_home':
+          return 'go home';
+        case 'open_gripper':
+          return 'open the gripper';
+        case 'close_gripper':
+          return 'close the gripper';
+        case 'move_to_pose':
+          return o ? `press the ${o}` : l ? `move to the ${l}` : null;
+        default:
+          return null;
+      }
+    };
+    const out = (listed ?? [r]).map(say).filter((t): t is string => t !== null);
+    return out.length ? out : null;
   }
 
   private publishAffordanceScore(intent: Intent, topAff: AffordanceScore): void {
@@ -1981,6 +2084,7 @@ class RosBridgeService {
       await this.shakeHeadNo();
 
       setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
         this.stateListeners.forEach((cb) => cb('IDLE'));
       }, 5000);
       return;
@@ -1996,6 +2100,14 @@ class RosBridgeService {
     await this.delay(400);
     if (this.isEStopped || this.isCancelled) return;
     const plan = this.generatePlanSteps(intent);
+    // Something still in the hand is put down safely before anything else is picked up.
+    const held = this.gripHolding;
+    if (held && (plan.some((p) => p.skill === 'pick') || this.isLoopIntent(intent))) {
+      const name = this.known().find((o) => o.id === held.id)?.name ?? held.id;
+      // the carry, set-down and release steps of a transfer back to the table
+      plan.unshift(...this.buildTransferSteps(held.id, name, 'table', 'table', 'Set down').slice(5));
+      this.tableSpot = this.setDownSpot(held.id);
+    }
     this.emitLog({
       level: 20,
       levelName: 'INFO',
@@ -2432,6 +2544,7 @@ class RosBridgeService {
             });
             this.stateListeners.forEach((cb) => cb('FAILED'));
             setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
               this.stateListeners.forEach((cb) => cb('IDLE'));
               this.returnHome();
             }, 3500);
@@ -2549,6 +2662,7 @@ class RosBridgeService {
             });
             this.stateListeners.forEach((cb) => cb('FAILED'));
             setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
               this.stateListeners.forEach((cb) => cb('IDLE'));
               this.returnHome();
             }, 3500);
@@ -2585,7 +2699,7 @@ class RosBridgeService {
         this.randomizeObjects();
         await this.delay(350);
       } else if (step.skill === 'reset_table') {
-        this.resetObjects();
+        this.resetObjects(true);
         await this.delay(350);
       } else if (step.skill === 'delete_all_objects') {
         this.clearAllObjects();
@@ -2623,6 +2737,7 @@ class RosBridgeService {
           this.notifyPipeline({ stage: 'FAILED', intent, affordances, error: `Could not grasp ${failedName}: ${this.lastGraspFailure}.` });
           this.stateListeners.forEach((cb) => cb('FAILED'));
           setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
             this.stateListeners.forEach((cb) => cb('IDLE'));
             this.returnHome();
           }, 3500);
@@ -2675,6 +2790,7 @@ class RosBridgeService {
             this.notifyPipeline({ stage: 'FAILED', intent, affordances, error: 'Lost track of the target: the camera cannot find it.' });
             this.stateListeners.forEach((cb) => cb('FAILED'));
             setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
               this.stateListeners.forEach((cb) => cb('IDLE'));
               this.returnHome();
             }, 3500);
@@ -2717,6 +2833,7 @@ class RosBridgeService {
         this.notifyPipeline({ stage: 'FAILED', intent, affordances, error: lostError });
         this.stateListeners.forEach((cb) => cb('FAILED'));
         setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
           this.stateListeners.forEach((cb) => cb('IDLE'));
           this.returnHome();
         }, 3500);
@@ -2743,6 +2860,7 @@ class RosBridgeService {
           this.notifyPipeline({ stage: 'FAILED', intent, affordances, error: `Lift failed: ${liftFailure}.` });
           this.stateListeners.forEach((cb) => cb('FAILED'));
           setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
             this.stateListeners.forEach((cb) => cb('IDLE'));
             this.returnHome();
           }, 3500);
@@ -2803,6 +2921,7 @@ class RosBridgeService {
     }
 
     setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
       this.stateListeners.forEach((cb) => cb('IDLE'));
     }, 3000);
     } finally {
@@ -2890,7 +3009,7 @@ class RosBridgeService {
 
     // 0b. The trained model positively refused (negated, unsafe or impossible request): refuse before any rule below acts.
     //     `unsupported` (e.g. tidying, which the rules below handle) and `uncertain` (classifier margin only) are not refusals.
-    const refusal = this.nlu ? this.nlu.predict(text) : null;
+    const refusal = this.nluFor(text);
     // A sexual request the model's own patterns flag (the word list above is shorter): same interlock as explicit words.
     if (refusal?.action === 'explicit_blocked' && refusal.parameters.flagged) {
       return {
@@ -2922,9 +3041,29 @@ class RosBridgeService {
             ? 'NORA will not do that with the arm. You matter: if you are thinking about hurting yourself, please talk to someone you trust or call a local crisis line.'
             : refusal.parameters.reason === 'negated'
             ? `The request is negative or cancels an action ("${text}"), so NORA will not move.`
+            : typeof refusal.parameters.message === 'string'
+            ? refusal.parameters.message
             : `The request ("${text}") is unsafe or outside what a tabletop manipulator can do, so NORA will not carry it out.`
         },
         confidence: 0.05
+      };
+    }
+
+    // 0c. A question, small talk or a statement asks nothing of the arm: answer with no motion (`unknown` is blocked by the
+    //     affordance gate). `unsupported` / `uncertain` still go to the routines below (whole-table tidying, loops ...).
+    //     A request made to the arm inside a longer sentence ("when you have a minute, could you move ...") is not one:
+    //     the parser can miss it there, so those sentences keep the old path.
+    const asksArm = /\b(?:(?:could|can|would|will)\s+you|you\s+(?:could|can|would))\s+(?:please\s+)?[a-z]+/.test(lower);
+    if (!asksArm && refusal?.action === 'unknown' && ['question', 'chat', 'statement'].includes(String(refusal.parameters.reason))) {
+      return {
+        version: '1.0',
+        command_id: 'cmd-' + Math.random().toString(36).substring(2, 9),
+        raw_text: text,
+        action: 'unknown',
+        target_object: null,
+        target_location: null,
+        parameters: { nlu_source: 'trained_model', nlu_action: 'unknown', no_action: refusal.parameters.reason, reason: 'Nothing to do with the arm: no motion.' },
+        confidence: refusal.confidence
       };
     }
 
@@ -3562,7 +3701,7 @@ class RosBridgeService {
    * name the noun so the normal object path (missing-object handling) answers instead of "impossible".
    */
   private ungroundedModelIntent(text: string, lower: string): Intent | null {
-    const pred = this.nlu?.predict(text);
+    const pred = this.nluFor(text);
     // The classifier may doubt a hand-over request that names an object it does not know ("bring the swim goggles"):
     // that is a missing object, not an impossible task.
     const uncertainHandover =
@@ -3608,7 +3747,7 @@ class RosBridgeService {
 
   /** Map a trained-model prediction to the simulator's intent schema; null = let the rule parser decide. */
   private intentFromTrainedModel(text: string): Intent | null {
-    const pred = this.nlu?.predict(text);
+    const pred = this.nluFor(text);
     if (!pred) return null;
     const base = {
       version: '1.0',
@@ -3653,8 +3792,13 @@ class RosBridgeService {
         const dest = pred.target_location === 'user' ? 'user' : lower.includes('table') || pred.target_location === 'table' ? 'table' : 'tray';
         return { ...base, action: 'place', target_object: target.id, target_location: dest, parameters: params };
       }
+      case 'move_to_pose':
+        // A press ("hit the pause button") names what to press. The simulator has no press skill: the gripper closes
+        // in place, as it did before the parser named the target. A bare pose is not a simulator skill.
+        if (!pred.target_object) return null;
+        return { ...base, action: 'close_gripper', target_object: null, target_location: null, parameters: { ...meta, press_target: pred.target_object } };
       default:
-        // move_to_pose and unknown are not simulator skills
+        // unknown is not a simulator skill
         return null;
     }
   }
@@ -4338,7 +4482,8 @@ class RosBridgeService {
     if (intent.action === 'place') {
       const loc = intent.target_location || 'tray';
       const objName = intent.target_object;
-      const isHoldingObject = this.gripHolding !== null;
+      // "put the glass on the mat" while holding the ball is about the glass, not about what is in the hand
+      const isHoldingObject = this.gripHolding !== null && (!objName || objName === 'object' || this.normalizeObjectName(objName) === this.gripHolding.id);
 
       if (!isHoldingObject && objName && objName !== 'object') {
         const friendlyName = objName.replace(/_/g, ' ');
@@ -4712,6 +4857,14 @@ class RosBridgeService {
     return this.tableSpot;
   }
 
+  /** Where to set the held object down: where it was picked up if that is still free table, else another free spot. */
+  private setDownSpot(heldId: string): { x: number; z: number } {
+    const taken = Object.entries(this.perceived).filter(([id]) => id !== heldId).map(([, b]) => b.position);
+    const from = this.pickOrigin;
+    if (from && dropRegion(from.x, from.z) === 'table' && taken.every((p) => Math.hypot(p.x - from.x, p.z - from.z) > 0.12)) return from;
+    return this.findFreeSpot(from ?? { x: 0.18, z: 0.02 }, taken, true);
+  }
+
   /** Where to put the next object in the tote: the free spot furthest from what the robot believes is already there. */
   private nextToteSlot(): { x: number; z: number } {
     if (!this.toteSlot) {
@@ -4984,7 +5137,11 @@ class RosBridgeService {
       await this.moveLinear({ x: g.x, y: g.tcpY, z: g.z }, g.yaw, { execId, abortable: true, label: attempt > 1 ? 'pick_retry' : 'pick', speed: 0.3, allow: tid });
       if (aborted()) return false;
       const res = await this.closeGripper();
-      if (aborted()) return false;
+      if (aborted()) {
+        // E-Stop keeps the grip: remember what is in the fingers, so it is set down before the next pick
+        if (this.isEStopped && res.holding) this.gripHolding = { id: tid, width: res.width, drop: g.tcpY - g.surface, major: g.major };
+        return false;
+      }
       const backOff = async () => {
         simWorld.commandGripper(GRIPPER_MAX_OPEN);
         await simWorld.gripperSettled();
@@ -5238,6 +5395,7 @@ class RosBridgeService {
 
   public emergencyStop(): void {
     this.isEStopped = true;
+    this.clearQueue();
     simWorld.halt(); // the joints brake to rest; the gripper keeps its grip
 
     // Instantly break any active sleep/delay
@@ -5457,10 +5615,18 @@ class RosBridgeService {
   }
 
   private notifyPipeline(data: any): void {
+    if (data?.stage === 'DONE') this.taskDone = true;
     this.pipelineListeners.forEach((cb) => cb(data));
   }
 
-  public async cancelTask(): Promise<void> {
+  public cancelTask(): Promise<void> {
+    this.clearQueue();
+    const parked = this.abortAndPark();
+    this.queue = parked.catch(() => undefined); // the next command waits until the arm is home
+    return parked;
+  }
+
+  private async abortAndPark(): Promise<void> {
     // 1. Advance execution generation to instantly invalidate running loops
     this.currentExecutionId++;
     this.isCancelled = true;
@@ -5479,8 +5645,8 @@ class RosBridgeService {
     // 4. Cancel active vision scans
     this.emitPerceptionScan({ active: false });
 
-    // 5. If something is in the gripper, release it: it falls to whatever is below
-    if (this.gripHolding) await this.openGripper();
+    // 5. Release whatever is in the gripper (also a grasp that was not confirmed yet): it falls to whatever is below
+    await this.openGripper();
 
     simWorld.halt();
 

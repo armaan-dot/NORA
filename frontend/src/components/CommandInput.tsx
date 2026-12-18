@@ -79,7 +79,7 @@ export const CommandInput: React.FC<CommandInputProps> = ({ isBusy, onCommandSub
               isStopped
                 ? 'Arm stopped. Resume or cancel to reset.'
                 : isBusy
-                ? 'Enter a new task to interrupt execution…'
+                ? 'Enter another task to queue it…'
                 : 'e.g. Pick up the red cube'
             }
             value={inputText}
@@ -108,7 +108,7 @@ export const CommandInput: React.FC<CommandInputProps> = ({ isBusy, onCommandSub
               type="submit"
               className="input-send-btn"
               disabled={!inputText.trim()}
-              title={isBusy ? 'Execute new command (interrupts current task)' : 'Execute command'}
+              title={isBusy ? 'Queue command (runs after the current task)' : 'Execute command'}
             >
               {isBusy && !inputText.trim() ? (
                 <>
