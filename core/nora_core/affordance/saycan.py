@@ -210,6 +210,9 @@ class SayCanScorer:
 
         # 1. Termination condition ("done")
         if option.action_type == "done":
+            # Every exemplar ends pick, place, done: above any pick (0.98 at most), so the plan does not loop
+            if hist and hist[-1] == "place":
+                return 0.99
             # If at least one productive skill has been executed, 'done' becomes attractive
             if any("pick" in h or "place" in h for h in hist):
                 return 0.85
@@ -245,8 +248,10 @@ class SayCanScorer:
             return round(min(0.98, action_prob * 1.15), 4)
         elif option.action_type in {"pick", "place"} and not obj_mentioned:
             # Check commonsense category
-            if "thirsty" in lower and option.target_object in {"water", "water_glass", "coke", "bottle"}:
+            if "thirsty" in lower and option.target_object in {"water", "water_glass"}:
                 return 0.90
+            if "thirsty" in lower and option.target_object in {"coke", "bottle"}:
+                return 0.85  # Other drinks are the second choice
             if "hungry" in lower and option.target_object in {"snack", "chips_bag", "apple", "banana"}:
                 return 0.90
             if "spill" in lower and option.target_object in {"sponge", "cloth"}:
