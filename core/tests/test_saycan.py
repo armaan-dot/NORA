@@ -74,6 +74,47 @@ class TestSayCanPlanner:
         plan = self.planner.plan("bring me the coke")
         assert [s.option.action_type for s in plan.steps] == ["pick", "place", "done"]
 
+    @pytest.mark.parametrize(
+        ("query", "location"),
+        [
+            ("put the apple on the table", "table"),
+            ("move the sponge to the storage box", "storage_box"),
+            ("take the pen from the table and put it on the shelf", "shelf"),
+            ("put the coke in the recycling bin", "recycle_bin"),
+            ("put the apple in the tray", "tray"),
+            ("bring me the coke from the shelf", "user"),
+            ("put the trash away", "trash_bin"),
+        ],
+    )
+    def test_plan_places_at_the_requested_location(self, query: str, location: str) -> None:
+        plan = self.planner.plan(query)
+        assert [s.option.action_type for s in plan.steps] == ["pick", "place", "done"]
+        assert plan.steps[1].option.target_location == location
+
+    @pytest.mark.parametrize("query", ["stop", "what is the weather", "asdf"])
+    def test_no_plan_for_a_request_it_does_not_understand(self, query: str) -> None:
+        plan = self.planner.plan(query)
+        assert plan.steps == []
+        assert plan.completed is False
+
+    @pytest.mark.parametrize(
+        ("query", "actions"),
+        [
+            ("open the gripper", ["open_gripper", "done"]),
+            ("close the gripper", ["close_gripper", "done"]),
+            ("go home", ["go_home", "done"]),
+        ],
+    )
+    def test_gripper_and_home_actions_run_once(self, query: str, actions: list[str]) -> None:
+        plan = self.planner.plan(query)
+        assert [s.option.action_type for s in plan.steps] == actions
+
+    def test_two_different_actions_both_run(self) -> None:
+        world = WorldState.default()
+        world.robot.gripper_state = "closed"
+        plan = self.planner.plan("open the gripper and go home", initial_world_state=world)
+        assert [s.option.action_type for s in plan.steps] == ["open_gripper", "go_home", "done"]
+
     def test_spill_sequential_plan(self) -> None:
         plan = self.planner.plan("I spilled my drink, can you help?")
         assert len(plan.steps) >= 2

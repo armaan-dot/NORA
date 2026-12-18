@@ -12,6 +12,7 @@ References:
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 import copy
 from dataclasses import dataclass, field
 import re
@@ -70,6 +71,53 @@ SAYCAN_EXEMPLARS: list[dict[str, Any]] = [
         ],
     },
 ]
+
+# Spoken names of locations that differ from their world-state name
+_LOCATION_ALIASES = {
+    "recycling bin": "recycle_bin",
+    "trash can": "trash_bin",
+    "trash": "trash_bin",
+    "garbage": "trash_bin",
+}
+_FROM_RE = re.compile(r"\b(?:from|off)\s+(?:(?:the|my|a|an)\s+)?\w+(?:\s+(?:bin|box|holder))?")
+_TO_USER_RE = re.compile(r"\b(?:bring|hand|give|get|pass|fetch)\s+me\b|\b(?:to|for)\s+me\b")
+_PREPOSITION_RE = re.compile(r"\b(?:onto|on|into|inside|in|(?<!next )to)\s+(the\s+|my\s+|a\s+|an\s+)?")
+_PLACE_VERB_RE = re.compile(r"\b(?:put|place|drop|set|move|store|throw|leave)\b")
+_NEW_LOCATION_RE = re.compile(r"\w+(?:\s+(?:bin|box|holder|rack|basket|drawer))?")
+
+# Probability of an action the query gives no reason for; on its own it scores below the planner's threshold
+_NOT_REQUESTED = 0.05
+
+
+def requested_location(query: str, known: Iterable[str]) -> str:
+    """Return the location the query asks to place an object at.
+
+    A stated destination wins, even one the world does not list yet. Otherwise the
+    destination follows the exemplars: needs go to the user, waste to the trash bin,
+    and everything else to the table.
+    """
+    text = _FROM_RE.sub(" ", query.lower())
+    if _TO_USER_RE.search(text):
+        return "user"
+
+    names = {name.replace("_", " "): name for name in known} | _LOCATION_ALIASES
+    found = unlisted = None
+    for prep in _PREPOSITION_RE.finditer(text):
+        rest = text[prep.end():]
+        matches = [n for n in names if re.match(rf"{re.escape(n)}\b", rest)]
+        if matches:
+            found = names[max(matches, key=len)]
+        elif prep.group(1) and _PLACE_VERB_RE.search(text[:prep.start()]):
+            new = _NEW_LOCATION_RE.match(rest)
+            unlisted = "_".join(new.group().split()) if new else unlisted
+    if found or unlisted:
+        return found or unlisted
+
+    if re.search(r"\b(?:bring|fetch|thirsty|hungry)\b", text):
+        return "user"
+    if re.search(r"\b(?:trash|garbage|rubbish)\b|\bthrow\b.*\baway\b", text):
+        return "trash_bin"
+    return "table"
 
 
 @dataclass
@@ -213,10 +261,14 @@ class SayCanScorer:
             # Every exemplar ends pick, place, done: above any pick (0.98 at most), so the plan does not loop
             if hist and hist[-1] == "place":
                 return 0.99
-            # If at least one productive skill has been executed, 'done' becomes attractive
-            if any("pick" in h or "place" in h for h in hist):
+            # Once any skill has been executed, 'done' becomes attractive
+            if hist:
                 return 0.85
-            return 0.05
+            return _NOT_REQUESTED
+
+        # A gripper or home action that has been done is not needed again
+        if option.action_type in {"open_gripper", "close_gripper", "go_home"} and option.action_type in hist:
+            return _NOT_REQUESTED
 
         # 2. Check direct object mention in query
         obj = (option.target_object or "").replace("_", " ")
@@ -232,16 +284,16 @@ class SayCanScorer:
             elif "place" in lower or "put" in lower:
                 action_prob = 0.20
         elif option.action_type == "place":
-            if any(w in lower for w in ["place", "put", "throw", "drop", "store"]):
+            if any(w in lower for w in ["place", "put", "throw", "drop", "store", "move"]):
                 action_prob = 0.85
             elif "pick" in hist and any(w in lower for w in ["thirsty", "hungry", "bring"]):
                 action_prob = 0.75  # Placing/delivering to user after pick
         elif option.action_type == "open_gripper":
-            action_prob = 0.90 if "open" in lower else 0.20
+            action_prob = 0.90 if "open" in lower else _NOT_REQUESTED
         elif option.action_type == "close_gripper":
-            action_prob = 0.90 if "close" in lower else 0.15
+            action_prob = 0.90 if "close" in lower else _NOT_REQUESTED
         elif option.action_type == "go_home":
-            action_prob = 0.90 if "home" in lower else 0.10
+            action_prob = 0.90 if "home" in lower else _NOT_REQUESTED
 
         # Combine action likelihood with object specificity
         if obj_mentioned and option.action_type in {"pick", "place"}:
@@ -258,7 +310,7 @@ class SayCanScorer:
                 return 0.92
             if "trash" in lower and option.target_object in {"trash", "garbage", "empty_can"}:
                 return 0.90
-            return 0.10
+            return _NOT_REQUESTED
 
         return round(action_prob, 4)
 
@@ -371,8 +423,13 @@ class SayCanPlanner:
         self.score_threshold = score_threshold
         self.scorer = SayCanScorer()
 
-    def generate_option_space(self, world_state: WorldState) -> list[SayCanOption]:
-        """Generate discrete candidate options from the available world entities."""
+    def generate_option_space(
+        self, world_state: WorldState, destination: str | None = None
+    ) -> list[SayCanOption]:
+        """Generate discrete candidate options from the available world entities.
+
+        With *destination*, the only place option is the one for that location.
+        """
         options: list[SayCanOption] = []
 
         # 1. Pick options for each object in the scene
@@ -380,7 +437,7 @@ class SayCanPlanner:
             options.append(SayCanOption(action_type="pick", target_object=obj_name))
 
         # 2. Place options for locations
-        for loc_name in sorted(world_state.locations.keys()):
+        for loc_name in [destination] if destination else sorted(world_state.locations.keys()):
             options.append(
                 SayCanOption(
                     action_type="place",
@@ -408,9 +465,10 @@ class SayCanPlanner:
         state = copy.deepcopy(initial_world_state if initial_world_state is not None else WorldState.default())
         plan_steps: list[SayCanStepResult] = []
         action_history: list[str] = []
+        destination = requested_location(query, state.locations)
 
         for step_idx in range(self.max_steps):
-            options = self.generate_option_space(state)
+            options = self.generate_option_space(state, destination)
             scored_candidates: list[SayCanStepResult] = []
 
             for opt in options:
