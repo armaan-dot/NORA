@@ -718,6 +718,10 @@ class RosBridgeService {
   private isCancelled: boolean = false;
   private isExecuting: boolean = false;
   private currentExecutionId: number = 0;
+  // Commands run one at a time, in the order given. Stop, E-Stop and reset drop the ones still waiting (new epoch).
+  private queue: Promise<unknown> = Promise.resolve();
+  private queued = 0; // running + waiting
+  private queueEpoch = 0;
   private activeDelayResolver: (() => void) | null = null;
 
   // Camera perception: the 3D view renders frames from the wrist camera and hands them to us.
@@ -1135,7 +1139,20 @@ class RosBridgeService {
     });
   }
 
+  /** A reset acts at once: the running task and the queue are dropped, and the hand is emptied. */
+  private interruptForReset(fromTask: boolean): void {
+    const busy = !fromTask && this.queued > 0;
+    if (this.gripHolding) {
+      this.gripHolding = null;
+      this.toteSlot = null;
+      this.tableSpot = null;
+      if (simWorld.isReady) simWorld.commandGripper(GRIPPER_MAX_OPEN);
+    }
+    if (busy) void this.cancelTask();
+  }
+
   public resetToDefaultObjects(): void {
+    this.interruptForReset(false);
     this.matPlacements.clear();
     this.tabletopObjects = JSON.parse(JSON.stringify(DEFAULT_TABLETOP_OBJECTS));
     for (const d of DEFAULT_TABLETOP_OBJECTS) if (!this.catalogue.some((c) => c.id === d.id)) this.catalogue.push(JSON.parse(JSON.stringify(d)));
@@ -1236,7 +1253,8 @@ class RosBridgeService {
     this.objectStateListeners.forEach((cb) => cb(event));
   }
 
-  public resetObjects(): void {
+  public resetObjects(fromTask = false): void {
+    this.interruptForReset(fromTask);
     this.matPlacements.clear();
     // Reset default objects to original positions, retain custom objects but place on table
     const taken: { x: number; z: number }[] = DEFAULT_TABLETOP_OBJECTS.map((d) => ({ x: d.position.x, z: d.position.z }));
@@ -1624,7 +1642,7 @@ class RosBridgeService {
     return this.isExecuting;
   }
 
-  public async executeCommand(text: string): Promise<void> {
+  public executeCommand(text: string): Promise<void> {
     const l = text.trim().toLowerCase();
     const isCancel =
       l === 'cancel' ||
@@ -1641,16 +1659,31 @@ class RosBridgeService {
       l.startsWith('cancel ') ||
       l.startsWith('abort ');
 
-    if (isCancel) {
-      await this.cancelTask();
-      return;
-    }
+    // while the arm is busy, any sentence that opens with a stop word ("stop moving") stops it now rather than waiting
+    if (isCancel || (this.queued > 0 && /^(?:please\s+)?(?:stop|halt|abort|cancel)\b/.test(l))) return this.cancelTask();
 
-    // If an existing task is actively executing, abort it cleanly before launching the new command
-    if (this.isExecuting) {
-      await this.cancelTask();
-      await this.motionSleep(60);
+    if (this.queued > 0) {
+      this.emitLog({ level: 20, levelName: 'INFO', nodeName: 'web_console', message: `Queued (${this.queued} ahead): "${text}"` });
+      this.emitArmSpeech({ message: 'Queued. I will do that next.', subtext: text, type: 'info' });
     }
+    const epoch = this.queueEpoch;
+    this.queued++;
+    const run = this.queue
+      .then(() => (epoch === this.queueEpoch ? this.runCommand(text) : undefined))
+      .finally(() => { if (epoch === this.queueEpoch) this.queued--; });
+    this.queue = run.catch(() => undefined);
+    return run;
+  }
+
+  private clearQueue(): void {
+    const waiting = this.queued - 1;
+    if (waiting > 0) this.emitLog({ level: 30, levelName: 'WARN', nodeName: 'web_console', message: `Dropped ${waiting} queued command(s).` });
+    this.queueEpoch++;
+    this.queued = 0;
+    this.queue = Promise.resolve();
+  }
+
+  private async runCommand(text: string): Promise<void> {
 
     // Immediate Safety Interlock: Immediately flag and reject explicit words
     if (containsExplicitWords(text)) {
@@ -1981,6 +2014,7 @@ class RosBridgeService {
       await this.shakeHeadNo();
 
       setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
         this.stateListeners.forEach((cb) => cb('IDLE'));
       }, 5000);
       return;
@@ -1996,6 +2030,14 @@ class RosBridgeService {
     await this.delay(400);
     if (this.isEStopped || this.isCancelled) return;
     const plan = this.generatePlanSteps(intent);
+    // Something still in the hand is put down safely before anything else is picked up.
+    const held = this.gripHolding;
+    if (held && (plan.some((p) => p.skill === 'pick') || this.isLoopIntent(intent))) {
+      const name = this.known().find((o) => o.id === held.id)?.name ?? held.id;
+      // the carry, set-down and release steps of a transfer back to the table
+      plan.unshift(...this.buildTransferSteps(held.id, name, 'table', 'table', 'Set down').slice(5));
+      this.tableSpot = this.setDownSpot(held.id);
+    }
     this.emitLog({
       level: 20,
       levelName: 'INFO',
@@ -2432,6 +2474,7 @@ class RosBridgeService {
             });
             this.stateListeners.forEach((cb) => cb('FAILED'));
             setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
               this.stateListeners.forEach((cb) => cb('IDLE'));
               this.returnHome();
             }, 3500);
@@ -2549,6 +2592,7 @@ class RosBridgeService {
             });
             this.stateListeners.forEach((cb) => cb('FAILED'));
             setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
               this.stateListeners.forEach((cb) => cb('IDLE'));
               this.returnHome();
             }, 3500);
@@ -2585,7 +2629,7 @@ class RosBridgeService {
         this.randomizeObjects();
         await this.delay(350);
       } else if (step.skill === 'reset_table') {
-        this.resetObjects();
+        this.resetObjects(true);
         await this.delay(350);
       } else if (step.skill === 'delete_all_objects') {
         this.clearAllObjects();
@@ -2623,6 +2667,7 @@ class RosBridgeService {
           this.notifyPipeline({ stage: 'FAILED', intent, affordances, error: `Could not grasp ${failedName}: ${this.lastGraspFailure}.` });
           this.stateListeners.forEach((cb) => cb('FAILED'));
           setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
             this.stateListeners.forEach((cb) => cb('IDLE'));
             this.returnHome();
           }, 3500);
@@ -2675,6 +2720,7 @@ class RosBridgeService {
             this.notifyPipeline({ stage: 'FAILED', intent, affordances, error: 'Lost track of the target: the camera cannot find it.' });
             this.stateListeners.forEach((cb) => cb('FAILED'));
             setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
               this.stateListeners.forEach((cb) => cb('IDLE'));
               this.returnHome();
             }, 3500);
@@ -2717,6 +2763,7 @@ class RosBridgeService {
         this.notifyPipeline({ stage: 'FAILED', intent, affordances, error: lostError });
         this.stateListeners.forEach((cb) => cb('FAILED'));
         setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
           this.stateListeners.forEach((cb) => cb('IDLE'));
           this.returnHome();
         }, 3500);
@@ -2743,6 +2790,7 @@ class RosBridgeService {
           this.notifyPipeline({ stage: 'FAILED', intent, affordances, error: `Lift failed: ${liftFailure}.` });
           this.stateListeners.forEach((cb) => cb('FAILED'));
           setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
             this.stateListeners.forEach((cb) => cb('IDLE'));
             this.returnHome();
           }, 3500);
@@ -2803,6 +2851,7 @@ class RosBridgeService {
     }
 
     setTimeout(() => {
+        if (execId !== this.currentExecutionId) return;
       this.stateListeners.forEach((cb) => cb('IDLE'));
     }, 3000);
     } finally {
@@ -4338,7 +4387,8 @@ class RosBridgeService {
     if (intent.action === 'place') {
       const loc = intent.target_location || 'tray';
       const objName = intent.target_object;
-      const isHoldingObject = this.gripHolding !== null;
+      // "put the glass on the mat" while holding the ball is about the glass, not about what is in the hand
+      const isHoldingObject = this.gripHolding !== null && (!objName || objName === 'object' || this.normalizeObjectName(objName) === this.gripHolding.id);
 
       if (!isHoldingObject && objName && objName !== 'object') {
         const friendlyName = objName.replace(/_/g, ' ');
@@ -4712,6 +4762,14 @@ class RosBridgeService {
     return this.tableSpot;
   }
 
+  /** Where to set the held object down: where it was picked up if that is still free table, else another free spot. */
+  private setDownSpot(heldId: string): { x: number; z: number } {
+    const taken = Object.entries(this.perceived).filter(([id]) => id !== heldId).map(([, b]) => b.position);
+    const from = this.pickOrigin;
+    if (from && dropRegion(from.x, from.z) === 'table' && taken.every((p) => Math.hypot(p.x - from.x, p.z - from.z) > 0.12)) return from;
+    return this.findFreeSpot(from ?? { x: 0.18, z: 0.02 }, taken, true);
+  }
+
   /** Where to put the next object in the tote: the free spot furthest from what the robot believes is already there. */
   private nextToteSlot(): { x: number; z: number } {
     if (!this.toteSlot) {
@@ -4984,7 +5042,11 @@ class RosBridgeService {
       await this.moveLinear({ x: g.x, y: g.tcpY, z: g.z }, g.yaw, { execId, abortable: true, label: attempt > 1 ? 'pick_retry' : 'pick', speed: 0.3, allow: tid });
       if (aborted()) return false;
       const res = await this.closeGripper();
-      if (aborted()) return false;
+      if (aborted()) {
+        // E-Stop keeps the grip: remember what is in the fingers, so it is set down before the next pick
+        if (this.isEStopped && res.holding) this.gripHolding = { id: tid, width: res.width, drop: g.tcpY - g.surface, major: g.major };
+        return false;
+      }
       const backOff = async () => {
         simWorld.commandGripper(GRIPPER_MAX_OPEN);
         await simWorld.gripperSettled();
@@ -5238,6 +5300,7 @@ class RosBridgeService {
 
   public emergencyStop(): void {
     this.isEStopped = true;
+    this.clearQueue();
     simWorld.halt(); // the joints brake to rest; the gripper keeps its grip
 
     // Instantly break any active sleep/delay
@@ -5460,7 +5523,14 @@ class RosBridgeService {
     this.pipelineListeners.forEach((cb) => cb(data));
   }
 
-  public async cancelTask(): Promise<void> {
+  public cancelTask(): Promise<void> {
+    this.clearQueue();
+    const parked = this.abortAndPark();
+    this.queue = parked.catch(() => undefined); // the next command waits until the arm is home
+    return parked;
+  }
+
+  private async abortAndPark(): Promise<void> {
     // 1. Advance execution generation to instantly invalidate running loops
     this.currentExecutionId++;
     this.isCancelled = true;
@@ -5479,8 +5549,8 @@ class RosBridgeService {
     // 4. Cancel active vision scans
     this.emitPerceptionScan({ active: false });
 
-    // 5. If something is in the gripper, release it: it falls to whatever is below
-    if (this.gripHolding) await this.openGripper();
+    // 5. Release whatever is in the gripper (also a grasp that was not confirmed yet): it falls to whatever is below
+    await this.openGripper();
 
     simWorld.halt();
 
