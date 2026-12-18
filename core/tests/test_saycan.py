@@ -74,6 +74,29 @@ class TestSayCanPlanner:
         plan = self.planner.plan("bring me the coke")
         assert [s.option.action_type for s in plan.steps] == ["pick", "place", "done"]
 
+    @pytest.mark.parametrize(
+        ("query", "location"),
+        [
+            ("put the apple on the table", "table"),
+            ("move the sponge to the storage box", "storage_box"),
+            ("take the pen from the table and put it on the shelf", "shelf"),
+            ("put the coke in the recycling bin", "recycle_bin"),
+            ("put the apple in the tray", "tray"),
+            ("bring me the coke from the shelf", "user"),
+            ("put the trash away", "trash_bin"),
+        ],
+    )
+    def test_plan_places_at_the_requested_location(self, query: str, location: str) -> None:
+        plan = self.planner.plan(query)
+        assert [s.option.action_type for s in plan.steps] == ["pick", "place", "done"]
+        assert plan.steps[1].option.target_location == location
+
+    @pytest.mark.parametrize("query", ["stop", "what is the weather", "asdf"])
+    def test_no_plan_for_a_request_it_does_not_understand(self, query: str) -> None:
+        plan = self.planner.plan(query)
+        assert plan.steps == []
+        assert plan.completed is False
+
     def test_spill_sequential_plan(self) -> None:
         plan = self.planner.plan("I spilled my drink, can you help?")
         assert len(plan.steps) >= 2
