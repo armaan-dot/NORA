@@ -148,6 +148,51 @@ class TestAffordanceWorkflow:
         assert result.executed_skill is None
         assert "No viable skill passed affordance threshold" in result.message
 
+    def test_pick_refused_while_holding_another_object(self) -> None:
+        workflow = AffordanceWorkflow(world_state=WorldState.with_held_object("water_glass"))
+
+        result = workflow.run("pick up the apple")
+
+        assert result.success is False
+        assert result.executed_skill is None
+        assert "Requested skill was 'pick'" in result.message
+        assert workflow.world_state.robot.held_object == "water_glass"
+
+    @pytest.mark.parametrize("utterance", ["stop", "what is the weather", "asdf"])
+    @pytest.mark.parametrize("holding", [False, True])
+    def test_nothing_runs_for_a_request_it_does_not_understand(
+        self, utterance: str, holding: bool
+    ) -> None:
+        world = WorldState.with_held_object("water_glass") if holding else WorldState.default()
+        workflow = AffordanceWorkflow(world_state=world)
+        before = workflow.world_state.robot.held_object
+
+        result = workflow.run(utterance)
+
+        assert result.success is False
+        assert result.executed_skill is None
+        assert result.plan == []
+        assert workflow.world_state.robot.held_object == before
+
+    def test_higher_scoring_skill_never_replaces_the_requested_one(self) -> None:
+        workflow = AffordanceWorkflow(world_state=WorldState.with_obstructed_object("water_glass"))
+
+        result = workflow.run("pick up the water glass")
+
+        best = max(result.scores, key=lambda s: s.combined_score)
+        assert best.skill_name != "pick"
+        assert result.executed_skill == "pick"
+
+    def test_explicit_words_are_refused_without_an_error(self) -> None:
+        workflow = AffordanceWorkflow()
+
+        result = workflow.run("pick up the damn apple")
+
+        assert result.success is False
+        assert result.executed_skill is None
+        assert "Cannot process explicit words" in result.message
+        assert workflow.world_state.robot.held_object is None
+
     def test_metrics_logger_saves_valid_csv(self) -> None:
         logger = AffordanceMetricsLogger()
         workflow = AffordanceWorkflow(metrics_logger=logger)
