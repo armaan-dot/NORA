@@ -1,0 +1,1231 @@
+{"text":"My lips are cracking and it stings to smile.","action":"pick","target_object":"lip_balm","target_location":"user","category":"indirect"}
+{"text":"This winter air has left my mouth all flaky.","action":"pick","target_object":"lip_balm","target_location":"user","category":"indirect"}
+{"text":"Ugh, chapped lips again.","action":"pick","target_object":"lip_balm","target_location":"user","category":"indirect"}
+{"text":"Could I get something for my dry lips?","action":"pick","target_object":"lip_balm","target_location":"user","category":"indirect"}
+{"text":"I keep licking my lips and it only makes them worse.","action":"pick","target_object":"lip_balm","target_location":"user","category":"indirect"}
+{"text":"My knuckles are so dry they look ashy.","action":"pick","target_object":"hand_lotion","target_location":"user","category":"indirect"}
+{"text":"The skin on my hands feels tight after all that washing.","action":"pick","target_object":"hand_lotion","target_location":"user","category":"indirect"}
+{"text":"Got anything for rough hands?","action":"pick","target_object":"hand_lotion","target_location":"user","category":"indirect"}
+{"text":"My palms are peeling from the cold.","action":"pick","target_object":"hand_lotion","target_location":"user","category":"indirect"}
+{"text":"I've washed up so much my hands feel like sandpaper.","action":"pick","target_object":"hand_lotion","target_location":"user","category":"indirect"}
+{"text":"I'm about to sneeze and I've got nothing to catch it with.","action":"pick","target_object":"tissue","target_location":"user","category":"indirect"}
+{"text":"My nose won't stop running.","action":"pick","target_object":"tissue","target_location":"user","category":"indirect"}
+{"text":"This movie is making me cry, help me out.","action":"pick","target_object":"tissue","target_location":"user","category":"indirect"}
+{"text":"Sniffles. Again.","action":"pick","target_object":"tissue","target_location":"user","category":"indirect"}
+{"text":"Bless me, that sneeze left a mess.","action":"pick","target_object":"tissue","target_location":"user","category":"indirect"}
+{"text":"I just touched the trash lid and the sink is all the way down the hall.","action":"pick","target_object":"hand_sanitizer","target_location":"user","category":"indirect"}
+{"text":"My hands feel germy after counting all that cash.","action":"pick","target_object":"hand_sanitizer","target_location":"user","category":"indirect"}
+{"text":"I want to clean my hands before eating but I can't get up.","action":"pick","target_object":"hand_sanitizer","target_location":"user","category":"indirect"}
+{"text":"Everyone at work is sick and I just shook three hands.","action":"pick","target_object":"hand_sanitizer","target_location":"user","category":"indirect"}
+{"text":"Something to kill the germs on my fingers, please.","action":"pick","target_object":"hand_sanitizer","target_location":"user","category":"indirect"}
+{"text":"I nicked my finger and it won't stop bleeding.","action":"pick","target_object":"bandage","target_location":"user","category":"indirect"}
+{"text":"Paper cut! Ow.","action":"pick","target_object":"bandage","target_location":"user","category":"indirect"}
+{"text":"My new shoes rubbed a blister on my heel.","action":"pick","target_object":"bandage","target_location":"user","category":"indirect"}
+{"text":"I scraped my knuckle on the table edge.","action":"pick","target_object":"bandage","target_location":"user","category":"indirect"}
+{"text":"Got something to cover this little cut?","action":"pick","target_object":"bandage","target_location":"user","category":"indirect"}
+{"text":"The cat scratched me and I want to clean it before it gets infected.","action":"pick","target_object":"antiseptic_wipe","target_location":"user","category":"indirect"}
+{"text":"There's dirt in this graze on my elbow.","action":"pick","target_object":"antiseptic_wipe","target_location":"user","category":"indirect"}
+{"text":"I need to disinfect this scratch first.","action":"pick","target_object":"antiseptic_wipe","target_location":"user","category":"indirect"}
+{"text":"My scrape still has grit in it.","action":"pick","target_object":"antiseptic_wipe","target_location":"user","category":"indirect"}
+{"text":"I feel feverish, I wonder how hot I am.","action":"pick","target_object":"thermometer","target_location":"user","category":"indirect"}
+{"text":"My forehead is burning and I want an actual number.","action":"pick","target_object":"thermometer","target_location":"user","category":"indirect"}
+{"text":"The nurse asked for my temperature and I haven't checked.","action":"pick","target_object":"thermometer","target_location":"user","category":"indirect"}
+{"text":"I've got the chills, am I running a fever?","action":"pick","target_object":"thermometer","target_location":"user","category":"indirect"}
+{"text":"My baby nephew feels warm to the touch, let's check him.","action":"pick","target_object":"thermometer","target_location":"user","category":"indirect"}
+{"text":"My head has been pounding since lunch.","action":"pick","target_object":"pain_reliever","target_location":"user","category":"indirect"}
+{"text":"This headache is killing me.","action":"pick","target_object":"pain_reliever","target_location":"user","category":"indirect"}
+{"text":"My lower back is aching and it's time for something to take the edge off.","action":"pick","target_object":"pain_reliever","target_location":"user","category":"indirect"}
+{"text":"I woke up with a throbbing temple.","action":"pick","target_object":"pain_reliever","target_location":"user","category":"indirect"}
+{"text":"My throat is so scratchy I can't stop coughing.","action":"pick","target_object":"cough_drop","target_location":"user","category":"indirect"}
+{"text":"I keep hacking during this call.","action":"pick","target_object":"cough_drop","target_location":"user","category":"indirect"}
+{"text":"Something to soothe my sore throat would be lovely.","action":"pick","target_object":"cough_drop","target_location":"user","category":"indirect"}
+{"text":"There's a tickle in my throat that won't quit.","action":"pick","target_object":"cough_drop","target_location":"user","category":"indirect"}
+{"text":"My voice is giving out and my throat feels raw.","action":"pick","target_object":"cough_drop","target_location":"user","category":"indirect"}
+{"text":"My eyes are dry and gritty from staring at the screen.","action":"pick","target_object":"eye_drops","target_location":"user","category":"indirect"}
+{"text":"It feels like there's sand in my eyes.","action":"pick","target_object":"eye_drops","target_location":"user","category":"indirect"}
+{"text":"My eyeballs are so red today.","action":"pick","target_object":"eye_drops","target_location":"user","category":"indirect"}
+{"text":"These contacts are sticking and my eyes burn.","action":"pick","target_object":"eye_drops","target_location":"user","category":"indirect"}
+{"text":"I'm so stuffed up I can only breathe through my mouth.","action":"pick","target_object":"nasal_spray","target_location":"user","category":"indirect"}
+{"text":"My sinuses are completely blocked.","action":"pick","target_object":"nasal_spray","target_location":"user","category":"indirect"}
+{"text":"One nostril has been closed all morning.","action":"pick","target_object":"nasal_spray","target_location":"user","category":"indirect"}
+{"text":"Congestion is ruining my sleep, help me clear my nose.","action":"pick","target_object":"nasal_spray","target_location":"user","category":"indirect"}
+{"text":"My chest is getting tight and wheezy.","action":"pick","target_object":"inhaler","target_location":"user","category":"indirect"}
+{"text":"The dust set off my asthma.","action":"pick","target_object":"inhaler","target_location":"user","category":"indirect"}
+{"text":"I'm wheezing, I need my puffer now.","action":"pick","target_object":"inhaler","target_location":"user","category":"indirect"}
+{"text":"Breathing is getting hard, it's the asthma again.","action":"pick","target_object":"inhaler","target_location":"user","category":"indirect"}
+{"text":"I almost forgot my daily supplements.","action":"pick","target_object":"vitamin_bottle","target_location":"user","category":"indirect"}
+{"text":"Breakfast is done and I haven't had my vitamins yet.","action":"pick","target_object":"vitamin_bottle","target_location":"user","category":"indirect"}
+{"text":"The doctor says I'm low on vitamin D, time for today's dose.","action":"pick","target_object":"vitamin_bottle","target_location":"user","category":"indirect"}
+{"text":"Hand me my morning tablets, the multivitamins.","action":"pick","target_object":"vitamin_bottle","target_location":"user","category":"indirect"}
+{"text":"I can't remember whether I already took Tuesday's pills.","action":"pick","target_object":"pill_organizer","target_location":"user","category":"indirect"}
+{"text":"Which of my tablets are due tonight? I sorted them by day.","action":"pick","target_object":"pill_organizer","target_location":"user","category":"indirect"}
+{"text":"It's medicine time and everything's in the weekly compartments.","action":"pick","target_object":"pill_organizer","target_location":"user","category":"indirect"}
+{"text":"Did I skip my morning dose? Let me check the daily slots.","action":"pick","target_object":"pill_organizer","target_location":"user","category":"indirect"}
+{"text":"I'm heading out into the blazing sun and I burn easily.","action":"pick","target_object":"sunscreen","target_location":"user","category":"indirect"}
+{"text":"It's beach weather and my shoulders are pale as milk.","action":"pick","target_object":"sunscreen","target_location":"user","category":"indirect"}
+{"text":"The UV index is high today, protect my face.","action":"pick","target_object":"sunscreen","target_location":"user","category":"indirect"}
+{"text":"I don't want to get sunburnt on this walk.","action":"pick","target_object":"sunscreen","target_location":"user","category":"indirect"}
+{"text":"The mosquitoes are eating me alive out here.","action":"pick","target_object":"insect_repellent","target_location":"user","category":"indirect"}
+{"text":"We're sitting in the garden tonight and the bugs are vicious.","action":"pick","target_object":"insect_repellent","target_location":"user","category":"indirect"}
+{"text":"Something keeps biting my ankles, keep them away.","action":"pick","target_object":"insect_repellent","target_location":"user","category":"indirect"}
+{"text":"I don't want any more gnat bites.","action":"pick","target_object":"insect_repellent","target_location":"user","category":"indirect"}
+{"text":"This mosquito bite is driving me crazy.","action":"pick","target_object":"anti_itch_cream","target_location":"user","category":"indirect"}
+{"text":"My arm has a rash that itches like mad.","action":"pick","target_object":"anti_itch_cream","target_location":"user","category":"indirect"}
+{"text":"I can't stop scratching this bite.","action":"pick","target_object":"anti_itch_cream","target_location":"user","category":"indirect"}
+{"text":"Those nettles really got me, it itches so much.","action":"pick","target_object":"anti_itch_cream","target_location":"user","category":"indirect"}
+{"text":"I banged my knee and it's starting to swell.","action":"pick","target_object":"ice_pack","target_location":"user","category":"indirect"}
+{"text":"My wrist is puffy after that fall.","action":"pick","target_object":"ice_pack","target_location":"user","category":"indirect"}
+{"text":"I need something cold on this bump.","action":"pick","target_object":"ice_pack","target_location":"user","category":"indirect"}
+{"text":"Twisted my ankle, it's throbbing and hot.","action":"pick","target_object":"ice_pack","target_location":"user","category":"indirect"}
+{"text":"The dentist pulled a tooth and my jaw is swollen.","action":"pick","target_object":"ice_pack","target_location":"user","category":"indirect"}
+{"text":"These period cramps are awful.","action":"pick","target_object":"heating_pad","target_location":"user","category":"indirect"}
+{"text":"My stiff neck could use some warmth.","action":"pick","target_object":"heating_pad","target_location":"user","category":"indirect"}
+{"text":"My lower back is locked up and heat usually loosens it.","action":"pick","target_object":"heating_pad","target_location":"user","category":"indirect"}
+{"text":"My stomach aches and something warm on it would help.","action":"pick","target_object":"heating_pad","target_location":"user","category":"indirect"}
+{"text":"I'm shivering on the couch.","action":"pick","target_object":"blanket","target_location":"user","category":"indirect"}
+{"text":"It's freezing in here and I want to curl up.","action":"pick","target_object":"blanket","target_location":"user","category":"indirect"}
+{"text":"My legs are cold while I read.","action":"pick","target_object":"blanket","target_location":"user","category":"indirect"}
+{"text":"Nap time, but it's chilly.","action":"pick","target_object":"blanket","target_location":"user","category":"indirect"}
+{"text":"My toes are like ice cubes.","action":"pick","target_object":"socks","target_location":"user","category":"indirect"}
+{"text":"The floor is cold and my feet are bare.","action":"pick","target_object":"socks","target_location":"user","category":"indirect"}
+{"text":"My feet are freezing under the desk.","action":"pick","target_object":"socks","target_location":"user","category":"indirect"}
+{"text":"I can't walk around barefoot on these tiles any longer.","action":"pick","target_object":"socks","target_location":"user","category":"indirect"}
+{"text":"My fingers are numb and I still have to go out and scrape the car.","action":"pick","target_object":"gloves","target_location":"user","category":"indirect"}
+{"text":"It's too cold to hold the handlebars with bare hands.","action":"pick","target_object":"gloves","target_location":"user","category":"indirect"}
+{"text":"My fingertips are turning white outside.","action":"pick","target_object":"gloves","target_location":"user","category":"indirect"}
+{"text":"I don't want to get splinters while moving these sticks.","action":"pick","target_object":"gloves","target_location":"user","category":"indirect"}
+{"text":"The wind goes straight down my collar.","action":"pick","target_object":"scarf","target_location":"user","category":"indirect"}
+{"text":"My neck is cold.","action":"pick","target_object":"scarf","target_location":"user","category":"indirect"}
+{"text":"I'm heading into a biting breeze, something to wrap around my throat.","action":"pick","target_object":"scarf","target_location":"user","category":"indirect"}
+{"text":"The draught keeps hitting the back of my neck.","action":"pick","target_object":"scarf","target_location":"user","category":"indirect"}
+{"text":"My ears are freezing and my head is cold.","action":"pick","target_object":"beanie","target_location":"user","category":"indirect"}
+{"text":"Bald head, cold morning, you know the drill.","action":"pick","target_object":"beanie","target_location":"user","category":"indirect"}
+{"text":"I'm going for a winter walk and I lose all my heat from the top.","action":"pick","target_object":"beanie","target_location":"user","category":"indirect"}
+{"text":"Keep my ears warm, will you?","action":"pick","target_object":"beanie","target_location":"user","category":"indirect"}
+{"text":"My hair is a disaster and I have to go to the shop.","action":"pick","target_object":"cap","target_location":"user","category":"indirect"}
+{"text":"The top of my head is getting burnt.","action":"pick","target_object":"cap","target_location":"user","category":"indirect"}
+{"text":"Bad hair day, cover it up.","action":"pick","target_object":"cap","target_location":"user","category":"indirect"}
+{"text":"The sun is beating down on my scalp at this match.","action":"pick","target_object":"cap","target_location":"user","category":"indirect"}
+{"text":"It's way too glary out there.","action":"pick","target_object":"sunglasses","target_location":"user","category":"indirect"}
+{"text":"The snow is so bright I'm squinting.","action":"pick","target_object":"sunglasses","target_location":"user","category":"indirect"}
+{"text":"Driving into the sunset is blinding me.","action":"pick","target_object":"sunglasses","target_location":"user","category":"indirect"}
+{"text":"The light bouncing off the water hurts my eyes.","action":"pick","target_object":"sunglasses","target_location":"user","category":"indirect"}
+{"text":"The print on this label is too tiny for me.","action":"pick","target_object":"reading_glasses","target_location":"user","category":"indirect"}
+{"text":"I'm holding the menu at arm's length and still can't read it.","action":"pick","target_object":"reading_glasses","target_location":"user","category":"indirect"}
+{"text":"The words keep blurring when I try to read up close.","action":"pick","target_object":"reading_glasses","target_location":"user","category":"indirect"}
+{"text":"My old eyes can't make out this fine print.","action":"pick","target_object":"reading_glasses","target_location":"user","category":"indirect"}
+{"text":"I want to read the instructions but everything's fuzzy.","action":"pick","target_object":"reading_glasses","target_location":"user","category":"indirect"}
+{"text":"The serial number is microscopic, even with my specs on.","action":"pick","target_object":"magnifying_glass","target_location":"user","category":"indirect"}
+{"text":"I want to inspect the hallmark on this ring.","action":"pick","target_object":"magnifying_glass","target_location":"user","category":"indirect"}
+{"text":"These stamp details are too small to make out.","action":"pick","target_object":"magnifying_glass","target_location":"user","category":"indirect"}
+{"text":"I want to look at the veins of this leaf really close.","action":"pick","target_object":"magnifying_glass","target_location":"user","category":"indirect"}
+{"text":"The power's out and I can't see a thing.","action":"pick","target_object":"flashlight","target_location":"user","category":"indirect"}
+{"text":"Something rolled into the dark corner under the bed.","action":"pick","target_object":"flashlight","target_location":"user","category":"indirect"}
+{"text":"I need to peek behind the cabinet and it's pitch black there.","action":"pick","target_object":"flashlight","target_location":"user","category":"indirect"}
+{"text":"The fuse box is in an unlit cupboard.","action":"pick","target_object":"flashlight","target_location":"user","category":"indirect"}
+{"text":"I dropped an earring in the dim hallway and can't spot it.","action":"pick","target_object":"flashlight","target_location":"user","category":"indirect"}
+{"text":"I'm squinting at my homework because it's so dim in here.","action":"pick","target_object":"desk_lamp","target_location":"user","category":"indirect"}
+{"text":"My corner of the desk is too gloomy to work.","action":"pick","target_object":"desk_lamp","target_location":"user","category":"indirect"}
+{"text":"I can't see my stitches in this poor light.","action":"pick","target_object":"desk_lamp","target_location":"user","category":"indirect"}
+{"text":"The ceiling bulb is weak and I want to keep reading comfortably.","action":"pick","target_object":"desk_lamp","target_location":"user","category":"indirect"}
+{"text":"I've got a splinter stuck in my thumb.","action":"pick","target_object":"tweezers","target_location":"user","category":"indirect"}
+{"text":"There's one stray eyebrow hair bugging me.","action":"pick","target_object":"tweezers","target_location":"user","category":"indirect"}
+{"text":"A tiny bead fell into a crack and my fingers are too fat for it.","action":"pick","target_object":"tweezers","target_location":"user","category":"indirect"}
+{"text":"I need to pull this little thorn out.","action":"pick","target_object":"tweezers","target_location":"user","category":"indirect"}
+{"text":"My fingernails are getting way too long.","action":"pick","target_object":"nail_clippers","target_location":"user","category":"indirect"}
+{"text":"I've got a hangnail that keeps catching on everything.","action":"pick","target_object":"nail_clippers","target_location":"user","category":"indirect"}
+{"text":"This broken nail snags my sweater.","action":"pick","target_object":"nail_clippers","target_location":"user","category":"indirect"}
+{"text":"My toenail is digging into my shoe.","action":"pick","target_object":"nail_clippers","target_location":"user","category":"indirect"}
+{"text":"I chipped a nail and the edge is all jagged.","action":"pick","target_object":"nail_file","target_location":"user","category":"indirect"}
+{"text":"My nail is rough after cutting it.","action":"pick","target_object":"nail_file","target_location":"user","category":"indirect"}
+{"text":"I want to smooth this sharp corner on my thumbnail.","action":"pick","target_object":"nail_file","target_location":"user","category":"indirect"}
+{"text":"This nail edge keeps scratching me, shape it down.","action":"pick","target_object":"nail_file","target_location":"user","category":"indirect"}
+{"text":"My fringe is sticking up every which way.","action":"pick","target_object":"comb","target_location":"user","category":"indirect"}
+{"text":"I have a video call and my hair is a mess.","action":"pick","target_object":"comb","target_location":"user","category":"indirect"}
+{"text":"Need to tidy my parting before the photo.","action":"pick","target_object":"comb","target_location":"user","category":"indirect"}
+{"text":"My moustache is all over the place.","action":"pick","target_object":"comb","target_location":"user","category":"indirect"}
+{"text":"My long hair is completely tangled from the wind.","action":"pick","target_object":"hairbrush","target_location":"user","category":"indirect"}
+{"text":"I woke up with a bird's nest on my head.","action":"pick","target_object":"hairbrush","target_location":"user","category":"indirect"}
+{"text":"There are knots all through my ponytail.","action":"pick","target_object":"hairbrush","target_location":"user","category":"indirect"}
+{"text":"Time to work out these snarls before bed.","action":"pick","target_object":"hairbrush","target_location":"user","category":"indirect"}
+{"text":"My hair keeps falling into my face while I cook.","action":"pick","target_object":"hair_tie","target_location":"user","category":"indirect"}
+{"text":"It's too hot to have all this hair on my neck.","action":"pick","target_object":"hair_tie","target_location":"user","category":"indirect"}
+{"text":"I want to put my hair up before the workout.","action":"pick","target_object":"hair_tie","target_location":"user","category":"indirect"}
+{"text":"These loose strands are getting in my soup.","action":"pick","target_object":"hair_tie","target_location":"user","category":"indirect"}
+{"text":"My mouth tastes awful after that nap.","action":"pick","target_object":"toothbrush","target_location":"user","category":"indirect"}
+{"text":"I just ate garlic bread and I'm meeting someone.","action":"pick","target_object":"toothbrush","target_location":"user","category":"indirect"}
+{"text":"My teeth feel fuzzy.","action":"pick","target_object":"toothbrush","target_location":"user","category":"indirect"}
+{"text":"Time to clean my teeth before bed.","action":"pick","target_object":"toothbrush","target_location":"user","category":"indirect"}
+{"text":"There's a popcorn husk stuck between my teeth.","action":"pick","target_object":"dental_floss","target_location":"user","category":"indirect"}
+{"text":"Something's wedged in my back molars and my tongue can't get it.","action":"pick","target_object":"dental_floss","target_location":"user","category":"indirect"}
+{"text":"I've got spinach caught in there.","action":"pick","target_object":"dental_floss","target_location":"user","category":"indirect"}
+{"text":"The dentist says I should clean between my teeth more.","action":"pick","target_object":"dental_floss","target_location":"user","category":"indirect"}
+{"text":"My breath could knock someone over.","action":"pick","target_object":"mouthwash","target_location":"user","category":"indirect"}
+{"text":"I want a quick rinse before my date.","action":"pick","target_object":"mouthwash","target_location":"user","category":"indirect"}
+{"text":"Coffee breath, big time.","action":"pick","target_object":"mouthwash","target_location":"user","category":"indirect"}
+{"text":"My gums feel like they need a swish of something minty.","action":"pick","target_object":"mouthwash","target_location":"user","category":"indirect"}
+{"text":"I'm about to talk to my boss right after lunch with onions.","action":"pick","target_object":"breath_mint","target_location":"user","category":"indirect"}
+{"text":"No time to brush, just something to freshen my breath in the car.","action":"pick","target_object":"breath_mint","target_location":"user","category":"indirect"}
+{"text":"My mouth is stale and I've got a meeting in one minute.","action":"pick","target_object":"breath_mint","target_location":"user","category":"indirect"}
+{"text":"Pop me something minty.","action":"pick","target_object":"breath_mint","target_location":"user","category":"indirect"}
+{"text":"I ran up the stairs and now I smell a bit ripe.","action":"pick","target_object":"deodorant","target_location":"user","category":"indirect"}
+{"text":"I'm sweaty and guests are arriving.","action":"pick","target_object":"deodorant","target_location":"user","category":"indirect"}
+{"text":"My underarms need help before this interview.","action":"pick","target_object":"deodorant","target_location":"user","category":"indirect"}
+{"text":"I think I stink after the gym.","action":"pick","target_object":"deodorant","target_location":"user","category":"indirect"}
+{"text":"I still have mascara on and I want to sleep.","action":"pick","target_object":"makeup_remover","target_location":"user","category":"indirect"}
+{"text":"This lipstick won't come off with water.","action":"pick","target_object":"makeup_remover","target_location":"user","category":"indirect"}
+{"text":"My eyeliner has smudged everywhere and I want it gone.","action":"pick","target_object":"makeup_remover","target_location":"user","category":"indirect"}
+{"text":"Get the day's makeup off my face, please.","action":"pick","target_object":"makeup_remover","target_location":"user","category":"indirect"}
+{"text":"Is there something on my face? I can't tell.","action":"pick","target_object":"hand_mirror","target_location":"user","category":"indirect"}
+{"text":"I want to check my teeth before going in.","action":"pick","target_object":"hand_mirror","target_location":"user","category":"indirect"}
+{"text":"How does the back of my hairstyle look?","action":"pick","target_object":"hand_mirror","target_location":"user","category":"indirect"}
+{"text":"I need to see where this eyelash went in my eye.","action":"pick","target_object":"hand_mirror","target_location":"user","category":"indirect"}
+{"text":"I can't make out the road signs from the window.","action":"pick","target_object":"glasses","target_location":"user","category":"indirect"}
+{"text":"Everything across the room is a blur.","action":"pick","target_object":"glasses","target_location":"user","category":"indirect"}
+{"text":"I took them off to nap and now I can't see the TV clearly.","action":"pick","target_object":"glasses","target_location":"user","category":"indirect"}
+{"text":"The subtitles are fuzzy from here, I'm short-sighted.","action":"pick","target_object":"glasses","target_location":"user","category":"indirect"}
+{"text":"The tiny screw fell out of my glasses and the arm is dangling.","action":"pick","target_object":"eyeglass_repair_kit","target_location":"user","category":"indirect"}
+{"text":"One lens keeps popping out because the frame screw is loose.","action":"pick","target_object":"eyeglass_repair_kit","target_location":"user","category":"indirect"}
+{"text":"My spectacles lost a nose pad.","action":"pick","target_object":"eyeglass_repair_kit","target_location":"user","category":"indirect"}
+{"text":"The temple of my glasses is flapping about.","action":"pick","target_object":"eyeglass_repair_kit","target_location":"user","category":"indirect"}
+{"text":"My lenses are irritating me and I need somewhere to put them overnight.","action":"pick","target_object":"contact_lens_case","target_location":"user","category":"indirect"}
+{"text":"I want to take these contacts out before sleeping.","action":"pick","target_object":"contact_lens_case","target_location":"user","category":"indirect"}
+{"text":"My eyes are tired, time to park the lenses in their little pots.","action":"pick","target_object":"contact_lens_case","target_location":"user","category":"indirect"}
+{"text":"Where do these lenses go? I don't want them drying out.","action":"pick","target_object":"contact_lens_case","target_location":"user","category":"indirect"}
+{"text":"I want to take my false teeth out for the night.","action":"pick","target_object":"denture_case","target_location":"user","category":"indirect"}
+{"text":"My dentures need somewhere safe to soak.","action":"pick","target_object":"denture_case","target_location":"user","category":"indirect"}
+{"text":"I don't want my plate with the teeth on it lying loose overnight.","action":"pick","target_object":"denture_case","target_location":"user","category":"indirect"}
+{"text":"These falsies are rubbing, I need to put them away safely.","action":"pick","target_object":"denture_case","target_location":"user","category":"indirect"}
+{"text":"I keep asking everyone to repeat themselves, I forgot to put it in.","action":"pick","target_object":"hearing_aid","target_location":"user","category":"indirect"}
+{"text":"People sound muffled and mine is still on the nightstand.","action":"pick","target_object":"hearing_aid","target_location":"user","category":"indirect"}
+{"text":"My grandson is talking and I can only catch half without it.","action":"pick","target_object":"hearing_aid","target_location":"user","category":"indirect"}
+{"text":"Speak up? No, just give me the thing for my ear.","action":"pick","target_object":"hearing_aid","target_location":"user","category":"indirect"}
+{"text":"My knee is wobbly and I don't trust it to get to the door.","action":"pick","target_object":"walking_cane","target_location":"user","category":"indirect"}
+{"text":"I feel unsteady on my feet this morning.","action":"pick","target_object":"walking_cane","target_location":"user","category":"indirect"}
+{"text":"I want some support for the walk to the mailbox.","action":"pick","target_object":"walking_cane","target_location":"user","category":"indirect"}
+{"text":"My hip is stiff and I need something to lean on.","action":"pick","target_object":"walking_cane","target_location":"user","category":"indirect"}
+{"text":"I'm so thirsty.","action":"pick","target_object":"water_bottle","target_location":"user","category":"indirect"}
+{"text":"My mouth is bone dry after that run.","action":"pick","target_object":"water_bottle","target_location":"user","category":"indirect"}
+{"text":"I haven't had anything to drink all afternoon.","action":"pick","target_object":"water_bottle","target_location":"user","category":"indirect"}
+{"text":"I'm feeling dehydrated, help me out.","action":"pick","target_object":"water_bottle","target_location":"user","category":"indirect"}
+{"text":"Parched over here.","action":"pick","target_object":"water_bottle","target_location":"user","category":"indirect"}
+{"text":"All this talking has left me with a dry mouth.","action":"pick","target_object":"water_bottle","target_location":"user","category":"indirect"}
+{"text":"I just brewed a fresh pot and there's nothing to pour it into.","action":"pick","target_object":"mug","target_location":"user","category":"indirect"}
+{"text":"The kettle's boiled, now I need something to drink my tea from.","action":"pick","target_object":"mug","target_location":"user","category":"indirect"}
+{"text":"I want some hot cocoa but I'm missing the vessel.","action":"pick","target_object":"mug","target_location":"user","category":"indirect"}
+{"text":"The coffee is ready and I'm empty-handed.","action":"pick","target_object":"mug","target_location":"user","category":"indirect"}
+{"text":"The water's hot but it's still just plain water, I fancy a brew.","action":"pick","target_object":"tea_bag","target_location":"user","category":"indirect"}
+{"text":"I'd love a cup of chamomile to wind down.","action":"pick","target_object":"tea_bag","target_location":"user","category":"indirect"}
+{"text":"My cup of hot water needs something to steep.","action":"pick","target_object":"tea_bag","target_location":"user","category":"indirect"}
+{"text":"I'm in the mood for tea and the kettle's on already.","action":"pick","target_object":"tea_bag","target_location":"user","category":"indirect"}
+{"text":"I can barely keep my eyes open and the machine is empty.","action":"pick","target_object":"coffee_pod","target_location":"user","category":"indirect"}
+{"text":"The espresso maker needs loading.","action":"pick","target_object":"coffee_pod","target_location":"user","category":"indirect"}
+{"text":"I need a caffeine hit, feed the coffee machine.","action":"pick","target_object":"coffee_pod","target_location":"user","category":"indirect"}
+{"text":"The brewer is warmed up with nothing in it.","action":"pick","target_object":"coffee_pod","target_location":"user","category":"indirect"}
+{"text":"This coffee is way too bitter.","action":"pick","target_object":"sugar_packet","target_location":"user","category":"indirect"}
+{"text":"My tea needs sweetening.","action":"pick","target_object":"sugar_packet","target_location":"user","category":"indirect"}
+{"text":"I can't drink it black and unsweetened like this.","action":"pick","target_object":"sugar_packet","target_location":"user","category":"indirect"}
+{"text":"Something to take the sour edge off this cup of coffee.","action":"pick","target_object":"sugar_packet","target_location":"user","category":"indirect"}
+{"text":"My yogurt is open and I've got nothing to eat it with.","action":"pick","target_object":"spoon","target_location":"user","category":"indirect"}
+{"text":"The soup is ready but I can't slurp it from the bowl.","action":"pick","target_object":"spoon","target_location":"user","category":"indirect"}
+{"text":"I need to stir this drink.","action":"pick","target_object":"spoon","target_location":"user","category":"indirect"}
+{"text":"The ice cream is waiting and fingers won't do.","action":"pick","target_object":"spoon","target_location":"user","category":"indirect"}
+{"text":"I can't eat spaghetti with my hands.","action":"pick","target_object":"fork","target_location":"user","category":"indirect"}
+{"text":"The salad is here with nothing to stab it.","action":"pick","target_object":"fork","target_location":"user","category":"indirect"}
+{"text":"These noodles keep sliding away, I need prongs.","action":"pick","target_object":"fork","target_location":"user","category":"indirect"}
+{"text":"Dinner's served but the cutlery for spearing is missing.","action":"pick","target_object":"fork","target_location":"user","category":"indirect"}
+{"text":"The sushi just arrived, let's eat it properly.","action":"pick","target_object":"chopsticks","target_location":"user","category":"indirect"}
+{"text":"I want to practice eating ramen the traditional way.","action":"pick","target_object":"chopsticks","target_location":"user","category":"indirect"}
+{"text":"These dumplings deserve the wooden sticks.","action":"pick","target_object":"chopsticks","target_location":"user","category":"indirect"}
+{"text":"It's takeaway night and I refuse to eat this stir fry with a fork.","action":"pick","target_object":"chopsticks","target_location":"user","category":"indirect"}
+{"text":"My arm is in a sling and lifting the glass is awkward.","action":"pick","target_object":"straw","target_location":"user","category":"indirect"}
+{"text":"The ice hurts my teeth when I tip the glass.","action":"pick","target_object":"straw","target_location":"user","category":"indirect"}
+{"text":"I want to sip this smoothie without spilling it on my shirt.","action":"pick","target_object":"straw","target_location":"user","category":"indirect"}
+{"text":"I can't lift my head much, how do I drink this juice lying down?","action":"pick","target_object":"straw","target_location":"user","category":"indirect"}
+{"text":"I've got sauce all over my fingers from these ribs.","action":"pick","target_object":"napkin","target_location":"user","category":"indirect"}
+{"text":"My mouth is covered in icing.","action":"pick","target_object":"napkin","target_location":"user","category":"indirect"}
+{"text":"We're sitting down to eat and my lap is unprotected.","action":"pick","target_object":"napkin","target_location":"user","category":"indirect"}
+{"text":"Greasy fingers, help.","action":"pick","target_object":"napkin","target_location":"user","category":"indirect"}
+{"text":"I knocked over my juice.","action":"pick","target_object":"paper_towel","target_location":"user","category":"indirect"}
+{"text":"There's a puddle spreading across the table.","action":"pick","target_object":"paper_towel","target_location":"user","category":"indirect"}
+{"text":"The lettuce is dripping wet and needs drying.","action":"pick","target_object":"paper_towel","target_location":"user","category":"indirect"}
+{"text":"Coffee everywhere, quick.","action":"pick","target_object":"paper_towel","target_location":"user","category":"indirect"}
+{"text":"There's dried gravy stuck on this plate.","action":"pick","target_object":"sponge","target_location":"user","category":"indirect"}
+{"text":"The sink is full of greasy dishes and I've got nothing to scrub with.","action":"pick","target_object":"sponge","target_location":"user","category":"indirect"}
+{"text":"The counter has a sticky patch that needs some soapy elbow grease.","action":"pick","target_object":"sponge","target_location":"user","category":"indirect"}
+{"text":"I need to wash out this mug properly.","action":"pick","target_object":"sponge","target_location":"user","category":"indirect"}
+{"text":"Water alone isn't cutting through this grease.","action":"pick","target_object":"dish_soap","target_location":"user","category":"indirect"}
+{"text":"I've run out of suds for washing up.","action":"pick","target_object":"dish_soap","target_location":"user","category":"indirect"}
+{"text":"The pan is oily and needs something that foams.","action":"pick","target_object":"dish_soap","target_location":"user","category":"indirect"}
+{"text":"My lunchbox still smells of curry after rinsing.","action":"pick","target_object":"dish_soap","target_location":"user","category":"indirect"}
+{"text":"These fries are completely bland.","action":"pick","target_object":"salt_shaker","target_location":"user","category":"indirect"}
+{"text":"The soup needs seasoning, it tastes of nothing.","action":"pick","target_object":"salt_shaker","target_location":"user","category":"indirect"}
+{"text":"My boiled egg is so plain.","action":"pick","target_object":"salt_shaker","target_location":"user","category":"indirect"}
+{"text":"This popcorn has no savoury kick at all.","action":"pick","target_object":"salt_shaker","target_location":"user","category":"indirect"}
+{"text":"My eggs could use a little heat and crunch from fresh cracked seasoning.","action":"pick","target_object":"pepper_grinder","target_location":"user","category":"indirect"}
+{"text":"How about some freshly ground spice on this pasta.","action":"pick","target_object":"pepper_grinder","target_location":"user","category":"indirect"}
+{"text":"This steak wants a few twists of black on top.","action":"pick","target_object":"pepper_grinder","target_location":"user","category":"indirect"}
+{"text":"The salad needs a peppery crunch.","action":"pick","target_object":"pepper_grinder","target_location":"user","category":"indirect"}
+{"text":"You can't have fries without the red stuff.","action":"pick","target_object":"ketchup","target_location":"user","category":"indirect"}
+{"text":"My burger is dry and needs tomato sauce.","action":"pick","target_object":"ketchup","target_location":"user","category":"indirect"}
+{"text":"The hash browns are crying out for something red and tangy.","action":"pick","target_object":"ketchup","target_location":"user","category":"indirect"}
+{"text":"My kid won't touch these nuggets without his dip.","action":"pick","target_object":"ketchup","target_location":"user","category":"indirect"}
+{"text":"This taco is way too mild.","action":"pick","target_object":"hot_sauce","target_location":"user","category":"indirect"}
+{"text":"I want my eggs to have a fiery kick.","action":"pick","target_object":"hot_sauce","target_location":"user","category":"indirect"}
+{"text":"The chili needs more heat.","action":"pick","target_object":"hot_sauce","target_location":"user","category":"indirect"}
+{"text":"Bland food again, make it spicy.","action":"pick","target_object":"hot_sauce","target_location":"user","category":"indirect"}
+{"text":"My throat hurts and I want to sweeten my lemon water the natural way.","action":"pick","target_object":"honey","target_location":"user","category":"indirect"}
+{"text":"Plain porridge needs a golden drizzle.","action":"pick","target_object":"honey","target_location":"user","category":"indirect"}
+{"text":"I want something sweet and sticky for my toast.","action":"pick","target_object":"honey","target_location":"user","category":"indirect"}
+{"text":"The plain yogurt could use a squeeze of something from the bees.","action":"pick","target_object":"honey","target_location":"user","category":"indirect"}
+{"text":"I'm starving and dinner is hours away.","action":"pick","target_object":"snack_bar","target_location":"user","category":"indirect"}
+{"text":"My stomach is growling in this meeting.","action":"pick","target_object":"snack_bar","target_location":"user","category":"indirect"}
+{"text":"I skipped breakfast and I'm getting shaky.","action":"pick","target_object":"snack_bar","target_location":"user","category":"indirect"}
+{"text":"I need a quick bite before the gym.","action":"pick","target_object":"snack_bar","target_location":"user","category":"indirect"}
+{"text":"Hunger is making me grumpy.","action":"pick","target_object":"snack_bar","target_location":"user","category":"indirect"}
+{"text":"I want a crunchy, healthy bite.","action":"pick","target_object":"apple","target_location":"user","category":"indirect"}
+{"text":"I'm peckish but I'm trying to avoid junk food.","action":"pick","target_object":"apple","target_location":"user","category":"indirect"}
+{"text":"Something fresh and crisp to nibble would be great.","action":"pick","target_object":"apple","target_location":"user","category":"indirect"}
+{"text":"The kids want a piece of fruit after school.","action":"pick","target_object":"apple","target_location":"user","category":"indirect"}
+{"text":"My leg keeps cramping and I hear potassium helps, got any fruit?","action":"pick","target_object":"banana","target_location":"user","category":"indirect"}
+{"text":"I need something soft to eat before my jog.","action":"pick","target_object":"banana","target_location":"user","category":"indirect"}
+{"text":"A quick yellow energy boost would do me good.","action":"pick","target_object":"banana","target_location":"user","category":"indirect"}
+{"text":"I want some fruit that's easy on a sore mouth.","action":"pick","target_object":"banana","target_location":"user","category":"indirect"}
+{"text":"I'm craving something sweet and cocoa-y.","action":"pick","target_object":"chocolate_bar","target_location":"user","category":"indirect"}
+{"text":"It's been a rough day, I deserve a treat.","action":"pick","target_object":"chocolate_bar","target_location":"user","category":"indirect"}
+{"text":"My sweet tooth is screaming.","action":"pick","target_object":"chocolate_bar","target_location":"user","category":"indirect"}
+{"text":"A few squares of the dark stuff would fix my mood.","action":"pick","target_object":"chocolate_bar","target_location":"user","category":"indirect"}
+{"text":"My ears keep popping on the drive up the mountain.","action":"pick","target_object":"chewing_gum","target_location":"user","category":"indirect"}
+{"text":"I keep wanting to snack out of boredom, give my jaw something else to do.","action":"pick","target_object":"chewing_gum","target_location":"user","category":"indirect"}
+{"text":"I chew my pen when I concentrate, I need a substitute.","action":"pick","target_object":"chewing_gum","target_location":"user","category":"indirect"}
+{"text":"The plane is about to descend and my ears hate it.","action":"pick","target_object":"chewing_gum","target_location":"user","category":"indirect"}
+{"text":"The soup is sealed in a tin with no pull tab.","action":"pick","target_object":"can_opener","target_location":"user","category":"indirect"}
+{"text":"I can't get into these beans.","action":"pick","target_object":"can_opener","target_location":"user","category":"indirect"}
+{"text":"I've got a can of tuna and no way in.","action":"pick","target_object":"can_opener","target_location":"user","category":"indirect"}
+{"text":"The cat's food tin won't open itself.","action":"pick","target_object":"can_opener","target_location":"user","category":"indirect"}
+{"text":"The cap on this soda bottle won't twist off.","action":"pick","target_object":"bottle_opener","target_location":"user","category":"indirect"}
+{"text":"My friends brought glass bottles with crown caps.","action":"pick","target_object":"bottle_opener","target_location":"user","category":"indirect"}
+{"text":"I'm going to chip a tooth trying to get this lid off my cola.","action":"pick","target_object":"bottle_opener","target_location":"user","category":"indirect"}
+{"text":"This fizzy drink has a metal cap and I can't pry it off.","action":"pick","target_object":"bottle_opener","target_location":"user","category":"indirect"}
+{"text":"The pickle jar lid won't budge.","action":"pick","target_object":"jar_gripper","target_location":"user","category":"indirect"}
+{"text":"My wrists are too weak to twist open this sauce jar.","action":"pick","target_object":"jar_gripper","target_location":"user","category":"indirect"}
+{"text":"This lid is stuck fast and my hand keeps slipping.","action":"pick","target_object":"jar_gripper","target_location":"user","category":"indirect"}
+{"text":"My arthritis makes opening jam jars impossible.","action":"pick","target_object":"jar_gripper","target_location":"user","category":"indirect"}
+{"text":"These carrots still have their skins on.","action":"pick","target_object":"peeler","target_location":"user","category":"indirect"}
+{"text":"I need to take the skin off a potato without wasting half of it.","action":"pick","target_object":"peeler","target_location":"user","category":"indirect"}
+{"text":"The cucumber's bitter rind has to go.","action":"pick","target_object":"peeler","target_location":"user","category":"indirect"}
+{"text":"These apples need skinning for the pie.","action":"pick","target_object":"peeler","target_location":"user","category":"indirect"}
+{"text":"I want fluffy shreds of cheese over my pasta.","action":"pick","target_object":"grater","target_location":"user","category":"indirect"}
+{"text":"The recipe calls for lemon zest.","action":"pick","target_object":"grater","target_location":"user","category":"indirect"}
+{"text":"I need this block of parmesan turned into flakes.","action":"pick","target_object":"grater","target_location":"user","category":"indirect"}
+{"text":"The slaw needs that carrot in fine shreds.","action":"pick","target_object":"grater","target_location":"user","category":"indirect"}
+{"text":"These eggs need beating until frothy.","action":"pick","target_object":"whisk","target_location":"user","category":"indirect"}
+{"text":"My pancake batter is all lumpy.","action":"pick","target_object":"whisk","target_location":"user","category":"indirect"}
+{"text":"The cream won't thicken with a spoon.","action":"pick","target_object":"whisk","target_location":"user","category":"indirect"}
+{"text":"The dressing keeps separating, give it a proper beating.","action":"pick","target_object":"whisk","target_location":"user","category":"indirect"}
+{"text":"The pancake needs flipping right now.","action":"pick","target_object":"spatula","target_location":"user","category":"indirect"}
+{"text":"My cookies are stuck to the tray and need lifting.","action":"pick","target_object":"spatula","target_location":"user","category":"indirect"}
+{"text":"I can't turn this fried egg without breaking it.","action":"pick","target_object":"spatula","target_location":"user","category":"indirect"}
+{"text":"The last bits of batter are clinging to the bowl, scrape them out.","action":"pick","target_object":"spatula","target_location":"user","category":"indirect"}
+{"text":"The casserole is piping hot and my hands are bare.","action":"pick","target_object":"oven_mitt","target_location":"user","category":"indirect"}
+{"text":"I need to pull the tray out without burning myself.","action":"pick","target_object":"oven_mitt","target_location":"user","category":"indirect"}
+{"text":"That dish just came out of the oven and I have to move it.","action":"pick","target_object":"oven_mitt","target_location":"user","category":"indirect"}
+{"text":"The pot handle is scorching.","action":"pick","target_object":"oven_mitt","target_location":"user","category":"indirect"}
+{"text":"The recipe says 250 millilitres and I'm just guessing.","action":"pick","target_object":"measuring_cup","target_location":"user","category":"indirect"}
+{"text":"How much flour am I actually putting in? I want to be exact.","action":"pick","target_object":"measuring_cup","target_location":"user","category":"indirect"}
+{"text":"I need a cup and a half of rice, not an eyeball estimate.","action":"pick","target_object":"measuring_cup","target_location":"user","category":"indirect"}
+{"text":"I keep pouring too much milk into the mix.","action":"pick","target_object":"measuring_cup","target_location":"user","category":"indirect"}
+{"text":"The recipe lists everything in grams.","action":"pick","target_object":"kitchen_scale","target_location":"user","category":"indirect"}
+{"text":"I want to know exactly how heavy this portion is.","action":"pick","target_object":"kitchen_scale","target_location":"user","category":"indirect"}
+{"text":"I'm tracking macros and need to weigh my chicken.","action":"pick","target_object":"kitchen_scale","target_location":"user","category":"indirect"}
+{"text":"Is this parcel over 500 grams? I have to know before posting.","action":"pick","target_object":"kitchen_scale","target_location":"user","category":"indirect"}
+{"text":"I always forget the pasta is on and it turns to mush.","action":"pick","target_object":"kitchen_timer","target_location":"user","category":"indirect"}
+{"text":"I need to be beeped at in ten minutes.","action":"pick","target_object":"kitchen_timer","target_location":"user","category":"indirect"}
+{"text":"The cake needs exactly 25 minutes and I lose track.","action":"pick","target_object":"kitchen_timer","target_location":"user","category":"indirect"}
+{"text":"Remind me when the eggs are done with something that rings.","action":"pick","target_object":"kitchen_timer","target_location":"user","category":"indirect"}
+{"text":"I want to take half of this sandwich with me.","action":"pick","target_object":"sandwich_bag","target_location":"user","category":"indirect"}
+{"text":"These leftover crackers will go stale if left out.","action":"pick","target_object":"sandwich_bag","target_location":"user","category":"indirect"}
+{"text":"I need to pack some grapes for the road.","action":"pick","target_object":"sandwich_bag","target_location":"user","category":"indirect"}
+{"text":"This cookie has to travel in my coat without shedding crumbs.","action":"pick","target_object":"sandwich_bag","target_location":"user","category":"indirect"}
+{"text":"The crisps are going soft in the open packet.","action":"pick","target_object":"bag_clip","target_location":"user","category":"indirect"}
+{"text":"My cereal bag won't stay closed.","action":"pick","target_object":"bag_clip","target_location":"user","category":"indirect"}
+{"text":"The coffee beans will lose their smell if the bag stays open.","action":"pick","target_object":"bag_clip","target_location":"user","category":"indirect"}
+{"text":"The frozen peas keep spilling out of their torn-off top.","action":"pick","target_object":"bag_clip","target_location":"user","category":"indirect"}
+{"text":"The telly is blaring and I'm stuck in my chair.","action":"pick","target_object":"tv_remote","target_location":"user","category":"indirect"}
+{"text":"This show is boring, I want to flip channels.","action":"pick","target_object":"tv_remote","target_location":"user","category":"indirect"}
+{"text":"The volume is so low I can't hear the dialogue.","action":"pick","target_object":"tv_remote","target_location":"user","category":"indirect"}
+{"text":"I want to pause the movie but the buttons are across the room.","action":"pick","target_object":"tv_remote","target_location":"user","category":"indirect"}
+{"text":"The match is about to start on another channel.","action":"pick","target_object":"tv_remote","target_location":"user","category":"indirect"}
+{"text":"The neighbour's drilling is unbearable and I need to sleep.","action":"pick","target_object":"earplugs","target_location":"user","category":"indirect"}
+{"text":"My roommate snores like a freight train.","action":"pick","target_object":"earplugs","target_location":"user","category":"indirect"}
+{"text":"This concert is going to wreck my ears.","action":"pick","target_object":"earplugs","target_location":"user","category":"indirect"}
+{"text":"I can't study with all this racket.","action":"pick","target_object":"earplugs","target_location":"user","category":"indirect"}
+{"text":"I want to listen to my music without waking the baby.","action":"pick","target_object":"headphones","target_location":"user","category":"indirect"}
+{"text":"I have a call and the room is too noisy to hear them.","action":"pick","target_object":"headphones","target_location":"user","category":"indirect"}
+{"text":"Nobody else wants to hear my podcast.","action":"pick","target_object":"headphones","target_location":"user","category":"indirect"}
+{"text":"The office chatter is distracting, I'd rather play some white noise to myself.","action":"pick","target_object":"headphones","target_location":"user","category":"indirect"}
+{"text":"The streetlight comes right through my curtains at night.","action":"pick","target_object":"eye_mask","target_location":"user","category":"indirect"}
+{"text":"I have to sleep during the day and it's too bright.","action":"pick","target_object":"eye_mask","target_location":"user","category":"indirect"}
+{"text":"The guy next to me on the flight keeps his reading light on and I want to doze.","action":"pick","target_object":"eye_mask","target_location":"user","category":"indirect"}
+{"text":"Even with my eyes shut the room is too lit up to nap.","action":"pick","target_object":"eye_mask","target_location":"user","category":"indirect"}
+{"text":"My phone is at three percent.","action":"pick","target_object":"phone_charger","target_location":"user","category":"indirect"}
+{"text":"The battery warning just popped up.","action":"pick","target_object":"phone_charger","target_location":"user","category":"indirect"}
+{"text":"My screen is about to die mid-call.","action":"pick","target_object":"phone_charger","target_location":"user","category":"indirect"}
+{"text":"I need to juice up my mobile before I leave.","action":"pick","target_object":"phone_charger","target_location":"user","category":"indirect"}
+{"text":"I'll be out all day with no sockets and my phone drains fast.","action":"pick","target_object":"power_bank","target_location":"user","category":"indirect"}
+{"text":"There's no outlet anywhere near this park bench and my phone is dying.","action":"pick","target_object":"power_bank","target_location":"user","category":"indirect"}
+{"text":"The train has no plugs and my battery is low.","action":"pick","target_object":"power_bank","target_location":"user","category":"indirect"}
+{"text":"We're camping and I'll need to top up my mobile out there.","action":"pick","target_object":"power_bank","target_location":"user","category":"indirect"}
+{"text":"The wall clock has stopped ticking.","action":"pick","target_object":"aa_battery","target_location":"user","category":"indirect"}
+{"text":"My toy car won't move anymore.","action":"pick","target_object":"aa_battery","target_location":"user","category":"indirect"}
+{"text":"The remote's dead, it needs fresh cells.","action":"pick","target_object":"aa_battery","target_location":"user","category":"indirect"}
+{"text":"The wireless mouse keeps cutting out, I think it's out of power.","action":"pick","target_object":"aa_battery","target_location":"user","category":"indirect"}
+{"text":"The plug won't reach the socket from here.","action":"pick","target_object":"extension_cord","target_location":"user","category":"indirect"}
+{"text":"There's only one outlet and it's way over there.","action":"pick","target_object":"extension_cord","target_location":"user","category":"indirect"}
+{"text":"My laptop cable is a metre short of the wall.","action":"pick","target_object":"extension_cord","target_location":"user","category":"indirect"}
+{"text":"Three things to plug in and a single socket.","action":"pick","target_object":"extension_cord","target_location":"user","category":"indirect"}
+{"text":"I need to copy these photos from my camera to the laptop.","action":"pick","target_object":"usb_cable","target_location":"user","category":"indirect"}
+{"text":"My e-reader needs hooking up to the computer.","action":"pick","target_object":"usb_cable","target_location":"user","category":"indirect"}
+{"text":"The printer won't connect wirelessly, I'll have to plug it in.","action":"pick","target_object":"usb_cable","target_location":"user","category":"indirect"}
+{"text":"The computer doesn't see my phone, I need a wired link.","action":"pick","target_object":"usb_cable","target_location":"user","category":"indirect"}
+{"text":"I need to carry this presentation to another computer that has no internet.","action":"pick","target_object":"usb_drive","target_location":"user","category":"indirect"}
+{"text":"The file's too big to email and I have to hand it over.","action":"pick","target_object":"usb_drive","target_location":"user","category":"indirect"}
+{"text":"I want a physical backup of my thesis in my pocket.","action":"pick","target_object":"usb_drive","target_location":"user","category":"indirect"}
+{"text":"The print shop wants my document on something they can plug in.","action":"pick","target_object":"usb_drive","target_location":"user","category":"indirect"}
+{"text":"The trackpad is driving me nuts.","action":"pick","target_object":"computer_mouse","target_location":"user","category":"indirect"}
+{"text":"My wrist hurts from dragging my finger around the laptop pad.","action":"pick","target_object":"computer_mouse","target_location":"user","category":"indirect"}
+{"text":"I can't do this fine editing with a touchpad.","action":"pick","target_object":"computer_mouse","target_location":"user","category":"indirect"}
+{"text":"The cursor jumps all over when I rest my palm on the laptop.","action":"pick","target_object":"computer_mouse","target_location":"user","category":"indirect"}
+{"text":"I need to sign this form right now.","action":"pick","target_object":"pen","target_location":"user","category":"indirect"}
+{"text":"The delivery guy is waiting for my signature.","action":"pick","target_object":"pen","target_location":"user","category":"indirect"}
+{"text":"Someone's giving me a phone number and I have to jot it down.","action":"pick","target_object":"pen","target_location":"user","category":"indirect"}
+{"text":"The cheque isn't going to fill itself in.","action":"pick","target_object":"pen","target_location":"user","category":"indirect"}
+{"text":"I'm doing the sudoku and I'll definitely make mistakes.","action":"pick","target_object":"pencil","target_location":"user","category":"indirect"}
+{"text":"This sketch needs to be something I can rub out later.","action":"pick","target_object":"pencil","target_location":"user","category":"indirect"}
+{"text":"The exam sheet only accepts graphite.","action":"pick","target_object":"pencil","target_location":"user","category":"indirect"}
+{"text":"I want to mark measurements lightly on this wood.","action":"pick","target_object":"pencil","target_location":"user","category":"indirect"}
+{"text":"I wrote the wrong number in pencil.","action":"pick","target_object":"eraser","target_location":"user","category":"indirect"}
+{"text":"My drawing has a stray line I hate.","action":"pick","target_object":"eraser","target_location":"user","category":"indirect"}
+{"text":"I misspelled a word on the crossword in pencil.","action":"pick","target_object":"eraser","target_location":"user","category":"indirect"}
+{"text":"These pencil smudges have to go.","action":"pick","target_object":"eraser","target_location":"user","category":"indirect"}
+{"text":"I wrote the wrong date in ink.","action":"pick","target_object":"correction_tape","target_location":"user","category":"indirect"}
+{"text":"There's a pen mistake on my application form and I can't start over.","action":"pick","target_object":"correction_tape","target_location":"user","category":"indirect"}
+{"text":"I need to cover this inked typo so I can write over it.","action":"pick","target_object":"correction_tape","target_location":"user","category":"indirect"}
+{"text":"My ballpoint slipped and left a wrong digit on the invoice.","action":"pick","target_object":"correction_tape","target_location":"user","category":"indirect"}
+{"text":"My pencil tip just snapped.","action":"pick","target_object":"pencil_sharpener","target_location":"user","category":"indirect"}
+{"text":"This point is so blunt it writes like a crayon.","action":"pick","target_object":"pencil_sharpener","target_location":"user","category":"indirect"}
+{"text":"The lead broke and I'm mid-drawing.","action":"pick","target_object":"pencil_sharpener","target_location":"user","category":"indirect"}
+{"text":"My pencil is worn down to the wood.","action":"pick","target_object":"pencil_sharpener","target_location":"user","category":"indirect"}
+{"text":"I want the key lines in this textbook to jump out.","action":"pick","target_object":"highlighter","target_location":"user","category":"indirect"}
+{"text":"I keep losing the important clause in this contract, mark it in bright colour.","action":"pick","target_object":"highlighter","target_location":"user","category":"indirect"}
+{"text":"These study notes all look the same, I need to flag the good bits.","action":"pick","target_object":"highlighter","target_location":"user","category":"indirect"}
+{"text":"Revision time, make the definitions stand out.","action":"pick","target_object":"highlighter","target_location":"user","category":"indirect"}
+{"text":"I have to label these moving boxes in big letters.","action":"pick","target_object":"marker","target_location":"user","category":"indirect"}
+{"text":"The yard sale sign needs thick bold writing.","action":"pick","target_object":"marker","target_location":"user","category":"indirect"}
+{"text":"My name should go on this container so nobody takes it.","action":"pick","target_object":"marker","target_location":"user","category":"indirect"}
+{"text":"Ballpoint is too faint to read on this cardboard.","action":"pick","target_object":"marker","target_location":"user","category":"indirect"}
+{"text":"The little one is bored and wants to colour.","action":"pick","target_object":"crayons","target_location":"user","category":"indirect"}
+{"text":"My niece wants to draw on her placemat while we wait.","action":"pick","target_object":"crayons","target_location":"user","category":"indirect"}
+{"text":"There's a colouring book and nothing to fill it with.","action":"pick","target_object":"crayons","target_location":"user","category":"indirect"}
+{"text":"Keep the toddler busy with some colouring.","action":"pick","target_object":"crayons","target_location":"user","category":"indirect"}
+{"text":"I've had an idea and I'll forget it if I don't write it down somewhere.","action":"pick","target_object":"notepad","target_location":"user","category":"indirect"}
+{"text":"I need something to take minutes on.","action":"pick","target_object":"notepad","target_location":"user","category":"indirect"}
+{"text":"The grocery list is only in my head, I need paper.","action":"pick","target_object":"notepad","target_location":"user","category":"indirect"}
+{"text":"I've got a pen but nothing to write on.","action":"pick","target_object":"notepad","target_location":"user","category":"indirect"}
+{"text":"I keep forgetting to water the plant, I want a reminder on the fridge.","action":"pick","target_object":"sticky_notes","target_location":"user","category":"indirect"}
+{"text":"I need to flag this page without folding it.","action":"pick","target_object":"sticky_notes","target_location":"user","category":"indirect"}
+{"text":"Let me leave a little message on his monitor.","action":"pick","target_object":"sticky_notes","target_location":"user","category":"indirect"}
+{"text":"I'll forget the meeting unless something yellow is staring at me.","action":"pick","target_object":"sticky_notes","target_location":"user","category":"indirect"}
+{"text":"I need to draw a perfectly straight line.","action":"pick","target_object":"ruler","target_location":"user","category":"indirect"}
+{"text":"How many centimetres wide is this photo?","action":"pick","target_object":"ruler","target_location":"user","category":"indirect"}
+{"text":"My hand-drawn table margins are all wobbly.","action":"pick","target_object":"ruler","target_location":"user","category":"indirect"}
+{"text":"I want to underline neatly, not freehand.","action":"pick","target_object":"ruler","target_location":"user","category":"indirect"}
+{"text":"Will that shelf fit in the gap by the door? I need the exact width.","action":"pick","target_object":"tape_measure","target_location":"user","category":"indirect"}
+{"text":"I have to get my waist size for ordering trousers.","action":"pick","target_object":"tape_measure","target_location":"user","category":"indirect"}
+{"text":"The curtain length is a mystery until we measure the window.","action":"pick","target_object":"tape_measure","target_location":"user","category":"indirect"}
+{"text":"How tall has the kid grown? Let's find out.","action":"pick","target_object":"tape_measure","target_location":"user","category":"indirect"}
+{"text":"I can't split this bill five ways in my head.","action":"pick","target_object":"calculator","target_location":"user","category":"indirect"}
+{"text":"These expenses need adding up and my brain is fried.","action":"pick","target_object":"calculator","target_location":"user","category":"indirect"}
+{"text":"What's seventeen percent of that? I need something to work it out.","action":"pick","target_object":"calculator","target_location":"user","category":"indirect"}
+{"text":"My budget totals never match when I add them mentally.","action":"pick","target_object":"calculator","target_location":"user","category":"indirect"}
+{"text":"This price tag is still dangling from my shirt.","action":"pick","target_object":"scissors","target_location":"user","category":"indirect"}
+{"text":"I have to cut out a coupon.","action":"pick","target_object":"scissors","target_location":"user","category":"indirect"}
+{"text":"There's a loose thread I don't want to yank.","action":"pick","target_object":"scissors","target_location":"user","category":"indirect"}
+{"text":"The ribbon needs trimming.","action":"pick","target_object":"scissors","target_location":"user","category":"indirect"}
+{"text":"The plastic thread on this new hat is annoying me.","action":"pick","target_object":"scissors","target_location":"user","category":"indirect"}
+{"text":"The parcel is sealed with layers of packing tape.","action":"pick","target_object":"box_cutter","target_location":"user","category":"indirect"}
+{"text":"I need to slit open this delivery.","action":"pick","target_object":"box_cutter","target_location":"user","category":"indirect"}
+{"text":"This cardboard has to be broken down for recycling and it won't tear.","action":"pick","target_object":"box_cutter","target_location":"user","category":"indirect"}
+{"text":"My order arrived wrapped like a fortress.","action":"pick","target_object":"box_cutter","target_location":"user","category":"indirect"}
+{"text":"A stack of sealed envelopes came in and I hate ripping them.","action":"pick","target_object":"letter_opener","target_location":"user","category":"indirect"}
+{"text":"I want to open this invitation neatly without tearing it.","action":"pick","target_object":"letter_opener","target_location":"user","category":"indirect"}
+{"text":"The mail needs slicing open.","action":"pick","target_object":"letter_opener","target_location":"user","category":"indirect"}
+{"text":"I always shred the letter inside when I rip the envelope.","action":"pick","target_object":"letter_opener","target_location":"user","category":"indirect"}
+{"text":"The page in my favourite book just ripped.","action":"pick","target_object":"tape","target_location":"user","category":"indirect"}
+{"text":"This wrapping paper keeps popping open.","action":"pick","target_object":"tape","target_location":"user","category":"indirect"}
+{"text":"I need to stick this poster back up.","action":"pick","target_object":"tape","target_location":"user","category":"indirect"}
+{"text":"My map tore along the fold.","action":"pick","target_object":"tape","target_location":"user","category":"indirect"}
+{"text":"I want to paste these photos into the scrapbook.","action":"pick","target_object":"glue_stick","target_location":"user","category":"indirect"}
+{"text":"The paper collage pieces keep sliding off.","action":"pick","target_object":"glue_stick","target_location":"user","category":"indirect"}
+{"text":"My kid's school project needs cutouts stuck down.","action":"pick","target_object":"glue_stick","target_location":"user","category":"indirect"}
+{"text":"The label peeled off my paper file and I want it back on.","action":"pick","target_object":"glue_stick","target_location":"user","category":"indirect"}
+{"text":"The handle snapped off my favourite cup.","action":"pick","target_object":"super_glue","target_location":"user","category":"indirect"}
+{"text":"The wing broke off this little figurine.","action":"pick","target_object":"super_glue","target_location":"user","category":"indirect"}
+{"text":"My ceramic ornament is in two pieces.","action":"pick","target_object":"super_glue","target_location":"user","category":"indirect"}
+{"text":"The plastic clip cracked clean in half.","action":"pick","target_object":"super_glue","target_location":"user","category":"indirect"}
+{"text":"These report pages keep getting mixed up, fasten them together.","action":"pick","target_object":"stapler","target_location":"user","category":"indirect"}
+{"text":"My receipts are loose and need pinning into one bundle.","action":"pick","target_object":"stapler","target_location":"user","category":"indirect"}
+{"text":"The handout is five sheets with nothing holding it.","action":"pick","target_object":"stapler","target_location":"user","category":"indirect"}
+{"text":"The teacher wants the essay attached at the corner.","action":"pick","target_object":"stapler","target_location":"user","category":"indirect"}
+{"text":"I want to keep these two pages together for now without making holes.","action":"pick","target_object":"paper_clip","target_location":"user","category":"indirect"}
+{"text":"The photo needs to stay attached to the form temporarily.","action":"pick","target_object":"paper_clip","target_location":"user","category":"indirect"}
+{"text":"I need to poke the tiny reset hole on this router.","action":"pick","target_object":"paper_clip","target_location":"user","category":"indirect"}
+{"text":"The SIM tray won't pop out without a thin bit of wire.","action":"pick","target_object":"paper_clip","target_location":"user","category":"indirect"}
+{"text":"This thick stack of paper is too fat for a staple.","action":"pick","target_object":"binder_clip","target_location":"user","category":"indirect"}
+{"text":"My manuscript keeps fanning out, hold it tight.","action":"pick","target_object":"binder_clip","target_location":"user","category":"indirect"}
+{"text":"The sheet music flaps every time the fan turns.","action":"pick","target_object":"binder_clip","target_location":"user","category":"indirect"}
+{"text":"These fifty pages need one strong grip.","action":"pick","target_object":"binder_clip","target_location":"user","category":"indirect"}
+{"text":"These pages need to go into a ring binder.","action":"pick","target_object":"hole_punch","target_location":"user","category":"indirect"}
+{"text":"I can't file this without two holes down the side.","action":"pick","target_object":"hole_punch","target_location":"user","category":"indirect"}
+{"text":"The loose worksheets have to fit on the folder rings.","action":"pick","target_object":"hole_punch","target_location":"user","category":"indirect"}
+{"text":"My printouts won't go onto the binder prongs.","action":"pick","target_object":"hole_punch","target_location":"user","category":"indirect"}
+{"text":"I want to keep this bunch of cables from unravelling.","action":"pick","target_object":"rubber_band","target_location":"user","category":"indirect"}
+{"text":"These rolled posters keep unfurling.","action":"pick","target_object":"rubber_band","target_location":"user","category":"indirect"}
+{"text":"My deck of cards keeps spilling out of its broken box.","action":"pick","target_object":"rubber_band","target_location":"user","category":"indirect"}
+{"text":"The chopsticks keep separating in the lunch bag.","action":"pick","target_object":"rubber_band","target_location":"user","category":"indirect"}
+{"text":"The letter is ready but it won't go anywhere without postage.","action":"pick","target_object":"stamp","target_location":"user","category":"indirect"}
+{"text":"I have to mail this postcard.","action":"pick","target_object":"stamp","target_location":"user","category":"indirect"}
+{"text":"The envelope is addressed, it just needs paying for.","action":"pick","target_object":"stamp","target_location":"user","category":"indirect"}
+{"text":"The post office will send it back unless I put postage on.","action":"pick","target_object":"stamp","target_location":"user","category":"indirect"}
+{"text":"I want to post this letter and it has nothing to go in.","action":"pick","target_object":"envelope","target_location":"user","category":"indirect"}
+{"text":"I'm giving cash as a birthday gift and want it tucked in something.","action":"pick","target_object":"envelope","target_location":"user","category":"indirect"}
+{"text":"The signed contract has to be sealed up before sending.","action":"pick","target_object":"envelope","target_location":"user","category":"indirect"}
+{"text":"This thank-you card needs a cover.","action":"pick","target_object":"envelope","target_location":"user","category":"indirect"}
+{"text":"My bills are scattered all over the desk.","action":"pick","target_object":"folder","target_location":"user","category":"indirect"}
+{"text":"I need somewhere to keep these certificates flat.","action":"pick","target_object":"folder","target_location":"user","category":"indirect"}
+{"text":"The client papers shouldn't get bent on the way.","action":"pick","target_object":"folder","target_location":"user","category":"indirect"}
+{"text":"Tax documents everywhere, something to hold them together.","action":"pick","target_object":"folder","target_location":"user","category":"indirect"}
+{"text":"I have to stop reading and I don't want to lose my place.","action":"pick","target_object":"bookmark","target_location":"user","category":"indirect"}
+{"text":"I keep forgetting which page I was on.","action":"pick","target_object":"bookmark","target_location":"user","category":"indirect"}
+{"text":"Please don't make me dog-ear this library book.","action":"pick","target_object":"bookmark","target_location":"user","category":"indirect"}
+{"text":"Dinner's ready but I'm halfway down this page.","action":"pick","target_object":"bookmark","target_location":"user","category":"indirect"}
+{"text":"I've got an hour to kill and I'm sick of screens.","action":"pick","target_object":"book","target_location":"user","category":"indirect"}
+{"text":"I can't fall asleep, I'd like to read something.","action":"pick","target_object":"book","target_location":"user","category":"indirect"}
+{"text":"The flight is long and boring.","action":"pick","target_object":"book","target_location":"user","category":"indirect"}
+{"text":"Rainy afternoon, nothing to do, I want a good story.","action":"pick","target_object":"book","target_location":"user","category":"indirect"}
+{"text":"There are four of us waiting and nothing to do.","action":"pick","target_object":"deck_of_cards","target_location":"user","category":"indirect"}
+{"text":"I'm bored, I could play solitaire.","action":"pick","target_object":"deck_of_cards","target_location":"user","category":"indirect"}
+{"text":"The power's out and the kids need a game.","action":"pick","target_object":"deck_of_cards","target_location":"user","category":"indirect"}
+{"text":"Anyone for poker?","action":"pick","target_object":"deck_of_cards","target_location":"user","category":"indirect"}
+{"text":"My hands are restless and I want a brain teaser to twist.","action":"pick","target_object":"rubiks_cube","target_location":"user","category":"indirect"}
+{"text":"I'm bored and feel like solving a colourful puzzle.","action":"pick","target_object":"rubiks_cube","target_location":"user","category":"indirect"}
+{"text":"I want to beat my personal best at that twisty cube thing.","action":"pick","target_object":"rubiks_cube","target_location":"user","category":"indirect"}
+{"text":"My brain needs a workout with something I can turn in my hands.","action":"pick","target_object":"rubiks_cube","target_location":"user","category":"indirect"}
+{"text":"I'm so tense I could scream.","action":"pick","target_object":"stress_ball","target_location":"user","category":"indirect"}
+{"text":"This deadline has me clenching my fists.","action":"pick","target_object":"stress_ball","target_location":"user","category":"indirect"}
+{"text":"The physio wants me to strengthen my grip.","action":"pick","target_object":"stress_ball","target_location":"user","category":"indirect"}
+{"text":"I need to squeeze something before I lose it.","action":"pick","target_object":"stress_ball","target_location":"user","category":"indirect"}
+{"text":"I'm bored out of my mind, let's play catch.","action":"pick","target_object":"ball","target_location":"user","category":"indirect"}
+{"text":"The dog wants to fetch.","action":"pick","target_object":"ball","target_location":"user","category":"indirect"}
+{"text":"My nephew wants something to bounce.","action":"pick","target_object":"ball","target_location":"user","category":"indirect"}
+{"text":"I want something to toss around while I think.","action":"pick","target_object":"ball","target_location":"user","category":"indirect"}
+{"text":"I feel like making some music on the porch.","action":"pick","target_object":"harmonica","target_location":"user","category":"indirect"}
+{"text":"The campfire is quiet and I can play a little blues.","action":"pick","target_object":"harmonica","target_location":"user","category":"indirect"}
+{"text":"I want to practise my little pocket instrument, the one you blow into.","action":"pick","target_object":"harmonica","target_location":"user","category":"indirect"}
+{"text":"No one's singing, let me puff out a tune.","action":"pick","target_object":"harmonica","target_location":"user","category":"indirect"}
+{"text":"We're set up for the board game but can't take a turn.","action":"pick","target_object":"dice","target_location":"user","category":"indirect"}
+{"text":"I need a random number between one and six.","action":"pick","target_object":"dice","target_location":"user","category":"indirect"}
+{"text":"Who goes first? Let's roll for it.","action":"pick","target_object":"dice","target_location":"user","category":"indirect"}
+{"text":"The snakes and ladders board is ready, we just can't move yet.","action":"pick","target_object":"dice","target_location":"user","category":"indirect"}
+{"text":"Buddy just sat on command and deserves a reward.","action":"pick","target_object":"dog_treat","target_location":"user","category":"indirect"}
+{"text":"The puppy is giving me those begging eyes.","action":"pick","target_object":"dog_treat","target_location":"user","category":"indirect"}
+{"text":"I'm trying to teach the dog to shake and need motivation.","action":"pick","target_object":"dog_treat","target_location":"user","category":"indirect"}
+{"text":"The pup was brilliant at the vet, he's earned something tasty.","action":"pick","target_object":"dog_treat","target_location":"user","category":"indirect"}
+{"text":"The dog is whining at the door for a walk.","action":"pick","target_object":"dog_leash","target_location":"user","category":"indirect"}
+{"text":"I can't take the puppy to the park loose.","action":"pick","target_object":"dog_leash","target_location":"user","category":"indirect"}
+{"text":"He pulls toward the road, I need to clip something on him.","action":"pick","target_object":"dog_leash","target_location":"user","category":"indirect"}
+{"text":"Walkies time.","action":"pick","target_object":"dog_leash","target_location":"user","category":"indirect"}
+{"text":"The cat is shedding all over everything.","action":"pick","target_object":"pet_brush","target_location":"user","category":"indirect"}
+{"text":"My dog's coat is matted.","action":"pick","target_object":"pet_brush","target_location":"user","category":"indirect"}
+{"text":"There's loose fur coming off the rabbit in tufts.","action":"pick","target_object":"pet_brush","target_location":"user","category":"indirect"}
+{"text":"Fluffy has knots behind her ears.","action":"pick","target_object":"pet_brush","target_location":"user","category":"indirect"}
+{"text":"My black trousers are covered in cat hair.","action":"pick","target_object":"lint_roller","target_location":"user","category":"indirect"}
+{"text":"There's fluff all over my blazer and I'm leaving now.","action":"pick","target_object":"lint_roller","target_location":"user","category":"indirect"}
+{"text":"The dog sat on my coat.","action":"pick","target_object":"lint_roller","target_location":"user","category":"indirect"}
+{"text":"My sweater is speckled with white fuzz before this photo.","action":"pick","target_object":"lint_roller","target_location":"user","category":"indirect"}
+{"text":"I can't get my heel into these stiff shoes.","action":"pick","target_object":"shoe_horn","target_location":"user","category":"indirect"}
+{"text":"Bending down to squeeze into my loafers hurts my back.","action":"pick","target_object":"shoe_horn","target_location":"user","category":"indirect"}
+{"text":"My boots are fighting me on the way in.","action":"pick","target_object":"shoe_horn","target_location":"user","category":"indirect"}
+{"text":"I keep crushing the back of my shoe when I step in.","action":"pick","target_object":"shoe_horn","target_location":"user","category":"indirect"}
+{"text":"My dress shoes look dull and scuffed for tomorrow.","action":"pick","target_object":"shoe_polish","target_location":"user","category":"indirect"}
+{"text":"The leather on my boots has lost its shine.","action":"pick","target_object":"shoe_polish","target_location":"user","category":"indirect"}
+{"text":"I have a wedding and my black shoes look tired.","action":"pick","target_object":"shoe_polish","target_location":"user","category":"indirect"}
+{"text":"These brogues need buffing up.","action":"pick","target_object":"shoe_polish","target_location":"user","category":"indirect"}
+{"text":"The lace on my sneaker just snapped.","action":"pick","target_object":"shoelace","target_location":"user","category":"indirect"}
+{"text":"My boot won't stay tied, the string is frayed through.","action":"pick","target_object":"shoelace","target_location":"user","category":"indirect"}
+{"text":"One of my trainers has nothing left to tie it with.","action":"pick","target_object":"shoelace","target_location":"user","category":"indirect"}
+{"text":"The puppy chewed through my shoe string.","action":"pick","target_object":"shoelace","target_location":"user","category":"indirect"}
+{"text":"A button just popped off my shirt.","action":"pick","target_object":"sewing_kit","target_location":"user","category":"indirect"}
+{"text":"There's a little hole in my sock I want to darn.","action":"pick","target_object":"sewing_kit","target_location":"user","category":"indirect"}
+{"text":"The hem on my skirt is coming undone.","action":"pick","target_object":"sewing_kit","target_location":"user","category":"indirect"}
+{"text":"The seam on my sleeve has split.","action":"pick","target_object":"sewing_kit","target_location":"user","category":"indirect"}
+{"text":"My zipper pull broke and the bag keeps gaping, fasten it for now.","action":"pick","target_object":"safety_pin","target_location":"user","category":"indirect"}
+{"text":"My strap snapped and I need a quick fix.","action":"pick","target_object":"safety_pin","target_location":"user","category":"indirect"}
+{"text":"My blouse is gaping between the buttons.","action":"pick","target_object":"safety_pin","target_location":"user","category":"indirect"}
+{"text":"The race bib has to stay on my shirt.","action":"pick","target_object":"safety_pin","target_location":"user","category":"indirect"}
+{"text":"I dripped pasta sauce on my white shirt and I'm presenting in ten minutes.","action":"pick","target_object":"stain_remover_pen","target_location":"user","category":"indirect"}
+{"text":"There's a coffee mark on my collar.","action":"pick","target_object":"stain_remover_pen","target_location":"user","category":"indirect"}
+{"text":"I got wine on my sleeve at dinner.","action":"pick","target_object":"stain_remover_pen","target_location":"user","category":"indirect"}
+{"text":"A blob of jam just landed on my trousers.","action":"pick","target_object":"stain_remover_pen","target_location":"user","category":"indirect"}
+{"text":"My glasses are all smudged.","action":"pick","target_object":"microfiber_cloth","target_location":"user","category":"indirect"}
+{"text":"The laptop screen is covered in fingerprints.","action":"pick","target_object":"microfiber_cloth","target_location":"user","category":"indirect"}
+{"text":"I can't see through the greasy film on my camera lens.","action":"pick","target_object":"microfiber_cloth","target_location":"user","category":"indirect"}
+{"text":"The tablet display is a mess of smears.","action":"pick","target_object":"microfiber_cloth","target_location":"user","category":"indirect"}
+{"text":"The shelf has a grey layer you could write your name in.","action":"pick","target_object":"duster","target_location":"user","category":"indirect"}
+{"text":"The blinds are collecting dust.","action":"pick","target_object":"duster","target_location":"user","category":"indirect"}
+{"text":"There are cobwebs in the corner of the bookcase.","action":"pick","target_object":"duster","target_location":"user","category":"indirect"}
+{"text":"The picture frames are furry with dust.","action":"pick","target_object":"duster","target_location":"user","category":"indirect"}
+{"text":"There are crumbs all over the tablecloth.","action":"pick","target_object":"hand_brush","target_location":"user","category":"indirect"}
+{"text":"I just sharpened pencils and left shavings everywhere.","action":"pick","target_object":"hand_brush","target_location":"user","category":"indirect"}
+{"text":"The dry soil spilled around the pot needs sweeping.","action":"pick","target_object":"hand_brush","target_location":"user","category":"indirect"}
+{"text":"Eraser dust all over my desk.","action":"pick","target_object":"hand_brush","target_location":"user","category":"indirect"}
+{"text":"The room smells like last night's fish.","action":"pick","target_object":"air_freshener","target_location":"user","category":"indirect"}
+{"text":"Something funky is hanging in the air in here.","action":"pick","target_object":"air_freshener","target_location":"user","category":"indirect"}
+{"text":"Guests are coming and the bathroom isn't pleasant.","action":"pick","target_object":"air_freshener","target_location":"user","category":"indirect"}
+{"text":"It's so musty in this study.","action":"pick","target_object":"air_freshener","target_location":"user","category":"indirect"}
+{"text":"It's pouring and I have to walk to the bus.","action":"pick","target_object":"umbrella","target_location":"user","category":"indirect"}
+{"text":"Those clouds look ready to burst and I'm heading out.","action":"pick","target_object":"umbrella","target_location":"user","category":"indirect"}
+{"text":"I don't want to arrive soaked.","action":"pick","target_object":"umbrella","target_location":"user","category":"indirect"}
+{"text":"It started spitting just as I reached the door.","action":"pick","target_object":"umbrella","target_location":"user","category":"indirect"}
+{"text":"It's drizzling and I need both hands free on my bike.","action":"pick","target_object":"raincoat","target_location":"user","category":"indirect"}
+{"text":"The dog still needs walking in this downpour and I can't juggle anything.","action":"pick","target_object":"raincoat","target_location":"user","category":"indirect"}
+{"text":"Sideways rain, something waterproof to wear please.","action":"pick","target_object":"raincoat","target_location":"user","category":"indirect"}
+{"text":"I'm gardening and it's starting to pour.","action":"pick","target_object":"raincoat","target_location":"user","category":"indirect"}
+{"text":"I just washed my face and I'm dripping.","action":"pick","target_object":"towel","target_location":"user","category":"indirect"}
+{"text":"I got caught in the rain and my hair is soaked.","action":"pick","target_object":"towel","target_location":"user","category":"indirect"}
+{"text":"My hands are wet and the hook is empty.","action":"pick","target_object":"towel","target_location":"user","category":"indirect"}
+{"text":"I'm sweating buckets after the treadmill.","action":"pick","target_object":"towel","target_location":"user","category":"indirect"}
+{"text":"My hands are caked in garden dirt.","action":"pick","target_object":"soap","target_location":"user","category":"indirect"}
+{"text":"I'm at the basin and the dispenser is empty.","action":"pick","target_object":"soap","target_location":"user","category":"indirect"}
+{"text":"Plain water won't get this grime off my fingers.","action":"pick","target_object":"soap","target_location":"user","category":"indirect"}
+{"text":"I've got ink all over my hands and I'm heading to the sink.","action":"pick","target_object":"soap","target_location":"user","category":"indirect"}
+{"text":"The cabinet hinge is wobbly, a screw has backed out.","action":"pick","target_object":"screwdriver","target_location":"user","category":"indirect"}
+{"text":"The battery cover on this toy is screwed shut.","action":"pick","target_object":"screwdriver","target_location":"user","category":"indirect"}
+{"text":"The arm of my chair keeps rattling loose.","action":"pick","target_object":"screwdriver","target_location":"user","category":"indirect"}
+{"text":"The door knob is coming off.","action":"pick","target_object":"screwdriver","target_location":"user","category":"indirect"}
+{"text":"The flat-pack chair legs are loose and use those little hex bolts.","action":"pick","target_object":"allen_key","target_location":"user","category":"indirect"}
+{"text":"My bike seat keeps slipping and it has a six-sided socket screw.","action":"pick","target_object":"allen_key","target_location":"user","category":"indirect"}
+{"text":"I'm assembling this bookshelf and need the L-shaped thing.","action":"pick","target_object":"allen_key","target_location":"user","category":"indirect"}
+{"text":"The standing desk bolts have hexagon heads and they're slack.","action":"pick","target_object":"allen_key","target_location":"user","category":"indirect"}
+{"text":"The nut under the sink is slowly unscrewing.","action":"pick","target_object":"wrench","target_location":"user","category":"indirect"}
+{"text":"This bolt is too tight for my fingers.","action":"pick","target_object":"wrench","target_location":"user","category":"indirect"}
+{"text":"The wheel nut on the scooter has worked loose.","action":"pick","target_object":"wrench","target_location":"user","category":"indirect"}
+{"text":"The shower hose fitting needs a proper turn.","action":"pick","target_object":"wrench","target_location":"user","category":"indirect"}
+{"text":"There's a bent staple I can't pull out with my fingers.","action":"pick","target_object":"pliers","target_location":"user","category":"indirect"}
+{"text":"I need to grip and twist this stubborn wire.","action":"pick","target_object":"pliers","target_location":"user","category":"indirect"}
+{"text":"The zipper pull broke off and the little nub is impossible to grab.","action":"pick","target_object":"pliers","target_location":"user","category":"indirect"}
+{"text":"A necklace link needs squeezing closed.","action":"pick","target_object":"pliers","target_location":"user","category":"indirect"}
+{"text":"There's a nail sticking out of the chair.","action":"pick","target_object":"hammer","target_location":"user","category":"indirect"}
+{"text":"I want to hang a picture and the nail isn't going in by itself.","action":"pick","target_object":"hammer","target_location":"user","category":"indirect"}
+{"text":"The tent peg won't go into the ground.","action":"pick","target_object":"hammer","target_location":"user","category":"indirect"}
+{"text":"This loose tack in the floorboard needs knocking down.","action":"pick","target_object":"hammer","target_location":"user","category":"indirect"}
+{"text":"The edge of this wooden shelf is splintery.","action":"pick","target_object":"sandpaper","target_location":"user","category":"indirect"}
+{"text":"The paint job needs the old surface roughed up first.","action":"pick","target_object":"sandpaper","target_location":"user","category":"indirect"}
+{"text":"This wood is rough and keeps snagging cloth.","action":"pick","target_object":"sandpaper","target_location":"user","category":"indirect"}
+{"text":"The carving needs smoothing before I varnish.","action":"pick","target_object":"sandpaper","target_location":"user","category":"indirect"}
+{"text":"The door hinge squeaks every single time.","action":"pick","target_object":"wd40","target_location":"user","category":"indirect"}
+{"text":"My bike chain is rusty and grinding.","action":"pick","target_object":"wd40","target_location":"user","category":"indirect"}
+{"text":"This drawer runner screeches.","action":"pick","target_object":"wd40","target_location":"user","category":"indirect"}
+{"text":"The padlock is stiff with rust.","action":"pick","target_object":"wd40","target_location":"user","category":"indirect"}
+{"text":"The charger cable's insulation is split and I can see the wires.","action":"pick","target_object":"electrical_tape","target_location":"user","category":"indirect"}
+{"text":"I need to wrap this exposed join before plugging anything in.","action":"pick","target_object":"electrical_tape","target_location":"user","category":"indirect"}
+{"text":"There's bare copper peeking out of the lamp cord.","action":"pick","target_object":"electrical_tape","target_location":"user","category":"indirect"}
+{"text":"The frayed lead needs insulating.","action":"pick","target_object":"electrical_tape","target_location":"user","category":"indirect"}
+{"text":"These wires under my desk are a jungle.","action":"pick","target_object":"zip_tie","target_location":"user","category":"indirect"}
+{"text":"I need to cinch this loose hose to the frame.","action":"pick","target_object":"zip_tie","target_location":"user","category":"indirect"}
+{"text":"The basket on my bike keeps rattling off the handlebars.","action":"pick","target_object":"zip_tie","target_location":"user","category":"indirect"}
+{"text":"I want these cords bundled for good.","action":"pick","target_object":"zip_tie","target_location":"user","category":"indirect"}
+{"text":"I'm about to sand this and bits fly everywhere.","action":"pick","target_object":"safety_glasses","target_location":"user","category":"indirect"}
+{"text":"Chips keep flinging toward my face when I trim the tile.","action":"pick","target_object":"safety_glasses","target_location":"user","category":"indirect"}
+{"text":"I'm trimming wire and the ends ping off, protect my eyes.","action":"pick","target_object":"safety_glasses","target_location":"user","category":"indirect"}
+{"text":"I don't want sawdust in my eye while drilling.","action":"pick","target_object":"safety_glasses","target_location":"user","category":"indirect"}
+{"text":"All this sawdust is going up my nose.","action":"pick","target_object":"dust_mask","target_location":"user","category":"indirect"}
+{"text":"I'm clearing out the dusty attic and it's making me cough.","action":"pick","target_object":"dust_mask","target_location":"user","category":"indirect"}
+{"text":"The paint sanding is throwing powder in the air.","action":"pick","target_object":"dust_mask","target_location":"user","category":"indirect"}
+{"text":"Sweeping the garage kicks up so much grime I can taste it.","action":"pick","target_object":"dust_mask","target_location":"user","category":"indirect"}
+{"text":"My fern's leaves are crisp and it likes a mist.","action":"pick","target_object":"spray_bottle","target_location":"user","category":"indirect"}
+{"text":"I want to dampen my shirt before ironing.","action":"pick","target_object":"spray_bottle","target_location":"user","category":"indirect"}
+{"text":"The cat keeps climbing the counter, a little squirt might teach him.","action":"pick","target_object":"spray_bottle","target_location":"user","category":"indirect"}
+{"text":"The window cleaner needs spritzing on evenly.","action":"pick","target_object":"spray_bottle","target_location":"user","category":"indirect"}
+{"text":"The plants on the windowsill are drooping.","action":"pick","target_object":"watering_can","target_location":"user","category":"indirect"}
+{"text":"The soil in my basil pot is bone dry.","action":"pick","target_object":"watering_can","target_location":"user","category":"indirect"}
+{"text":"I forgot the flowers all week and they're wilting.","action":"pick","target_object":"watering_can","target_location":"user","category":"indirect"}
+{"text":"The succulents haven't had a drink this month.","action":"pick","target_object":"watering_can","target_location":"user","category":"indirect"}
+{"text":"The rose bush has dead stems to snip.","action":"pick","target_object":"pruning_shears","target_location":"user","category":"indirect"}
+{"text":"My bonsai is getting shaggy.","action":"pick","target_object":"pruning_shears","target_location":"user","category":"indirect"}
+{"text":"These herb stalks are too woody to pinch off.","action":"pick","target_object":"pruning_shears","target_location":"user","category":"indirect"}
+{"text":"The hedge sprig is poking into the window.","action":"pick","target_object":"pruning_shears","target_location":"user","category":"indirect"}
+{"text":"The candle's gone out and I want it lit.","action":"pick","target_object":"matches","target_location":"user","category":"indirect"}
+{"text":"It's the birthday cake moment and no flame.","action":"pick","target_object":"matches","target_location":"user","category":"indirect"}
+{"text":"The incense stick needs a light.","action":"pick","target_object":"matches","target_location":"user","category":"indirect"}
+{"text":"I want to get the wick burning.","action":"pick","target_object":"matches","target_location":"user","category":"indirect"}
+{"text":"The power cut has left us sitting in the dark for the evening and I want a cosy glow.","action":"pick","target_object":"candle","target_location":"user","category":"indirect"}
+{"text":"I want the bath to feel relaxing with some soft flickering light.","action":"pick","target_object":"candle","target_location":"user","category":"indirect"}
+{"text":"Romantic dinner tonight, set the mood.","action":"pick","target_object":"candle","target_location":"user","category":"indirect"}
+{"text":"The birthday cupcake needs something to blow out.","action":"pick","target_object":"candle","target_location":"user","category":"indirect"}
+{"text":"My wet swimsuit keeps blowing off the line.","action":"pick","target_object":"clothes_peg","target_location":"user","category":"indirect"}
+{"text":"These damp socks need to hang somewhere without falling.","action":"pick","target_object":"clothes_peg","target_location":"user","category":"indirect"}
+{"text":"The washing keeps sliding off the rail.","action":"pick","target_object":"clothes_peg","target_location":"user","category":"indirect"}
+{"text":"The wind keeps taking my tea cloth off the string.","action":"pick","target_object":"clothes_peg","target_location":"user","category":"indirect"}
+{"text":"I have to be up at five and I sleep through my phone.","action":"pick","target_object":"alarm_clock","target_location":"user","category":"indirect"}
+{"text":"I want something loud beside the bed to wake me.","action":"pick","target_object":"alarm_clock","target_location":"user","category":"indirect"}
+{"text":"I keep checking my phone for the time at night, give me something else.","action":"pick","target_object":"alarm_clock","target_location":"user","category":"indirect"}
+{"text":"I can't afford to oversleep tomorrow.","action":"pick","target_object":"alarm_clock","target_location":"user","category":"indirect"}
+{"text":"The door locked behind the guest and I need to let them in.","action":"pick","target_object":"house_key","target_location":"user","category":"indirect"}
+{"text":"I'm stepping out and don't want to be locked out.","action":"pick","target_object":"house_key","target_location":"user","category":"indirect"}
+{"text":"I can't get back in without it, hand it over before I go.","action":"pick","target_object":"house_key","target_location":"user","category":"indirect"}
+{"text":"The front door is bolted and I'm about to head out to the porch.","action":"pick","target_object":"house_key","target_location":"user","category":"indirect"}
+{"text":"The pizza is at the door and I have to pay.","action":"pick","target_object":"wallet","target_location":"user","category":"indirect"}
+{"text":"I'm heading to the shop with no money on me.","action":"pick","target_object":"wallet","target_location":"user","category":"indirect"}
+{"text":"They're asking for my ID and it's across the room.","action":"pick","target_object":"wallet","target_location":"user","category":"indirect"}
+{"text":"The charity collector is waiting and my cash is over there.","action":"pick","target_object":"wallet","target_location":"user","category":"indirect"}
+{"text":"I keep losing track of time and my phone is off limits in the exam.","action":"pick","target_object":"watch","target_location":"user","category":"indirect"}
+{"text":"I'm running and want to know the time at a glance on my wrist.","action":"pick","target_object":"watch","target_location":"user","category":"indirect"}
+{"text":"I feel naked without something on my wrist telling the time.","action":"pick","target_object":"watch","target_location":"user","category":"indirect"}
+{"text":"I'm giving a talk and need to glance at the minutes.","action":"pick","target_object":"watch","target_location":"user","category":"indirect"}
+{"text":"We're hiking and I've lost track of which way is north.","action":"pick","target_object":"compass","target_location":"user","category":"indirect"}
+{"text":"The map is useless if I don't know which direction I'm facing.","action":"pick","target_object":"compass","target_location":"user","category":"indirect"}
+{"text":"Is that east or west? I need to get my bearings.","action":"pick","target_object":"compass","target_location":"user","category":"indirect"}
+{"text":"The trail forks and the guide says to head south.","action":"pick","target_object":"compass","target_location":"user","category":"indirect"}
+{"text":"The team can't hear me over the wind.","action":"pick","target_object":"whistle","target_location":"user","category":"indirect"}
+{"text":"If I get lost on the trail I want to be heard from far away.","action":"pick","target_object":"whistle","target_location":"user","category":"indirect"}
+{"text":"I'm refereeing the kids' match and my voice is gone.","action":"pick","target_object":"whistle","target_location":"user","category":"indirect"}
+{"text":"I need to signal the swimmers over this noise.","action":"pick","target_object":"whistle","target_location":"user","category":"indirect"}
+{"text":"The sunset is gorgeous and I want to capture it properly.","action":"pick","target_object":"camera","target_location":"user","category":"indirect"}
+{"text":"The baby is doing something adorable, I want a picture.","action":"pick","target_object":"camera","target_location":"user","category":"indirect"}
+{"text":"My phone photos are too blurry for this flower.","action":"pick","target_object":"camera","target_location":"user","category":"indirect"}
+{"text":"We need a snapshot of everyone together.","action":"pick","target_object":"camera","target_location":"user","category":"indirect"}
+{"text":"There's a rare bird on the far fence and it's just a speck.","action":"pick","target_object":"binoculars","target_location":"user","category":"indirect"}
+{"text":"I want to see the boats way out on the water.","action":"pick","target_object":"binoculars","target_location":"user","category":"indirect"}
+{"text":"The stage is so far from our seats.","action":"pick","target_object":"binoculars","target_location":"user","category":"indirect"}
+{"text":"What is that animal on the far hill?","action":"pick","target_object":"binoculars","target_location":"user","category":"indirect"}
+{"text":"I'm melting and the power's off.","action":"pick","target_object":"hand_fan","target_location":"user","category":"indirect"}
+{"text":"It's stuffy in this queue, I need to make my own breeze.","action":"pick","target_object":"hand_fan","target_location":"user","category":"indirect"}
+{"text":"These hot flashes are unbearable.","action":"pick","target_object":"hand_fan","target_location":"user","category":"indirect"}
+{"text":"It's sweltering in the theatre.","action":"pick","target_object":"hand_fan","target_location":"user","category":"indirect"}
+{"text":"My hands won't thaw at this football game even in my pockets.","action":"pick","target_object":"hand_warmer","target_location":"user","category":"indirect"}
+{"text":"I'm ice fishing and my fingers ache from the cold.","action":"pick","target_object":"hand_warmer","target_location":"user","category":"indirect"}
+{"text":"I need something warm to clutch while waiting at the bus stop.","action":"pick","target_object":"hand_warmer","target_location":"user","category":"indirect"}
+{"text":"My fingers go white on winter walks even with mittens.","action":"pick","target_object":"hand_warmer","target_location":"user","category":"indirect"}
+{"text":"It's a long bus ride and my head keeps flopping when I doze.","action":"pick","target_object":"neck_pillow","target_location":"user","category":"indirect"}
+{"text":"I always get a crick sleeping upright on planes.","action":"pick","target_object":"neck_pillow","target_location":"user","category":"indirect"}
+{"text":"I want to nap in this chair without my head rolling.","action":"pick","target_object":"neck_pillow","target_location":"user","category":"indirect"}
+{"text":"Road trip, and my neck needs propping.","action":"pick","target_object":"neck_pillow","target_location":"user","category":"indirect"}
+{"text":"There's an itch right between my shoulder blades that I can't reach.","action":"pick","target_object":"back_scratcher","target_location":"user","category":"indirect"}
+{"text":"The middle of my back is itching like crazy.","action":"pick","target_object":"back_scratcher","target_location":"user","category":"indirect"}
+{"text":"Scratch my back, or give me something that will.","action":"pick","target_object":"back_scratcher","target_location":"user","category":"indirect"}
+{"text":"That spot under my cast's strap near the shoulder is itchy and out of reach.","action":"pick","target_object":"back_scratcher","target_location":"user","category":"indirect"}
+{"text":"My pill cup fell behind the couch and bending hurts.","action":"pick","target_object":"reacher_grabber","target_location":"user","category":"indirect"}
+{"text":"I can't stoop to get the thing on the floor after my hip surgery.","action":"pick","target_object":"reacher_grabber","target_location":"user","category":"indirect"}
+{"text":"The coin rolled under the radiator and my arm is too short.","action":"pick","target_object":"reacher_grabber","target_location":"user","category":"indirect"}
+{"text":"The top shelf is just past my fingertips.","action":"pick","target_object":"reacher_grabber","target_location":"user","category":"indirect"}
+{"text":"This snotty wad is grossing me out on my desk.","action":"place","target_object":"used_tissue","target_location":"trash_can","category":"indirect"}
+{"text":"There's a soggy used hanky lying next to my plate.","action":"place","target_object":"used_tissue","target_location":"trash_can","category":"indirect"}
+{"text":"The leftover skin from my fruit is going brown on the table.","action":"place","target_object":"banana_peel","target_location":"trash_can","category":"indirect"}
+{"text":"That peel is attracting fruit flies.","action":"place","target_object":"banana_peel","target_location":"trash_can","category":"indirect"}
+{"text":"I've finished eating and the core is just sitting here.","action":"place","target_object":"apple_core","target_location":"trash_can","category":"indirect"}
+{"text":"Sticky fruit core on my notebook, not ideal.","action":"place","target_object":"apple_core","target_location":"trash_can","category":"indirect"}
+{"text":"The empty fizzy drink tin is cluttering my desk.","action":"place","target_object":"soda_can","target_location":"recycling_bin","category":"indirect"}
+{"text":"I've drained the cola and the aluminium shouldn't go to landfill.","action":"place","target_object":"soda_can","target_location":"recycling_bin","category":"indirect"}
+{"text":"That empty can rattles every time I bump the table.","action":"place","target_object":"soda_can","target_location":"recycling_bin","category":"indirect"}
+{"text":"Yesterday's paper is still taking up space and I've read it.","action":"place","target_object":"newspaper","target_location":"recycling_bin","category":"indirect"}
+{"text":"I'm done with the old news, it can be pulped.","action":"place","target_object":"newspaper","target_location":"recycling_bin","category":"indirect"}
+{"text":"The little empty carton from my order is in the way.","action":"place","target_object":"cardboard_box","target_location":"recycling_bin","category":"indirect"}
+{"text":"This flattened packaging can go out with the paper waste.","action":"place","target_object":"cardboard_box","target_location":"recycling_bin","category":"indirect"}
+{"text":"My coffee's finished and the cup will stain if it sits.","action":"place","target_object":"mug","target_location":"sink","category":"indirect"}
+{"text":"This dirty cup is growing a skin.","action":"place","target_object":"mug","target_location":"sink","category":"indirect"}
+{"text":"The yogurt spoon is making a sticky patch.","action":"place","target_object":"spoon","target_location":"sink","category":"indirect"}
+{"text":"I've finished my meal and the prongs are covered in sauce.","action":"place","target_object":"fork","target_location":"sink","category":"indirect"}
+{"text":"I've finished this novel and it's cluttering my lap.","action":"place","target_object":"book","target_location":"shelf","category":"indirect"}
+{"text":"My paperbacks are piling up on the desk, start with this one.","action":"place","target_object":"book","target_location":"shelf","category":"indirect"}
+{"text":"My ballpoint keeps rolling off the desk.","action":"place","target_object":"pen","target_location":"pencil_holder","category":"indirect"}
+{"text":"This pencil is going to get lost if it stays loose.","action":"place","target_object":"pencil","target_location":"pencil_holder","category":"indirect"}
+{"text":"The kids are coming and those blades shouldn't be left out.","action":"place","target_object":"scissors","target_location":"drawer","category":"indirect"}
+{"text":"I'm done with the parcels and that blade makes me nervous lying there.","action":"place","target_object":"box_cutter","target_location":"drawer","category":"indirect"}
+{"text":"The repair is finished and the driver doesn't live on the dinner table.","action":"place","target_object":"screwdriver","target_location":"workbench","category":"indirect"}
+{"text":"The picture is up, the hammer can go back where the tools live.","action":"place","target_object":"hammer","target_location":"workbench","category":"indirect"}
+{"text":"I'm heading up, leave the clicker where the next person can find it.","action":"place","target_object":"tv_remote","target_location":"table","category":"indirect"}
+{"text":"I keep nearly treading on the little one's toy, pack it away.","action":"place","target_object":"toy_car","target_location":"box","category":"indirect"}
+{"text":"Playtime's over and the toy car is still parked on my papers.","action":"place","target_object":"toy_car","target_location":"box","category":"indirect"}
+{"text":"Game night is over and the dice will vanish if left out.","action":"place","target_object":"dice","target_location":"box","category":"indirect"}
+{"text":"We're done playing, tidy the pack away.","action":"place","target_object":"deck_of_cards","target_location":"drawer","category":"indirect"}
+{"text":"These stray clips keep catching on my sleeve, begin with that one.","action":"place","target_object":"paper_clip","target_location":"desk_organizer","category":"indirect"}
+{"text":"I'll lose that tiny memory stick if it stays on the table.","action":"place","target_object":"usb_drive","target_location":"desk_organizer","category":"indirect"}
+{"text":"I always lose the keys, there's a spot by the door for them.","action":"place","target_object":"house_key","target_location":"tray","category":"indirect"}
+{"text":"I don't want my money sitting out while the painters are here.","action":"place","target_object":"wallet","target_location":"drawer","category":"indirect"}
+{"text":"This damp towel is getting musty on the chair.","action":"place","target_object":"towel","target_location":"basket","category":"indirect"}
+{"text":"Those worn socks really shouldn't be on the table.","action":"place","target_object":"socks","target_location":"basket","category":"indirect"}
+{"text":"The smelly pair needs to join the laundry.","action":"place","target_object":"socks","target_location":"basket","category":"indirect"}
+{"text":"The little waxy tube I rub on my mouth.","action":"pick","target_object":"lip_balm","target_location":"user","category":"description"}
+{"text":"Pass me the small stick that keeps lips from splitting.","action":"pick","target_object":"lip_balm","target_location":"user","category":"description"}
+{"text":"The squeezy bottle of cream I rub into my knuckles.","action":"pick","target_object":"hand_lotion","target_location":"user","category":"description"}
+{"text":"One of those soft white sheets you blow your nose into.","action":"pick","target_object":"tissue","target_location":"user","category":"description"}
+{"text":"The long black thing with all the buttons for the telly.","action":"pick","target_object":"tv_remote","target_location":"user","category":"description"}
+{"text":"Give me the clicker.","action":"pick","target_object":"tv_remote","target_location":"user","category":"description"}
+{"text":"I want the gadget that changes channels from the sofa.","action":"pick","target_object":"tv_remote","target_location":"user","category":"description"}
+{"text":"The white brick and cord that feeds my phone.","action":"pick","target_object":"phone_charger","target_location":"user","category":"description"}
+{"text":"That pocket battery you plug your mobile into on the go.","action":"pick","target_object":"power_bank","target_location":"user","category":"description"}
+{"text":"One of the little metal cylinders that go inside gadgets.","action":"pick","target_object":"aa_battery","target_location":"user","category":"description"}
+{"text":"The long lead with several sockets on the end.","action":"pick","target_object":"extension_cord","target_location":"user","category":"description"}
+{"text":"The tiny stick you plug into a computer to carry files.","action":"pick","target_object":"usb_drive","target_location":"user","category":"description"}
+{"text":"The thing you slide around to move the cursor.","action":"pick","target_object":"computer_mouse","target_location":"user","category":"description"}
+{"text":"The pair of cups that go over your ears for music.","action":"pick","target_object":"headphones","target_location":"user","category":"description"}
+{"text":"Those squishy foam bits you roll and stuff in your ears.","action":"pick","target_object":"earplugs","target_location":"user","category":"description"}
+{"text":"The soft strap thing that goes over your eyes so you can sleep.","action":"pick","target_object":"eye_mask","target_location":"user","category":"description"}
+{"text":"My close-up specs, the ones I perch on my nose for books.","action":"pick","target_object":"reading_glasses","target_location":"user","category":"description"}
+{"text":"The dark lenses I wear when it's bright.","action":"pick","target_object":"sunglasses","target_location":"user","category":"description"}
+{"text":"The round lens on a handle that makes tiny things look big.","action":"pick","target_object":"magnifying_glass","target_location":"user","category":"description"}
+{"text":"The handheld tube that shoots a beam of light.","action":"pick","target_object":"flashlight","target_location":"user","category":"description"}
+{"text":"Grab the torch.","action":"pick","target_object":"flashlight","target_location":"user","category":"description"}
+{"text":"The bendy-necked light that sits by my keyboard.","action":"pick","target_object":"desk_lamp","target_location":"user","category":"description"}
+{"text":"Hand me something that writes in ink.","action":"pick","target_object":"pen","target_location":"user","category":"description"}
+{"text":"The clicky thing I sign stuff with.","action":"pick","target_object":"pen","target_location":"user","category":"description"}
+{"text":"The wooden stick with graphite in the middle.","action":"pick","target_object":"pencil","target_location":"user","category":"description"}
+{"text":"The little pink block that rubs out mistakes.","action":"pick","target_object":"eraser","target_location":"user","category":"description"}
+{"text":"The white roller that covers up inked errors.","action":"pick","target_object":"correction_tape","target_location":"user","category":"description"}
+{"text":"The small gadget you twist a pencil into.","action":"pick","target_object":"pencil_sharpener","target_location":"user","category":"description"}
+{"text":"The fat fluorescent writer for making text glow.","action":"pick","target_object":"highlighter","target_location":"user","category":"description"}
+{"text":"The thick felt-tip that writes on cardboard.","action":"pick","target_object":"marker","target_location":"user","category":"description"}
+{"text":"The box of waxy colour sticks.","action":"pick","target_object":"crayons","target_location":"user","category":"description"}
+{"text":"The bound little stack of blank sheets I scribble on.","action":"pick","target_object":"notepad","target_location":"user","category":"description"}
+{"text":"Those small yellow squares that cling to things.","action":"pick","target_object":"sticky_notes","target_location":"user","category":"description"}
+{"text":"The flat straight strip with numbers along the edge.","action":"pick","target_object":"ruler","target_location":"user","category":"description"}
+{"text":"The coil of metal strip that snaps back into its case.","action":"pick","target_object":"tape_measure","target_location":"user","category":"description"}
+{"text":"The gadget with number keys that does sums.","action":"pick","target_object":"calculator","target_location":"user","category":"description"}
+{"text":"The two blades joined in the middle with finger loops.","action":"pick","target_object":"scissors","target_location":"user","category":"description"}
+{"text":"I want the snippy thing.","action":"pick","target_object":"scissors","target_location":"user","category":"description"}
+{"text":"The retractable blade for slicing parcel tape.","action":"pick","target_object":"box_cutter","target_location":"user","category":"description"}
+{"text":"The clear sticky roll in the dispenser.","action":"pick","target_object":"tape","target_location":"user","category":"description"}
+{"text":"The twist-up tube of paper paste.","action":"pick","target_object":"glue_stick","target_location":"user","category":"description"}
+{"text":"That tiny tube that bonds in seconds.","action":"pick","target_object":"super_glue","target_location":"user","category":"description"}
+{"text":"The hinged thing that drives little metal bits through paper.","action":"pick","target_object":"stapler","target_location":"user","category":"description"}
+{"text":"One of those small bent loops of wire.","action":"pick","target_object":"paper_clip","target_location":"user","category":"description"}
+{"text":"The black triangular clamp with silver handles.","action":"pick","target_object":"binder_clip","target_location":"user","category":"description"}
+{"text":"The lever thing that makes round holes in sheets.","action":"pick","target_object":"hole_punch","target_location":"user","category":"description"}
+{"text":"A stretchy loop, any colour.","action":"pick","target_object":"rubber_band","target_location":"user","category":"description"}
+{"text":"The flat slip that sits between pages to hold my spot.","action":"pick","target_object":"bookmark","target_location":"user","category":"description"}
+{"text":"The utensil with a shallow bowl on the end.","action":"pick","target_object":"spoon","target_location":"user","category":"description"}
+{"text":"The one with four prongs.","action":"pick","target_object":"fork","target_location":"user","category":"description"}
+{"text":"The pair of thin sticks you eat noodles with.","action":"pick","target_object":"chopsticks","target_location":"user","category":"description"}
+{"text":"A thin tube to sip through.","action":"pick","target_object":"straw","target_location":"user","category":"description"}
+{"text":"The ceramic thing with a handle for hot drinks.","action":"pick","target_object":"mug","target_location":"user","category":"description"}
+{"text":"My refillable flask with the screw top.","action":"pick","target_object":"water_bottle","target_location":"user","category":"description"}
+{"text":"The crank thing with a little cutting wheel for tins.","action":"pick","target_object":"can_opener","target_location":"user","category":"description"}
+{"text":"The metal gizmo that pops crown caps off.","action":"pick","target_object":"bottle_opener","target_location":"user","category":"description"}
+{"text":"The handheld blade that strips potato skins.","action":"pick","target_object":"peeler","target_location":"user","category":"description"}
+{"text":"The metal thing full of sharp little holes for cheese.","action":"pick","target_object":"grater","target_location":"user","category":"description"}
+{"text":"The balloon of wire loops for beating eggs.","action":"pick","target_object":"whisk","target_location":"user","category":"description"}
+{"text":"The flat blade on a handle for flipping things in a pan.","action":"pick","target_object":"spatula","target_location":"user","category":"description"}
+{"text":"The thick padded glove for hot trays.","action":"pick","target_object":"oven_mitt","target_location":"user","category":"description"}
+{"text":"The jug with lines marked up the side.","action":"pick","target_object":"measuring_cup","target_location":"user","category":"description"}
+{"text":"The flat plate that tells you how many grams something is.","action":"pick","target_object":"kitchen_scale","target_location":"user","category":"description"}
+{"text":"The little dial that dings when time's up.","action":"pick","target_object":"kitchen_timer","target_location":"user","category":"description"}
+{"text":"The little pot with holes that sprinkles the white grains.","action":"pick","target_object":"salt_shaker","target_location":"user","category":"description"}
+{"text":"The wooden mill you twist over your food.","action":"pick","target_object":"pepper_grinder","target_location":"user","category":"description"}
+{"text":"The yellow squishy block with the green scratchy side.","action":"pick","target_object":"sponge","target_location":"user","category":"description"}
+{"text":"The fluffy rectangle for drying off.","action":"pick","target_object":"towel","target_location":"user","category":"description"}
+{"text":"A sheet off the kitchen roll.","action":"pick","target_object":"paper_towel","target_location":"user","category":"description"}
+{"text":"The stick with bristles for my teeth.","action":"pick","target_object":"toothbrush","target_location":"user","category":"description"}
+{"text":"The minty string on a little spool.","action":"pick","target_object":"dental_floss","target_location":"user","category":"description"}
+{"text":"The flat thing with a row of teeth for hair.","action":"pick","target_object":"comb","target_location":"user","category":"description"}
+{"text":"The paddle with bristles for untangling.","action":"pick","target_object":"hairbrush","target_location":"user","category":"description"}
+{"text":"The elastic loop for a ponytail.","action":"pick","target_object":"hair_tie","target_location":"user","category":"description"}
+{"text":"The tiny lever jaws for trimming nails.","action":"pick","target_object":"nail_clippers","target_location":"user","category":"description"}
+{"text":"The gritty flat strip for shaping nails.","action":"pick","target_object":"nail_file","target_location":"user","category":"description"}
+{"text":"The skinny pinching tool for plucking.","action":"pick","target_object":"tweezers","target_location":"user","category":"description"}
+{"text":"The small looking glass with a handle.","action":"pick","target_object":"hand_mirror","target_location":"user","category":"description"}
+{"text":"The beeping stick you put under your tongue.","action":"pick","target_object":"thermometer","target_location":"user","category":"description"}
+{"text":"The blue puffer.","action":"pick","target_object":"inhaler","target_location":"user","category":"description"}
+{"text":"A lozenge, the menthol kind.","action":"pick","target_object":"cough_drop","target_location":"user","category":"description"}
+{"text":"A little sticky strip with a pad in the middle.","action":"pick","target_object":"bandage","target_location":"user","category":"description"}
+{"text":"The blue gel block from the freezer.","action":"pick","target_object":"ice_pack","target_location":"user","category":"description"}
+{"text":"The plug-in cushion that warms sore muscles.","action":"pick","target_object":"heating_pad","target_location":"user","category":"description"}
+{"text":"The lotion with the SPF number on it.","action":"pick","target_object":"sunscreen","target_location":"user","category":"description"}
+{"text":"The alcohol gel in the pump bottle.","action":"pick","target_object":"hand_sanitizer","target_location":"user","category":"description"}
+{"text":"The folding canopy on a stick for rain.","action":"pick","target_object":"umbrella","target_location":"user","category":"description"}
+{"text":"The knitted thing that hugs your head.","action":"pick","target_object":"beanie","target_location":"user","category":"description"}
+{"text":"The hat with the curved brim at the front.","action":"pick","target_object":"cap","target_location":"user","category":"description"}
+{"text":"The things with five fingers each that keep hands warm.","action":"pick","target_object":"gloves","target_location":"user","category":"description"}
+{"text":"The long knitted strip you wind round your neck.","action":"pick","target_object":"scarf","target_location":"user","category":"description"}
+{"text":"A pair of those things that go on before shoes.","action":"pick","target_object":"socks","target_location":"user","category":"description"}
+{"text":"The curved slide that helps your heel into a shoe.","action":"pick","target_object":"shoe_horn","target_location":"user","category":"description"}
+{"text":"The little tin with needles and thread.","action":"pick","target_object":"sewing_kit","target_location":"user","category":"description"}
+{"text":"The pin with a clasp that covers its point.","action":"pick","target_object":"safety_pin","target_location":"user","category":"description"}
+{"text":"The sticky drum on a handle for picking up fluff.","action":"pick","target_object":"lint_roller","target_location":"user","category":"description"}
+{"text":"The soft little square for cleaning lenses.","action":"pick","target_object":"microfiber_cloth","target_location":"user","category":"description"}
+{"text":"The feathery wand for shelves.","action":"pick","target_object":"duster","target_location":"user","category":"description"}
+{"text":"The tool with a handle and a cross-shaped tip.","action":"pick","target_object":"screwdriver","target_location":"user","category":"description"}
+{"text":"The little bent hexagonal rod.","action":"pick","target_object":"allen_key","target_location":"user","category":"description"}
+{"text":"The metal tool with jaws that turns nuts.","action":"pick","target_object":"wrench","target_location":"user","category":"description"}
+{"text":"The squeezy-handled gripping tool with a pointy nose.","action":"pick","target_object":"pliers","target_location":"user","category":"description"}
+{"text":"The heavy head on a stick for driving nails.","action":"pick","target_object":"hammer","target_location":"user","category":"description"}
+{"text":"The rough sheet for smoothing wood.","action":"pick","target_object":"sandpaper","target_location":"user","category":"description"}
+{"text":"The blue and yellow spray can that stops squeaks.","action":"pick","target_object":"wd40","target_location":"user","category":"description"}
+{"text":"The plastic strip that ratchets tight and won't loosen.","action":"pick","target_object":"zip_tie","target_location":"user","category":"description"}
+{"text":"The pot with a long spout for plants.","action":"pick","target_object":"watering_can","target_location":"user","category":"description"}
+{"text":"The springy garden snips.","action":"pick","target_object":"pruning_shears","target_location":"user","category":"description"}
+{"text":"The little box of sticks you strike for fire.","action":"pick","target_object":"matches","target_location":"user","category":"description"}
+{"text":"The spring clip for hanging laundry.","action":"pick","target_object":"clothes_peg","target_location":"user","category":"description"}
+{"text":"The bedside thing that rings in the morning.","action":"pick","target_object":"alarm_clock","target_location":"user","category":"description"}
+{"text":"The notched bit of metal that opens my front door.","action":"pick","target_object":"house_key","target_location":"user","category":"description"}
+{"text":"The folding leather pouch with my cards in it.","action":"pick","target_object":"wallet","target_location":"user","category":"description"}
+{"text":"The two-barrel thing for seeing far off.","action":"pick","target_object":"binoculars","target_location":"user","category":"description"}
+{"text":"The box with a lens for taking pictures.","action":"pick","target_object":"camera","target_location":"user","category":"description"}
+{"text":"The dial with a needle that points north.","action":"pick","target_object":"compass","target_location":"user","category":"description"}
+{"text":"The thing you blow to make a shrill peep.","action":"pick","target_object":"whistle","target_location":"user","category":"description"}
+{"text":"The six-coloured twisty puzzle.","action":"pick","target_object":"rubiks_cube","target_location":"user","category":"description"}
+{"text":"The squashy thing I squeeze when annoyed.","action":"pick","target_object":"stress_ball","target_location":"user","category":"description"}
+{"text":"The pack with hearts and spades.","action":"pick","target_object":"deck_of_cards","target_location":"user","category":"description"}
+{"text":"The little cubes with dots.","action":"pick","target_object":"dice","target_location":"user","category":"description"}
+{"text":"The mouth organ.","action":"pick","target_object":"harmonica","target_location":"user","category":"description"}
+{"text":"The round bouncy thing.","action":"pick","target_object":"ball","target_location":"user","category":"description"}
+{"text":"The strap that clips onto the dog's collar.","action":"pick","target_object":"dog_leash","target_location":"user","category":"description"}
+{"text":"The thing I groom the cat with.","action":"pick","target_object":"pet_brush","target_location":"user","category":"description"}
+{"text":"The long stick with a tiny claw hand on the end.","action":"pick","target_object":"back_scratcher","target_location":"user","category":"description"}
+{"text":"The long trigger-operated claw for picking things up without bending.","action":"pick","target_object":"reacher_grabber","target_location":"user","category":"description"}
+{"text":"The stick with a curved handle I lean on.","action":"pick","target_object":"walking_cane","target_location":"user","category":"description"}
+{"text":"The folding paper thing you flap to cool down.","action":"pick","target_object":"hand_fan","target_location":"user","category":"description"}
+{"text":"The U-shaped cushion for travel.","action":"pick","target_object":"neck_pillow","target_location":"user","category":"description"}
+{"text":"The big soft cover I drape over my knees.","action":"pick","target_object":"blanket","target_location":"user","category":"description"}
+{"text":"The marker-shaped cleaner for dabbing spots off clothes.","action":"pick","target_object":"stain_remover_pen","target_location":"user","category":"description"}
+{"text":"The dull little blade for slitting envelopes.","action":"pick","target_object":"letter_opener","target_location":"user","category":"description"}
+{"text":"The small sticky square that pays for postage.","action":"pick","target_object":"stamp","target_location":"user","category":"description"}
+{"text":"The cardboard sleeve that holds my papers.","action":"pick","target_object":"folder","target_location":"user","category":"description"}
+{"text":"The trigger bottle that puts out a fine mist.","action":"pick","target_object":"spray_bottle","target_location":"user","category":"description"}
+{"text":"The spray that stops mosquitoes landing on you.","action":"pick","target_object":"insect_repellent","target_location":"user","category":"description"}
+{"text":"The soothing ointment for bites.","action":"pick","target_object":"anti_itch_cream","target_location":"user","category":"description"}
+{"text":"The tiny squeeze bottle for dry eyes.","action":"pick","target_object":"eye_drops","target_location":"user","category":"description"}
+{"text":"One of those little white tablets from the tin.","action":"pick","target_object":"breath_mint","target_location":"user","category":"description"}
+{"text":"The roll-on for my armpits.","action":"pick","target_object":"deodorant","target_location":"user","category":"description"}
+{"text":"The slippery bar by the basin.","action":"pick","target_object":"soap","target_location":"user","category":"description"}
+{"text":"The green liquid for washing plates.","action":"pick","target_object":"dish_soap","target_location":"user","category":"description"}
+{"text":"The can that makes a room smell like pine.","action":"pick","target_object":"air_freshener","target_location":"user","category":"description"}
+{"text":"The rubbery pad that helps you twist stubborn lids.","action":"pick","target_object":"jar_gripper","target_location":"user","category":"description"}
+{"text":"The big plastic peg that seals a crisp packet.","action":"pick","target_object":"bag_clip","target_location":"user","category":"description"}
+{"text":"A clear zip pouch for food.","action":"pick","target_object":"sandwich_bag","target_location":"user","category":"description"}
+{"text":"The thing with hands that straps on my wrist.","action":"pick","target_object":"watch","target_location":"user","category":"description"}
+{"text":"The little pouch you shake and it gets toasty.","action":"pick","target_object":"hand_warmer","target_location":"user","category":"description"}
+{"text":"The paper cover that goes over nose and mouth for sawdust.","action":"pick","target_object":"dust_mask","target_location":"user","category":"description"}
+{"text":"The clear wraparound goggles from the workbench.","action":"pick","target_object":"safety_glasses","target_location":"user","category":"description"}
+{"text":"The brown slab wrapped in foil.","action":"pick","target_object":"chocolate_bar","target_location":"user","category":"description"}
+{"text":"The long yellow fruit.","action":"pick","target_object":"banana","target_location":"user","category":"description"}
+{"text":"That round red fruit with the stalk.","action":"pick","target_object":"apple","target_location":"user","category":"description"}
+{"text":"One of the wrapped oat things.","action":"pick","target_object":"snack_bar","target_location":"user","category":"description"}
+{"text":"The little pouch on a string that goes in hot water.","action":"pick","target_object":"tea_bag","target_location":"user","category":"description"}
+{"text":"The small capsule the machine takes.","action":"pick","target_object":"coffee_pod","target_location":"user","category":"description"}
+{"text":"A paper sachet of the sweet stuff.","action":"pick","target_object":"sugar_packet","target_location":"user","category":"description"}
+{"text":"The red squeezy bottle from the condiments.","action":"pick","target_object":"ketchup","target_location":"user","category":"description"}
+{"text":"The small fiery bottle.","action":"pick","target_object":"hot_sauce","target_location":"user","category":"description"}
+{"text":"The golden sticky jar shaped like a bear.","action":"pick","target_object":"honey","target_location":"user","category":"description"}
+{"text":"The frames I wear to see far away.","action":"pick","target_object":"glasses","target_location":"user","category":"description"}
+{"text":"The tiny twin-capped pot for my lenses.","action":"pick","target_object":"contact_lens_case","target_location":"user","category":"description"}
+{"text":"The little beige bud that helps me hear.","action":"pick","target_object":"hearing_aid","target_location":"user","category":"description"}
+{"text":"The plastic tray with a lid for each day of the week.","action":"pick","target_object":"pill_organizer","target_location":"user","category":"description"}
+{"text":"The rattly tub of multivitamins.","action":"pick","target_object":"vitamin_bottle","target_location":"user","category":"description"}
+{"text":"The bottle of headache tablets.","action":"pick","target_object":"pain_reliever","target_location":"user","category":"description"}
+{"text":"The squirty thing that goes up your nose.","action":"pick","target_object":"nasal_spray","target_location":"user","category":"description"}
+{"text":"One of the stinging little disinfecting squares.","action":"pick","target_object":"antiseptic_wipe","target_location":"user","category":"description"}
+{"text":"The bone-shaped biscuits for the pup.","action":"pick","target_object":"dog_treat","target_location":"user","category":"description"}
+{"text":"The stuff you chew but never swallow.","action":"pick","target_object":"chewing_gum","target_location":"user","category":"description"}
+{"text":"The wax stick with a wick.","action":"pick","target_object":"candle","target_location":"user","category":"description"}
+{"text":"The flat round tin of black paste for leather.","action":"pick","target_object":"shoe_polish","target_location":"user","category":"description"}
+{"text":"The stringy thing that threads through sneaker holes.","action":"pick","target_object":"shoelace","target_location":"user","category":"description"}
+{"text":"The black stretchy roll for wires.","action":"pick","target_object":"electrical_tape","target_location":"user","category":"description"}
+{"text":"The cord with the flat plug that links my gadgets to the laptop.","action":"pick","target_object":"usb_cable","target_location":"user","category":"description"}
+{"text":"The paper pocket you put a letter in.","action":"pick","target_object":"envelope","target_location":"user","category":"description"}
+{"text":"The small broom you use with one hand on tabletops.","action":"pick","target_object":"hand_brush","target_location":"user","category":"description"}
+{"text":"The bottle and pads that take off mascara.","action":"pick","target_object":"makeup_remover","target_location":"user","category":"description"}
+{"text":"The blue minty liquid you swill and spit.","action":"pick","target_object":"mouthwash","target_location":"user","category":"description"}
+{"text":"The waterproof jacket with the hood.","action":"pick","target_object":"raincoat","target_location":"user","category":"description"}
+{"text":"Good morning!","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"How are you doing today?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"What's your name?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Thanks, you're a real help.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"That was smooth, nicely done.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Do you ever get tired?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"What can you actually do?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I had a weird dream last night.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"It's been such a long week.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"My sister is visiting on Saturday.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Did you know octopuses have three hearts?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"What time zone are you in?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I love how quiet it is this evening.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Never mind, I was talking to myself.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Haha, that's funny.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Who built you?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I used to have a remote just like that one.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The scissors on the table were a gift from my aunt.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"My phone battery lasts ages these days.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I finally fixed that squeaky door yesterday.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"This mug has survived four house moves.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I'm not thirsty anymore, thanks.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"My headache is completely gone now.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I already found my keys, no worries.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The rain stopped, so that's nice.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"We had spaghetti for dinner last night.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Do you like music?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Is it going to snow this weekend?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"What's the capital of Mongolia?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"How do you spell necessary?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"My dad always lost his reading glasses on top of his head.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I'm thinking about repainting the kitchen.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The blister healed up fine.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"You don't need to do anything right now.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Just chatting, don't move.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I wonder who invented the stapler.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Scissors are older than I thought, apparently.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"How heavy can you lift?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Are you listening?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Goodnight, see you tomorrow.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I'm quite happy with how the desk looks.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"That thermometer was surprisingly expensive.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Nothing to fetch, I've got it all here.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I hate Mondays.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The dog is asleep and snoring, it's adorable.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"My lips were chapped last week but they're fine now.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Could you tell me a joke?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"What did I just say?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I passed my driving test!","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The neighbours finally stopped drilling.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"What colour do you think the walls should be?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Umbrellas always disappear in this house.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I'm going to bed early tonight.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The coffee was excellent, by the way.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Is that your only arm?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"You're faster than you look.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I read that bananas are technically berries.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"My glasses are on and everything's crystal clear.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Why is the sky blue?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"We're having friends over next month.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I've been learning to play the harmonica, slowly.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Oh, I was just thinking out loud.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The battery in the clock was changed last week, all good.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Work was fine, nothing special.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I don't need the pen after all.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"My cousin collects bottle openers, weird hobby.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"How many joints do you have?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"What's two plus two?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I miss summer.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The charger I bought is pretty decent.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"That's enough for now, you can rest.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Can you hear me from over there?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Hmm, let me think.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I sneezed so loudly the cat left the room, then came right back.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"My boss used a highlighter on literally everything.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Are you a real robot?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I like your style.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Sorry, wrong button.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The soup turned out great even without extra salt.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I'm wearing my new socks and they're lovely.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Did you watch the game?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I can reach it myself, don't worry.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"My back feels much better since the physio.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"What's your favourite colour?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"It smells nice in here today.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I've had three cups of tea already, I'm good.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The splinter came out on its own.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Tell me something interesting.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I was born in October.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Those flowers on the windowsill are doing well since I watered them.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The hammer belongs to the guy next door.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I suppose robots don't get chapped lips.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"What a lovely sunset.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I might take up knitting.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Hello, anyone home?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"My sunglasses broke last year and I never liked them anyway.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"The puzzle is finished at last.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"No thanks, nothing for me.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"We just moved the bookshelf to the other wall.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Do you have a day off?","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"I think the clock is five minutes fast, but that's fine by me.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"Cheers, that's perfect.","action":"unknown","target_object":null,"target_location":null,"category":"smalltalk"}
+{"text":"My tea is so hot the steam is making my nose run.","action":"pick","target_object":"tissue","target_location":"user","category":"distractor"}
+{"text":"The TV is deafening and I'm wedged at the far end of the sofa.","action":"pick","target_object":"tv_remote","target_location":"user","category":"distractor"}
+{"text":"I put the wrong total in my notebook in pencil.","action":"pick","target_object":"eraser","target_location":"user","category":"distractor"}
+{"text":"The form is filled in with pen and I botched my postcode.","action":"pick","target_object":"correction_tape","target_location":"user","category":"distractor"}
+{"text":"The chair wobbles because one of its screws is coming out.","action":"pick","target_object":"screwdriver","target_location":"user","category":"distractor"}
+{"text":"My keys are somewhere under the car and it's black down there.","action":"pick","target_object":"flashlight","target_location":"user","category":"distractor"}
+{"text":"The medicine bottle's label is too small for me to read.","action":"pick","target_object":"reading_glasses","target_location":"user","category":"distractor"}
+{"text":"I want to keep watching videos but the phone says two percent.","action":"pick","target_object":"phone_charger","target_location":"user","category":"distractor"}
+{"text":"Game night is stuck because my controller has gone dead.","action":"pick","target_object":"aa_battery","target_location":"user","category":"distractor"}
+{"text":"The glass tipped over and the water is heading for my laptop.","action":"pick","target_object":"paper_towel","target_location":"user","category":"distractor"}
+{"text":"My glasses have a fingerprint right in the middle.","action":"pick","target_object":"microfiber_cloth","target_location":"user","category":"distractor"}
+{"text":"The new towel still has its tag attached.","action":"pick","target_object":"scissors","target_location":"user","category":"distractor"}
+{"text":"The new headphones are stuck inside a taped-up carton.","action":"pick","target_object":"box_cutter","target_location":"user","category":"distractor"}
+{"text":"I want tomato soup but the tin has no ring pull.","action":"pick","target_object":"can_opener","target_location":"user","category":"distractor"}
+{"text":"The cereal and milk are in the bowl and I'm still waiting to dig in.","action":"pick","target_object":"spoon","target_location":"user","category":"distractor"}
+{"text":"The shower was great but now I'm standing here dripping.","action":"pick","target_object":"towel","target_location":"user","category":"distractor"}
+{"text":"The cat has turned my navy sweater into a fur coat.","action":"pick","target_object":"lint_roller","target_location":"user","category":"distractor"}
+{"text":"The sofa is furry because the dog's coat badly needs grooming.","action":"pick","target_object":"pet_brush","target_location":"user","category":"distractor"}
+{"text":"The dog next door barks all night and I have an early start.","action":"pick","target_object":"earplugs","target_location":"user","category":"distractor"}
+{"text":"The hallway light keeps me awake under the door.","action":"pick","target_object":"eye_mask","target_location":"user","category":"distractor"}
+{"text":"I can't thread this needle in such a gloomy room.","action":"pick","target_object":"desk_lamp","target_location":"user","category":"distractor"}
+{"text":"My notes will be ruined walking through that downpour.","action":"pick","target_object":"umbrella","target_location":"user","category":"distractor"}
+{"text":"I slammed the drawer on my finger and it's puffing up.","action":"pick","target_object":"ice_pack","target_location":"user","category":"distractor"}
+{"text":"The bread knife caught my thumb.","action":"pick","target_object":"bandage","target_location":"user","category":"distractor"}
+{"text":"The potatoes are cooked perfectly but taste of nothing.","action":"pick","target_object":"salt_shaker","target_location":"user","category":"distractor"}
+{"text":"The nuggets are fine but they're begging for something tomatoey.","action":"pick","target_object":"ketchup","target_location":"user","category":"distractor"}
+{"text":"Both my hands are in casts and there's a glass of juice in front of me.","action":"pick","target_object":"straw","target_location":"user","category":"distractor"}
+{"text":"My memory is awful, I need to leave myself a reminder on the door.","action":"pick","target_object":"sticky_notes","target_location":"user","category":"distractor"}
+{"text":"Last time I boiled eggs I wandered off and ruined them, and they're on again.","action":"pick","target_object":"kitchen_timer","target_location":"user","category":"distractor"}
+{"text":"All these identical jars are confusing me, I want to write on each one.","action":"pick","target_object":"marker","target_location":"user","category":"distractor"}
+{"text":"The corner of my child's painting fell off the wall.","action":"pick","target_object":"tape","target_location":"user","category":"distractor"}
+{"text":"My mug's handle is lying next to the mug.","action":"pick","target_object":"super_glue","target_location":"user","category":"distractor"}
+{"text":"The key is fine but the gate lock itself is seized and stiff.","action":"pick","target_object":"wd40","target_location":"user","category":"distractor"}
+{"text":"The waistband button is gone and my trousers are sliding.","action":"pick","target_object":"safety_pin","target_location":"user","category":"distractor"}
+{"text":"The cushion has split a seam and stuffing is poking out.","action":"pick","target_object":"sewing_kit","target_location":"user","category":"distractor"}
+{"text":"My tie just took a dip in the gravy.","action":"pick","target_object":"stain_remover_pen","target_location":"user","category":"distractor"}
+{"text":"The barbecue smells great but the midges are swarming us.","action":"pick","target_object":"insect_repellent","target_location":"user","category":"distractor"}
+{"text":"The picnic is lovely but the noon sun is frying my arms.","action":"pick","target_object":"sunscreen","target_location":"user","category":"distractor"}
+{"text":"The soup, the oven, this whole kitchen, I'm overheating.","action":"pick","target_object":"hand_fan","target_location":"user","category":"distractor"}
+{"text":"The lasagne is ready and the dish is scorching.","action":"pick","target_object":"oven_mitt","target_location":"user","category":"distractor"}
+{"text":"Every time I lean over the sink my hair dunks into the water.","action":"pick","target_object":"hair_tie","target_location":"user","category":"distractor"}
+{"text":"I caught my nail on the zipper and now it's ragged.","action":"pick","target_object":"nail_file","target_location":"user","category":"distractor"}
+{"text":"The wooden spoon left a sliver of wood in my palm.","action":"pick","target_object":"tweezers","target_location":"user","category":"distractor"}
+{"text":"The stamp collection is lovely but the engraving is invisible to me.","action":"pick","target_object":"magnifying_glass","target_location":"user","category":"distractor"}
+{"text":"The drawing is half done and my pencil has gone completely flat.","action":"pick","target_object":"pencil_sharpener","target_location":"user","category":"distractor"}
+{"text":"The printer spat out eight pages and they're going everywhere.","action":"pick","target_object":"stapler","target_location":"user","category":"distractor"}
+{"text":"The wind from the window keeps scattering my tax papers.","action":"pick","target_object":"folder","target_location":"user","category":"distractor"}
+{"text":"The pretzels are going stale since the bag won't close.","action":"pick","target_object":"bag_clip","target_location":"user","category":"distractor"}
+{"text":"Dinner was great but the pan has a burnt crust.","action":"pick","target_object":"sponge","target_location":"user","category":"distractor"}
+{"text":"I've got a sponge but the grease just smears around.","action":"pick","target_object":"dish_soap","target_location":"user","category":"distractor"}
+{"text":"The tap runs fine but my hands still smell of onion.","action":"pick","target_object":"soap","target_location":"user","category":"distractor"}
+{"text":"The mints aren't enough, I can still taste dinner on my teeth.","action":"pick","target_object":"toothbrush","target_location":"user","category":"distractor"}
+{"text":"The corn on the cob left strings between my teeth.","action":"pick","target_object":"dental_floss","target_location":"user","category":"distractor"}
+{"text":"I've got the blanket on and I'm still shivering, how high is this fever?","action":"pick","target_object":"thermometer","target_location":"user","category":"distractor"}
+{"text":"The crackers were so salty my tongue is sticking to my mouth.","action":"pick","target_object":"water_bottle","target_location":"user","category":"distractor"}
+{"text":"The pizza was amazing but my fingers are shiny with grease.","action":"pick","target_object":"napkin","target_location":"user","category":"distractor"}
+{"text":"The bin has been emptied but the smell is still hanging around.","action":"pick","target_object":"air_freshener","target_location":"user","category":"distractor"}
+{"text":"The heater has dried the air and my orchid's leaves want moisture.","action":"pick","target_object":"spray_bottle","target_location":"user","category":"distractor"}
+{"text":"The snow needs clearing off the windshield and my fingers can't take it.","action":"pick","target_object":"gloves","target_location":"user","category":"distractor"}
+{"text":"The slippers are lost and the floor tiles are freezing my feet.","action":"pick","target_object":"socks","target_location":"user","category":"distractor"}
+{"text":"The movie looks hazy, turns out the screen is just filthy.","action":"pick","target_object":"microfiber_cloth","target_location":"user","category":"distractor"}
+{"text":"The laptop is staying here but the slides need to come to the conference.","action":"pick","target_object":"usb_drive","target_location":"user","category":"distractor"}
+{"text":"The fan is great but its cable stops short of the socket.","action":"pick","target_object":"extension_cord","target_location":"user","category":"distractor"}
+{"text":"The parcel is inside and I'm about to lock myself out on the porch.","action":"pick","target_object":"house_key","target_location":"user","category":"distractor"}
+{"text":"The taxi's here and the fare has to come from somewhere.","action":"pick","target_object":"wallet","target_location":"user","category":"distractor"}
+{"text":"The guestbook is open at the reception and I have nothing to write with.","action":"pick","target_object":"pen","target_location":"user","category":"distractor"}
+{"text":"My chart's lines keep coming out crooked freehand.","action":"pick","target_object":"ruler","target_location":"user","category":"distractor"}
+{"text":"The receipts are in front of me and the sum won't stay in my head.","action":"pick","target_object":"calculator","target_location":"user","category":"distractor"}
+{"text":"The dog keeps dropping my slipper at my feet, give him the proper toy.","action":"pick","target_object":"ball","target_location":"user","category":"distractor"}
+{"text":"The puppy didn't chew the shoe this time, good boy, reward him.","action":"pick","target_object":"dog_treat","target_location":"user","category":"distractor"}
+{"text":"The park is lovely today and the dog is spinning by the door.","action":"pick","target_object":"dog_leash","target_location":"user","category":"distractor"}
+{"text":"The waiting room magazines are dull, I want the twisty puzzle instead.","action":"pick","target_object":"rubiks_cube","target_location":"user","category":"distractor"}
+{"text":"The picture frame is ready but the hook nail has to go in.","action":"pick","target_object":"hammer","target_location":"user","category":"distractor"}
+{"text":"The desk wobbles, its hex bolts need snugging.","action":"pick","target_object":"allen_key","target_location":"user","category":"distractor"}
+{"text":"The tap is dripping because the big nut has loosened.","action":"pick","target_object":"wrench","target_location":"user","category":"distractor"}
+{"text":"The key ring is so stiff my nails are breaking on it.","action":"pick","target_object":"pliers","target_location":"user","category":"distractor"}
+{"text":"The ice made it worse, my back wants warmth.","action":"pick","target_object":"heating_pad","target_location":"user","category":"distractor"}
+{"text":"The tea helped but I'm still cold all over while sitting here.","action":"pick","target_object":"blanket","target_location":"user","category":"distractor"}
+{"text":"The washing is out and the breeze keeps stealing my socks.","action":"pick","target_object":"clothes_peg","target_location":"user","category":"distractor"}
+{"text":"The sun is lovely but it has baked my tomato pots dry.","action":"pick","target_object":"watering_can","target_location":"user","category":"distractor"}
+{"text":"I can't finish this story to the kids, the tickle keeps interrupting.","action":"pick","target_object":"cough_drop","target_location":"user","category":"distractor"}
+{"text":"The hike was wonderful apart from the bites up my shins.","action":"pick","target_object":"anti_itch_cream","target_location":"user","category":"distractor"}
+{"text":"The report on screen is done but my eyes feel like raisins.","action":"pick","target_object":"eye_drops","target_location":"user","category":"distractor"}
+{"text":"I fell in the flowerbed and the graze is full of soil.","action":"pick","target_object":"antiseptic_wipe","target_location":"user","category":"distractor"}
+{"text":"The convertible ride was fun but look at these tangles.","action":"pick","target_object":"hairbrush","target_location":"user","category":"distractor"}
+{"text":"The haircut is fine, the parting just needs straightening.","action":"pick","target_object":"comb","target_location":"user","category":"distractor"}
+{"text":"The bike ride here was quick but I arrived smelling like a locker.","action":"pick","target_object":"deodorant","target_location":"user","category":"distractor"}
+{"text":"The petrol pump handle was filthy and there's no basin around.","action":"pick","target_object":"hand_sanitizer","target_location":"user","category":"distractor"}
+{"text":"I love that rug online but will it fit between these walls?","action":"pick","target_object":"tape_measure","target_location":"user","category":"distractor"}
+{"text":"The bread dough recipe is by weight and my eyeballing fails every time.","action":"pick","target_object":"kitchen_scale","target_location":"user","category":"distractor"}
+{"text":"The rice cooker is out but I never know how much water goes in.","action":"pick","target_object":"measuring_cup","target_location":"user","category":"distractor"}
+{"text":"The pasta is ready and the cheese is still one big block.","action":"pick","target_object":"grater","target_location":"user","category":"distractor"}
+{"text":"The stew is waiting on those unskinned carrots.","action":"pick","target_object":"peeler","target_location":"user","category":"distractor"}
+{"text":"The omelette needs air, a fork just isn't doing it.","action":"pick","target_object":"whisk","target_location":"user","category":"distractor"}
+{"text":"The pan's smoking and the burger needs turning.","action":"pick","target_object":"spatula","target_location":"user","category":"distractor"}
+{"text":"The peanut butter is new and the lid is winning.","action":"pick","target_object":"jar_gripper","target_location":"user","category":"distractor"}
+{"text":"The doorbell rang mid-chapter.","action":"pick","target_object":"bookmark","target_location":"user","category":"distractor"}
+{"text":"My phone's dead and she's about to dictate the directions.","action":"pick","target_object":"notepad","target_location":"user","category":"distractor"}
+{"text":"I've written Grandma a letter and it's just lying there naked.","action":"pick","target_object":"envelope","target_location":"user","category":"distractor"}
+{"text":"The postcard is written and addressed, what's it missing to get delivered?","action":"pick","target_object":"stamp","target_location":"user","category":"distractor"}
+{"text":"The coat is warm but the wind gets in at the neckline.","action":"pick","target_object":"scarf","target_location":"user","category":"distractor"}
+{"text":"The sun lotion's on but my scalp is exposed.","action":"pick","target_object":"cap","target_location":"user","category":"distractor"}
+{"text":"The road is wet and the low sun bounces right into my eyes.","action":"pick","target_object":"sunglasses","target_location":"user","category":"distractor"}
+{"text":"It's bucketing down and I need both hands for the stroller.","action":"pick","target_object":"raincoat","target_location":"user","category":"distractor"}
+{"text":"The hallway is long and my leg keeps giving.","action":"pick","target_object":"walking_cane","target_location":"user","category":"distractor"}
+{"text":"The sock is behind the washer and my back won't let me bend.","action":"pick","target_object":"reacher_grabber","target_location":"user","category":"distractor"}
+{"text":"The wool sweater left an itch where my arms don't reach.","action":"pick","target_object":"back_scratcher","target_location":"user","category":"distractor"}
+{"text":"The cable keeps dragging off the desk, strap it to the leg for good.","action":"pick","target_object":"zip_tie","target_location":"user","category":"distractor"}
+{"text":"The broom is stirring up clouds and I keep choking.","action":"pick","target_object":"dust_mask","target_location":"user","category":"distractor"}
+{"text":"The grinder is throwing sparks toward my face.","action":"pick","target_object":"safety_glasses","target_location":"user","category":"distractor"}
+{"text":"The birdhouse is built but the edges are full of splinters.","action":"pick","target_object":"sandpaper","target_location":"user","category":"distractor"}
+{"text":"The photo frames look lovely under an inch of grey fluff.","action":"pick","target_object":"duster","target_location":"user","category":"distractor"}
+{"text":"The biscuits were great but the crumbs are everywhere.","action":"pick","target_object":"hand_brush","target_location":"user","category":"distractor"}
+{"text":"The mail pile is all sealed and my paper cuts say no more fingers.","action":"pick","target_object":"letter_opener","target_location":"user","category":"distractor"}
+{"text":"The binder is here but these sheets have nowhere to hook on.","action":"pick","target_object":"hole_punch","target_location":"user","category":"distractor"}
+{"text":"The script is a hundred loose pages and a staple won't go through.","action":"pick","target_object":"binder_clip","target_location":"user","category":"distractor"}
+{"text":"The sandwich was delicious, but did it leave lettuce on my tooth?","action":"pick","target_object":"hand_mirror","target_location":"user","category":"distractor"}
+{"text":"The garlic noodles were worth it, except I'm sitting close to people now.","action":"pick","target_object":"breath_mint","target_location":"user","category":"distractor"}
+{"text":"The queue is endless and my stomach is complaining.","action":"pick","target_object":"snack_bar","target_location":"user","category":"distractor"}
+{"text":"The music is off now but my head is still splitting.","action":"pick","target_object":"pain_reliever","target_location":"user","category":"distractor"}
+{"text":"The cold has split my lower lip again.","action":"pick","target_object":"lip_balm","target_location":"user","category":"indirect"}
+{"text":"All this sanitizing has left my hands cracked and sore.","action":"pick","target_object":"hand_lotion","target_location":"user","category":"indirect"}
+{"text":"My glasses fogged and now my nose is dripping too.","action":"pick","target_object":"tissue","target_location":"user","category":"indirect"}
+{"text":"I caught my fingertip on a staple and there's a bead of blood.","action":"pick","target_object":"bandage","target_location":"user","category":"indirect"}
+{"text":"I've been talking for an hour and my tongue feels like carpet.","action":"pick","target_object":"water_bottle","target_location":"user","category":"indirect"}
+{"text":"Lunch got cancelled and I'm running on empty.","action":"pick","target_object":"snack_bar","target_location":"user","category":"indirect"}
+{"text":"I've got goosebumps all up my arms sitting here.","action":"pick","target_object":"blanket","target_location":"user","category":"indirect"}
+{"text":"I can't feel my toes anymore.","action":"pick","target_object":"socks","target_location":"user","category":"indirect"}
+{"text":"There's a weird noise in the crawl space and no light in there.","action":"pick","target_object":"flashlight","target_location":"user","category":"indirect"}
+{"text":"I need to fill in this visitor's book.","action":"pick","target_object":"pen","target_location":"user","category":"indirect"}
+{"text":"This zip tie won't come off and I can't break it.","action":"pick","target_object":"scissors","target_location":"user","category":"indirect"}
+{"text":"The screen just dimmed to save power.","action":"pick","target_object":"phone_charger","target_location":"user","category":"indirect"}
+{"text":"A tiny glass sliver is stuck in my fingertip.","action":"pick","target_object":"tweezers","target_location":"user","category":"indirect"}
+{"text":"I burnt my mouth less than my pride, but this bumped forehead is throbbing.","action":"pick","target_object":"ice_pack","target_location":"user","category":"indirect"}
+{"text":"My tooth is aching and the dentist isn't until Monday.","action":"pick","target_object":"pain_reliever","target_location":"user","category":"indirect"}
+{"text":"Who prints a warranty card this small?","action":"pick","target_object":"reading_glasses","target_location":"user","category":"indirect"}
+{"text":"The baby across the aisle has been screaming for an hour.","action":"pick","target_object":"earplugs","target_location":"user","category":"indirect"}
+{"text":"I've got a migraine coming on from all this glare outside.","action":"pick","target_object":"sunglasses","target_location":"user","category":"indirect"}
+{"text":"I splashed water all down my face and neck.","action":"pick","target_object":"towel","target_location":"user","category":"indirect"}
+{"text":"The soy sauce bottle just leaked everywhere.","action":"pick","target_object":"paper_towel","target_location":"user","category":"indirect"}
+{"text":"The drawer handle is spinning loose on its screw.","action":"pick","target_object":"screwdriver","target_location":"user","category":"indirect"}
+{"text":"The corner of this parcel has burst open before posting.","action":"pick","target_object":"tape","target_location":"user","category":"indirect"}
+{"text":"Take this down, or rather give me somewhere to take it down.","action":"pick","target_object":"notepad","target_location":"user","category":"indirect"}
+{"text":"There's a big nose print on my screen.","action":"pick","target_object":"microfiber_cloth","target_location":"user","category":"indirect"}
+{"text":"The wind keeps whipping my hair into my mouth.","action":"pick","target_object":"hair_tie","target_location":"user","category":"indirect"}
+{"text":"I can't go to sleep with this sticky feeling on my teeth.","action":"pick","target_object":"toothbrush","target_location":"user","category":"indirect"}
+{"text":"I'd rather not drink my coffee straight from the pot.","action":"pick","target_object":"mug","target_location":"user","category":"indirect"}
+{"text":"This medicine syrup needs measuring into something I can swallow from.","action":"pick","target_object":"spoon","target_location":"user","category":"indirect"}
+{"text":"The metal railing is freezing and I have to hold it.","action":"pick","target_object":"gloves","target_location":"user","category":"indirect"}
+{"text":"The forecast says a downpour in five minutes and I'm leaving.","action":"pick","target_object":"umbrella","target_location":"user","category":"indirect"}
+{"text":"The waiting is dragging and my phone is banned in here.","action":"pick","target_object":"book","target_location":"user","category":"indirect"}
+{"text":"There's a smear of lipstick I need to blot.","action":"pick","target_object":"tissue","target_location":"user","category":"indirect"}
+{"text":"That little V-shaped metal thing for grabbing hairs.","action":"pick","target_object":"tweezers","target_location":"user","category":"description"}
+{"text":"The desk gadget you bang down to join pages.","action":"pick","target_object":"stapler","target_location":"user","category":"description"}
+{"text":"The gadget that tells me my temperature.","action":"pick","target_object":"thermometer","target_location":"user","category":"description"}
+{"text":"The thing I take to the gym to drink from.","action":"pick","target_object":"water_bottle","target_location":"user","category":"description"}
+{"text":"My little number cruncher.","action":"pick","target_object":"calculator","target_location":"user","category":"description"}
+{"text":"The collapsible thing by the door that keeps the rain off.","action":"pick","target_object":"umbrella","target_location":"user","category":"description"}
+{"text":"The battery-powered light you hold in your hand.","action":"pick","target_object":"flashlight","target_location":"user","category":"description"}
+{"text":"What you'd use to cut your toenails.","action":"pick","target_object":"nail_clippers","target_location":"user","category":"description"}
+{"text":"The cherry flavoured tube that isn't lipstick.","action":"pick","target_object":"lip_balm","target_location":"user","category":"description"}
+{"text":"The shiny bar with little square holes that makes chords when you breathe.","action":"pick","target_object":"harmonica","target_location":"user","category":"description"}
+{"text":"The thing that snaps if you stretch it too far.","action":"pick","target_object":"rubber_band","target_location":"user","category":"description"}
+{"text":"The twisty wire that holds pages without punching them.","action":"pick","target_object":"paper_clip","target_location":"user","category":"description"}
+{"text":"The curly metal spike that pulls corks out.","action":"pick","target_object":"corkscrew","target_location":"user","category":"description"}
+{"text":"The tiny metal cap that protects your finger while sewing.","action":"pick","target_object":"thimble","target_location":"user","category":"description"}
+{"text":"The cone that lets you pour into a narrow neck without spilling.","action":"pick","target_object":"funnel","target_location":"user","category":"description"}
+{"text":"The bowl full of holes for draining pasta.","action":"pick","target_object":"colander","target_location":"user","category":"description"}
+{"text":"The long pincers for grabbing hot food.","action":"pick","target_object":"tongs","target_location":"user","category":"description"}
+{"text":"The wooden cylinder for flattening dough.","action":"pick","target_object":"rolling_pin","target_location":"user","category":"description"}
+{"text":"The deep scoop on a long handle for serving soup.","action":"pick","target_object":"ladle","target_location":"user","category":"description"}
+{"text":"The little mat that goes under a glass.","action":"pick","target_object":"coaster","target_location":"user","category":"description"}
+{"text":"The pencil-like stick for tapping on a tablet.","action":"pick","target_object":"stylus","target_location":"user","category":"description"}
+{"text":"The little label that dangles off a suitcase with your name.","action":"pick","target_object":"luggage_tag","target_location":"user","category":"description"}
+{"text":"The metal loop with a spring gate that climbers clip things to.","action":"pick","target_object":"carabiner","target_location":"user","category":"description"}
+{"text":"The two-pronged metal thing that hums a perfect note.","action":"pick","target_object":"tuning_fork","target_location":"user","category":"description"}
+{"text":"The bar with a bubble in it for checking something's straight.","action":"pick","target_object":"spirit_level","target_location":"user","category":"description"}
+{"text":"The thing coaches click to time a lap.","action":"pick","target_object":"stopwatch","target_location":"user","category":"description"}
+{"text":"The disc that climbs up and down a string.","action":"pick","target_object":"yo_yo","target_location":"user","category":"description"}
+{"text":"The little buzzing tube you hum into.","action":"pick","target_object":"kazoo","target_location":"user","category":"description"}
