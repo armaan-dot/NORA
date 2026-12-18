@@ -11,7 +11,7 @@ Voice / Text Input
  ┌─────────────┐    ParseCommand srv    ┌──────────────────┐
  │  NLU Client │ ──────────────────────▶│   NLUNode        │
  └─────────────┘                        │                  │
-                                        │  LocalFineTunedParser
+                                        │  LocalMLParser   │
                                         └────────┬─────────┘
                                                  │ /nora/intent  (Intent msg)
                                                  ▼
@@ -20,8 +20,9 @@ Voice / Text Input
 
 ## Model
 
-The node loads a fine-tuned Hugging Face text-generation model at startup. Set
-`model_path` to the directory containing the exported model and tokenizer.
+The node uses a small trained classifier plus rules. It runs offline and does not
+call an LLM. At startup it loads `ml/models/nora_nlu_model.json`; set `model_path`
+to use a different model JSON file.
 
 ## Building
 
@@ -34,14 +35,14 @@ source install/setup.bash
 
 ```bash
 ros2 run nora_nlu_node nora_nlu_node \
-  --ros-args -p model_path:=/path/to/model
+  --ros-args -p model_path:=/path/to/nora_nlu_model.json
 ```
 
 ## Parameters
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `model_path` | string | `""` | Path to local HF model directory |
+| `model_path` | string | `""` | Path to a model JSON file. If empty, finds `ml/models/nora_nlu_model.json` |
 | `confidence_threshold` | float | `0.5` | Log warning if confidence is below this |
 
 ## Topics & Services
@@ -55,4 +56,3 @@ ros2 run nora_nlu_node nora_nlu_node \
 
 - [ ] **TODO(nora):** Add model warm-up and GPU/device parameters.
 - [ ] **TODO(nora):** Add Whisper ASR node that feeds transcribed text into this service.
-- [ ] **TODO(nora):** Add `cloud_parser.py` backend for OpenAI / Gemini API-based NLU.

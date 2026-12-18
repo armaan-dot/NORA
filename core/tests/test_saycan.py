@@ -74,6 +74,6 @@ class TestSayCanPlanner:
         plan = self.planner.plan("bring me the coke")
         summary = plan.summary()
         assert "SayCan Plan for:" in summary
-        assert "LLM P:" in summary
+        assert "Language P:" in summary
         assert "Affordance V:" in summary
 

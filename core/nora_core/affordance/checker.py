@@ -222,7 +222,7 @@ def check_saycan(query: str, state_preset: str = "default") -> SayCanPlan:
     print("\nSayCan Sequential Execution Steps:")
     print("-" * 76)
 
-    headers = ["Step", "Selected Option", "LLM P(a|q)", "Affordance V(a|s)", "Combined S(a)", "Feasible"]
+    headers = ["Step", "Selected Option", "Language P(a|q)", "Affordance V(a|s)", "Combined S(a)", "Feasible"]
     alignments = [">", "<", ">", ">", ">", "<"]
     table_rows = []
 

@@ -31,7 +31,7 @@ NORA (Natural language Operation and Robotic Arm) is a modular, language-driven 
 
 The design is deliberately layered so that any component can be swapped independently:
 
-- The NLU backend can switch from the local trained model to a full LLM (GPT-4o, Gemma-3, Mistral) without touching the orchestrator.
+- The NLU parser sits behind the `IntentParser` interface, so it can be replaced without touching the orchestrator. Today the only parser is a small local trained model; NORA does not call an LLM.
 - The affordance scorer can be replaced with a learned model while retaining the same interface contract.
 - The arm backend can target Gazebo simulation, Isaac Sim, or a physical manipulator (UR5e, xArm7, Kinova) by changing only the ROS 2 skill drivers.
 
@@ -51,7 +51,7 @@ The design is deliberately layered so that any component can be swapped independ
 │  │              NLU Layer  (nora_nlu_node)             │                     │
 │  │                                                     │                     │
 │  │  ┌──────────────┐     ┌───────────────────────┐    │                     │
-│  │  │  Text Input  │────▶│  Parser / LLM Client  │    │                     │
+│  │  │  Text Input  │────▶│     LocalMLParser     │    │                     │
 │  │  └──────────────┘     └──────────┬────────────┘    │                     │
 │  │                                  │                  │                     │
 │  │                          Intent JSON                │                     │
@@ -136,24 +136,20 @@ The design is deliberately layered so that any component can be swapped independ
 
 - Accept raw text (and optionally audio-transcribed text) from the operator.
 - Normalize and tokenize the utterance.
-- Route to the configured parser backend.
+- Run the parser on the text.
 - Publish a validated `Intent` JSON payload on `/nora/intent`.
 
-#### Parser Backends
+#### Parser
 
-| Backend | Module | Use Case |
-|---|---|---|
-| Local trained model | `local_parser.LocalMLParser` | Default, offline |
-| OpenAI GPT-4o | `llm_parser.OpenAIParser` | Production (cloud) |
-| Local LLM (vLLM) | `llm_parser.LocalLLMParser` | Production (on-premise) |
+There is one parser, `local_parser.LocalMLParser`: a small trained classifier plus rules that runs offline. The NLU node always uses it. Its settings (`model_path` and `confidence_threshold`) are ROS parameters in `ros2_ws/src/nora_nlu_node/config/nlu.yaml`.
 
-The NLU node reads `nora_config.yaml` for the `nlu.backend` key and instantiates the appropriate parser. All parsers implement the `BaseParser` abstract interface:
+It implements the `IntentParser` abstract interface, and any new parser should too:
 
 ```python
-class BaseParser(ABC):
+class IntentParser(ABC):
     @abstractmethod
-    def parse(self, utterance: str) -> dict:
-        """Return a validated intent dictionary."""
+    def parse(self, text: str) -> dict:
+        """Parse a natural-language command into a structured intent dict."""
         ...
 ```
 
@@ -351,7 +347,7 @@ Physical/Simulated Robot
 | Orchestrator | Skill Library | In-process call (Phase 1) / ROS 2 topic (Phase 2+) | `SkillPlan` |
 | Skill Library | MoveIt2 | ROS 2 action | `moveit_msgs/MoveGroup` |
 | Skill Library | Gripper | ROS 2 action | `control_msgs/GripperCommand` |
-| Config | All | YAML config file | `nora_config.yaml` |
+| Config | ROS 2 nodes | ROS 2 parameters | `config/*.yaml` in each package |
 
 ---
 
@@ -370,24 +366,15 @@ Physical/Simulated Robot
 
 ## Configuration and Tunability
 
-All tunable parameters live in `config/nora_config.yaml`:
+There is no single config file. Each ROS 2 package keeps its own settings, and a few are parameters with defaults in the code. Paths are relative to `ros2_ws/src/` unless they start with `core/`.
 
-```yaml
-nlu:
-  backend: ml            # ml | openai | local_llm
-  confidence_threshold: 0.7
+| Setting | Default | Where |
+|---|---|---|
+| NLU `model_path`, `confidence_threshold` | `""`, `0.5` | `nora_nlu_node/config/nlu.yaml` |
+| Affordance `usefulness_weight`, `feasibility_weight` | `0.6`, `0.4` | `nora_affordance/config/weights.yaml` |
+| Orchestrator `score_threshold` (lowest score it acts on) | `0.3` | parameter in `nora_orchestrator/nora_orchestrator/orchestrator_node.py` |
+| Orchestrator `max_replanning_attempts` | `3` | parameter in `nora_orchestrator/nora_orchestrator/orchestrator_node.py` |
+| Planner `top_k` | `5` | argument in `core/nora_core/planner.py` |
+| Joint limits | per joint | `nora_description/config/joint_limits.yaml`, `nora_moveit_config/config/joint_limits.yaml` |
 
-affordance:
-  weights:
-    usefulness: 0.6
-    feasibility: 0.4
-  min_combined_score: 0.3
-
-planner:
-  top_k: 3
-  max_replan_attempts: 3
-
-robot:
-  description: ur5e      # ur5e | xarm7
-  home_joint_positions: [0.0, -1.57, 0.0, -1.57, 0.0, 0.0]
-```
+Perception, the world model, the skills, the behaviour tree executor and the controllers also have their own files under each package's `config/` folder.

@@ -208,7 +208,7 @@ These are tracked across all phases:
 |---|---|
 | **Safety**: Joint limit enforcement | ⏳ Phase 2 |
 | **Logging**: Structured JSON logs, `/nora/telemetry` topic | ⏳ Phase 2 |
-| **Config**: All tunable params in `nora_config.yaml` | ✅ Phase 0 |
+| **Config**: ROS 2 parameters in each package's `config/` folder | ✅ Phase 0 |
 | **CI/CD**: GitHub Actions for lint, type, test | ✅ Phase 0 |
 | **Documentation**: Architecture, schema, scoring docs | ✅ Phase 0/1 |
 | **Benchmarking**: `task_suite.yaml` runner | ✅ Phase 1 |
