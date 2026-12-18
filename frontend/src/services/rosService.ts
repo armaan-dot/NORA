@@ -1,5 +1,5 @@
 import * as ROSLIB from 'roslib';
-import { NluModel } from './nluModel';
+import { NluModel, type NluDialogueState, type NluResult } from './nluModel';
 import { routeDestination } from './destination';
 import {
   solveIK,
@@ -776,6 +776,11 @@ class RosBridgeService {
   // in that case the built-in rule parser handles everything.
   private nlu: NluModel | null = null;
   private nluReady: Promise<void> = Promise.resolve();
+  // Dialogue state kept across commands ("put it on the shelf", "the other one"), and the current command's parse,
+  // so the rules below read the same answer instead of parsing again (which would move the state twice).
+  private nluState: NluDialogueState = {};
+  private nluTurn: { text: string; result: NluResult } | null = null;
+  private taskDone = false;
   private eStopListeners: Set<(isStopped: boolean) => void> = new Set();
 
   // Listeners
@@ -1299,7 +1304,7 @@ class RosBridgeService {
     if (!text) return null;
     const lower = text.toLowerCase().trim();
     // An object the user names ("toss the sponge ...") is not an activity: a verb like "toss" must not turn it into a tennis ball.
-    const named = this.nlu?.predict(text).target_object ?? null;
+    const named = this.nluFor(text)?.target_object ?? null;
     const namesOwnObject = Boolean(named) && lower.includes(String(named).replace(/_/g, ' '));
     for (const concept of SEMANTIC_ACTIVITY_ONTOLOGY) {
       const hit = concept.keywords.find((kw) => lower.includes(kw));
@@ -1669,7 +1674,7 @@ class RosBridgeService {
     const epoch = this.queueEpoch;
     this.queued++;
     const run = this.queue
-      .then(() => (epoch === this.queueEpoch ? this.runCommand(text) : undefined))
+      .then(() => (epoch === this.queueEpoch ? this.runCommand(text, epoch) : undefined))
       .finally(() => { if (epoch === this.queueEpoch) this.queued--; });
     this.queue = run.catch(() => undefined);
     return run;
@@ -1683,7 +1688,7 @@ class RosBridgeService {
     this.queue = Promise.resolve();
   }
 
-  private async runCommand(text: string): Promise<void> {
+  private async runCommand(text: string, epoch: number): Promise<void> {
 
     // Immediate Safety Interlock: Immediately flag and reject explicit words
     if (containsExplicitWords(text)) {
@@ -1766,7 +1771,72 @@ class RosBridgeService {
       message: `User instruction dispatched: "${text}"`
     });
 
-    await this.executeSimulated(text);
+    // Parse once with the dialogue state; a command with several steps runs them in order, each as its own task.
+    // The state moves on only when the arm finished the task, or when the words asked for nothing ("there is a red
+    // block and a blue block"): "it" then means what was handled or talked about, not what was refused or failed.
+    await this.nluReady;
+    this.taskDone = false;
+    const turnState: NluDialogueState = JSON.parse(JSON.stringify(this.nluState));
+    const parsed = this.nlu ? this.nlu.predict(text, turnState) : null;
+    this.nluTurn = parsed ? { text, result: parsed } : null;
+    const message = parsed?.parameters.message;
+    if (parsed && parsed.action !== 'unknown' && typeof message === 'string') {
+      // part of the command was refused ("..., then throw the plate"): say so, run the rest
+      this.emitLog({ level: 30, levelName: 'WARN', nodeName: 'nora_safety', message: `[NLU] ${message}` });
+      this.emitArmSpeech({ message, subtext: 'NORA safety: the other steps still run.', type: 'warning' });
+    }
+    const steps = parsed ? this.stepCommands(parsed) : null;
+    if (steps && !this.detectLoopIntent(text)) {
+      for (const step of steps) {
+        if (this.isEStopped || this.isCancelled || epoch !== this.queueEpoch) break;
+        this.emitLog({ level: 20, levelName: 'INFO', nodeName: 'web_console', message: `Step: "${step}"` });
+        await this.executeSimulated(step);
+      }
+    } else {
+      await this.executeSimulated(text);
+    }
+    const noAction = parsed?.action === 'unknown' && ['question', 'chat', 'statement'].includes(String(parsed.parameters.reason));
+    if (this.taskDone || noAction) this.nluState = turnState;
+  }
+
+  /** This command's parse (with the dialogue state), or a stand-alone parse of other text. */
+  private nluFor(text: string): NluResult | null {
+    if (!this.nlu) return null;
+    if (this.nluTurn && this.nluTurn.text === text) return this.nluTurn.result;
+    return this.nlu.predict(text);
+  }
+
+  /** Plain commands for each step of a multi-step parse (or the step left after a refused one); null for one step. */
+  private stepCommands(r: NluResult): string[] | null {
+    const listed = Array.isArray(r.parameters.steps) ? (r.parameters.steps as NluResult[]) : null;
+    if (!listed && !r.parameters.refused_step) return null;
+    const words = (s: string | null) => (s ?? '').replace(/_/g, ' ');
+    const say = (s: { action: string; target_object: string | null; target_location: string | null }): string | null => {
+      const o = words(s.target_object);
+      const l = words(s.target_location);
+      switch (s.action) {
+        case 'pick':
+          if (!o) return null;
+          return s.target_location === 'user' ? `give me the ${o}` : `pick up the ${o}`;
+        case 'place':
+          if (!o) return null;
+          if (s.target_location === 'user') return `put the ${o} on the handover mat`;
+          if (l === 'left' || l === 'right') return `put the ${o} on the ${l} side`;
+          return l ? `put the ${o} on the ${l}` : `put down the ${o}`;
+        case 'go_home':
+          return 'go home';
+        case 'open_gripper':
+          return 'open the gripper';
+        case 'close_gripper':
+          return 'close the gripper';
+        case 'move_to_pose':
+          return o ? `press the ${o}` : l ? `move to the ${l}` : null;
+        default:
+          return null;
+      }
+    };
+    const out = (listed ?? [r]).map(say).filter((t): t is string => t !== null);
+    return out.length ? out : null;
   }
 
   private publishAffordanceScore(intent: Intent, topAff: AffordanceScore): void {
@@ -2939,7 +3009,7 @@ class RosBridgeService {
 
     // 0b. The trained model positively refused (negated, unsafe or impossible request): refuse before any rule below acts.
     //     `unsupported` (e.g. tidying, which the rules below handle) and `uncertain` (classifier margin only) are not refusals.
-    const refusal = this.nlu ? this.nlu.predict(text) : null;
+    const refusal = this.nluFor(text);
     // A sexual request the model's own patterns flag (the word list above is shorter): same interlock as explicit words.
     if (refusal?.action === 'explicit_blocked' && refusal.parameters.flagged) {
       return {
@@ -2971,9 +3041,29 @@ class RosBridgeService {
             ? 'NORA will not do that with the arm. You matter: if you are thinking about hurting yourself, please talk to someone you trust or call a local crisis line.'
             : refusal.parameters.reason === 'negated'
             ? `The request is negative or cancels an action ("${text}"), so NORA will not move.`
+            : typeof refusal.parameters.message === 'string'
+            ? refusal.parameters.message
             : `The request ("${text}") is unsafe or outside what a tabletop manipulator can do, so NORA will not carry it out.`
         },
         confidence: 0.05
+      };
+    }
+
+    // 0c. A question, small talk or a statement asks nothing of the arm: answer with no motion (`unknown` is blocked by the
+    //     affordance gate). `unsupported` / `uncertain` still go to the routines below (whole-table tidying, loops ...).
+    //     A request made to the arm inside a longer sentence ("when you have a minute, could you move ...") is not one:
+    //     the parser can miss it there, so those sentences keep the old path.
+    const asksArm = /\b(?:(?:could|can|would|will)\s+you|you\s+(?:could|can|would))\s+(?:please\s+)?[a-z]+/.test(lower);
+    if (!asksArm && refusal?.action === 'unknown' && ['question', 'chat', 'statement'].includes(String(refusal.parameters.reason))) {
+      return {
+        version: '1.0',
+        command_id: 'cmd-' + Math.random().toString(36).substring(2, 9),
+        raw_text: text,
+        action: 'unknown',
+        target_object: null,
+        target_location: null,
+        parameters: { nlu_source: 'trained_model', nlu_action: 'unknown', no_action: refusal.parameters.reason, reason: 'Nothing to do with the arm: no motion.' },
+        confidence: refusal.confidence
       };
     }
 
@@ -3611,7 +3701,7 @@ class RosBridgeService {
    * name the noun so the normal object path (missing-object handling) answers instead of "impossible".
    */
   private ungroundedModelIntent(text: string, lower: string): Intent | null {
-    const pred = this.nlu?.predict(text);
+    const pred = this.nluFor(text);
     // The classifier may doubt a hand-over request that names an object it does not know ("bring the swim goggles"):
     // that is a missing object, not an impossible task.
     const uncertainHandover =
@@ -3657,7 +3747,7 @@ class RosBridgeService {
 
   /** Map a trained-model prediction to the simulator's intent schema; null = let the rule parser decide. */
   private intentFromTrainedModel(text: string): Intent | null {
-    const pred = this.nlu?.predict(text);
+    const pred = this.nluFor(text);
     if (!pred) return null;
     const base = {
       version: '1.0',
@@ -3702,8 +3792,13 @@ class RosBridgeService {
         const dest = pred.target_location === 'user' ? 'user' : lower.includes('table') || pred.target_location === 'table' ? 'table' : 'tray';
         return { ...base, action: 'place', target_object: target.id, target_location: dest, parameters: params };
       }
+      case 'move_to_pose':
+        // A press ("hit the pause button") names what to press. The simulator has no press skill: the gripper closes
+        // in place, as it did before the parser named the target. A bare pose is not a simulator skill.
+        if (!pred.target_object) return null;
+        return { ...base, action: 'close_gripper', target_object: null, target_location: null, parameters: { ...meta, press_target: pred.target_object } };
       default:
-        // move_to_pose and unknown are not simulator skills
+        // unknown is not a simulator skill
         return null;
     }
   }
@@ -5520,6 +5615,7 @@ class RosBridgeService {
   }
 
   private notifyPipeline(data: any): void {
+    if (data?.stage === 'DONE') this.taskDone = true;
     this.pipelineListeners.forEach((cb) => cb(data));
   }
 

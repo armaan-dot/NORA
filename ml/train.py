@@ -7,14 +7,55 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
+import re
 import sys
 
 # Ensure src is on sys.path
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-from nora_nlu.dataset import generate_dataset  # noqa: E402
+from nora_nlu.dataset import DEFAULT_SAMPLES, NEED_TERMS_FILE, generate_dataset, load_meaning  # noqa: E402
 from nora_nlu.model import NLUModel  # noqa: E402
+
+
+# Keeps the model file and the web model small (under 1.5 MB, JSON parse about 10 ms); 5000 already costs dev accuracy.
+MAX_FEATURES = 7000
+
+
+def train(dataset: list[dict], max_features: int = MAX_FEATURES) -> NLUModel:
+    """Fit, then keep the most frequent words and word pairs.
+
+    Every known word is also a word the spell corrector leaves alone, so words that only exist because of the
+    generator's typos are dropped: all parts of a feature must occur in text without noise.
+    """
+    model = NLUModel()
+    model.fit(dataset)
+    # the needs sentences name many things the sim has no other words for: they teach the object scorer, not the
+    # list of object names
+    model.known_objects = sorted({str(r["intent"]["target_object"]) for r in dataset
+                                  if r["intent"].get("target_object") and r.get("group") != "meaning"})
+    model.fit_needs(load_meaning(), json.loads(NEED_TERMS_FILE.read_text(encoding="utf-8")))
+    # "left" / "right" are directions, not places: as known places they would match the "right" of "right now"
+    model.known_locations = [name for name in model.known_locations if name not in ("left", "right")]
+    clean: set[str] = set()
+    seen: dict[str, int] = {}
+    for row in dataset:
+        clean.update(NLUModel._tokenize(row.get("clean", row["instruction"])))
+        for token in set(NLUModel._tokenize(row["instruction"])):
+            seen[token] = seen.get(token, 0) + 1
+    usable = [t for t in model.vocabulary if seen[t] >= 2 and all(p in clean for p in re.split(r"(?<=[^_])_(?=[^_])", t))]
+    keep = sorted(usable, key=lambda t: (-seen[t], t))[:max_features]
+    model.vocabulary = {t: i for i, t in enumerate(keep)}
+    model.idf = {t: round(model.idf[t], 4) for t in keep}
+    model.action_feature_weights = {a: {t: round(w[t], 4) for t in keep} for a, w in model.action_feature_weights.items()}
+    return model
+
+
+def save_compact(model: NLUModel, path: Path) -> None:
+    """The same keys as NLUModel.save, without indentation."""
+    model.save(path)
+    path.write_text(json.dumps(json.loads(path.read_text(encoding="utf-8")), separators=(",", ":")), encoding="utf-8")
 
 
 def main() -> None:
@@ -22,6 +63,7 @@ def main() -> None:
     ap.add_argument("--output", type=Path, default=Path(__file__).parent / "models" / "nora_nlu_model.json",
                     help="where to write the model JSON (default: the committed ml/models file)")
     ap.add_argument("--seed", type=int, default=42, help="dataset seed")
+    ap.add_argument("--samples", type=int, default=DEFAULT_SAMPLES, help="dataset size before duplicates are removed")
     args = ap.parse_args()
 
     print("=" * 60)
@@ -30,39 +72,29 @@ def main() -> None:
 
     # 1. Generate dataset (including direct and commonsense examples)
     print("1. Generating dataset with direct & commonsense intents...")
-    dataset = generate_dataset(num_samples=15000, seed=args.seed)
-    print(f"   Total training examples generated: {len(dataset)}")
-
-    # Split 80/20 train/val
-    split_idx = int(0.8 * len(dataset))
-    train_data = dataset[:split_idx]
-    val_data = dataset[split_idx:]
-    print(f"   Train samples: {len(train_data)} | Val samples: {len(val_data)}")
+    stats: dict = {}
+    dataset = generate_dataset(num_samples=args.samples, seed=args.seed, stats=stats)
+    print(f"   Total unique training examples: {len(dataset)}")
+    print(f"   Rejected candidates: {stats['rejected']}  short of quota: {stats['short']}")
 
     # 2. Train model
     print("\n2. Training Statistical ML Intent & Slot Model...")
-    model = NLUModel()
-    model.fit(train_data)
+    model = train(dataset)
     print(f"   Vocabulary size: {len(model.vocabulary)}")
     print(f"   Known objects: {len(model.known_objects)}")
     print(f"   Known locations: {len(model.known_locations)}")
 
     # 3. Validation evaluation
-    print("\n3. Evaluating on Validation Set...")
-    correct_actions = 0
-    for sample in val_data:
-        pred = model.predict(sample["instruction"])
-        expected = sample["intent"]["action"]
-        if pred["action"] == expected:
-            correct_actions += 1
-
+    print("\n3. Evaluating on fresh examples (same generator, another seed)...")
+    val_data = generate_dataset(num_samples=1500, seed=args.seed + 1000)
+    correct_actions = sum(model.predict(s["instruction"])["action"] == s["intent"]["action"] for s in val_data)
     accuracy = correct_actions / len(val_data)
     print(f"   Validation Action Accuracy: {accuracy * 100:.2f}% ({correct_actions}/{len(val_data)})")
 
     # 4. Save trained model
     output_path = args.output
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    model.save(output_path)
+    save_compact(model, output_path)
     print(f"\n4. Successfully saved trained model to: {output_path.resolve()}")
 
     # 5. Benchmark sample predictions

@@ -3,6 +3,7 @@
 //
 //   ml/models/nora_nlu_model.json   -> priors, per-action feature weights, known objects/locations
 //   ml/src/nora_nlu/model.py        -> commonsense map + explicit-language patterns
+//   ml/src/nora_nlu/language.json, safety_rules.json, object_uses.json -> embedded as they are
 //
 // Runs automatically before `npm run dev` and `npm run build`.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -50,6 +51,7 @@ const patternList = (marker) =>
 const explicit = patternList('_EXPLICIT_WORDS_PATTERNS = [');
 const refusal = patternList('_REFUSAL_PATTERNS = [');
 const screen = patternList('_SCREEN_PATTERNS = [');
+const chatScreen = patternList('_CHAT_SCREEN_PATTERNS = [');
 const unsupported = patternList('_UNSUPPORTED_PATTERNS = [');
 const placeStep = patternList('_PLACE_STEP_PATTERNS = [');
 const selfHarm = patternList('_SELF_HARM_PATTERNS = [');
@@ -64,12 +66,13 @@ if (commonsense.length < 20 || explicit.length < 20) {
 
 const objectUses = JSON.parse(readFileSync(resolve(root, 'ml/src/nora_nlu/object_uses.json'), 'utf8'));
 if (!objectUses.objects?.length || !objectUses.class_words?.length) throw new Error('object_uses.json is empty');
+// Word lists of the understanding layer and the object-hazard rules: the same files model.py loads.
+const language = JSON.parse(readFileSync(resolve(root, 'ml/src/nora_nlu/language.json'), 'utf8'));
+const safety = JSON.parse(readFileSync(resolve(root, 'ml/src/nora_nlu/safety_rules.json'), 'utf8'));
+if (!language.verbs || !safety.tags || !safety.hazards) throw new Error('language.json or safety_rules.json is incomplete');
 
-const r4 = (n) => Math.round(n * 1e4) / 1e4;
-const weights = {};
-for (const [action, w] of Object.entries(model.action_feature_weights)) {
-  weights[action] = Object.fromEntries(Object.entries(w).map(([tok, v]) => [tok, r4(v)]));
-}
+// Weights are kept at full precision so the web scores match Python to 1e-6 (npm run test:parity).
+const weights = model.action_feature_weights;
 
 const out = {
   version: 1,
@@ -78,16 +81,20 @@ const out = {
   action_feature_weights: weights,
   known_objects: model.known_objects,
   known_locations: model.known_locations,
+  need_scorer: model.need_scorer,
   commonsense,
   explicit_patterns: explicit,
   refusal_patterns: refusal,
   screen_patterns: screen,
+  chat_screen_patterns: chatScreen,
   unsupported_patterns: unsupported,
   place_step_patterns: placeStep,
   self_harm_patterns: selfHarm,
   self_harm_intent_patterns: selfHarmIntent,
   injury_report_patterns: injuryReport,
   object_uses: { class_words: objectUses.class_words, stated_words: objectUses.stated_words, objects: objectUses.objects },
+  language,
+  safety,
   unknown_margin: Number(marginM[1])
 };
 

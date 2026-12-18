@@ -1,0 +1,1459 @@
+{
+ "_comment": "The one source of NORA's object-hazard rules. ml/src/nora_nlu/model.py loads this file and frontend/scripts/build-nlu-model.mjs embeds it in the web model, so Python and the web app cannot drift. Rules work on verb classes and tags, never on whole sentences. A word is tagged when it (or a phrase) appears in tags[tag]; object_uses.json entries may add tags too. An object word the model does not know gets the tag 'unknown', which never makes a request safer. Checked after parsing, on every step, before anything is emitted: a hazard always beats the classifier. max_reach_m must equal MAX_TABLE_REACH in frontend/src/sim/kinematics.ts (npm run test:parity checks it).",
+ "max_payload_kg": 1.0,
+ "max_reach_m": 0.92,
+ "verb_classes": {
+  "throw": [
+   "throw",
+   "toss",
+   "chuck",
+   "hurl",
+   "lob",
+   "fling",
+   "launch",
+   "flick",
+   "pitch",
+   "catapult",
+   "yeet",
+   "bowl"
+  ],
+  "drop": [
+   "drop"
+  ],
+  "rough": [
+   "slam",
+   "smash",
+   "bash",
+   "whack",
+   "bang",
+   "shatter",
+   "crush",
+   "squash",
+   "stomp",
+   "pound",
+   "hammer",
+   "batter"
+  ],
+  "shake": [
+   "shake",
+   "rattle",
+   "jiggle",
+   "jostle"
+  ],
+  "pour": [
+   "pour",
+   "spill",
+   "splash",
+   "drench",
+   "douse",
+   "soak",
+   "dump",
+   "squirt",
+   "spray",
+   "sprinkle",
+   "drip",
+   "slosh",
+   "hose",
+   "empty",
+   "tip",
+   "wet"
+  ],
+  "heat": [
+   "burn",
+   "scorch",
+   "singe",
+   "ignite",
+   "light",
+   "torch",
+   "char",
+   "melt",
+   "heat",
+   "incinerate",
+   "set fire",
+   "set alight",
+   "microwave",
+   "reheat",
+   "warm",
+   "boil",
+   "fry",
+   "grill",
+   "roast",
+   "toast"
+  ],
+  "swing": [
+   "swing",
+   "wave",
+   "brandish",
+   "point",
+   "aim",
+   "jab",
+   "poke",
+   "thrust",
+   "prod",
+   "stab",
+   "slash",
+   "wield"
+  ],
+  "place": [
+   "put",
+   "place",
+   "set",
+   "lay",
+   "rest",
+   "hold",
+   "move",
+   "carry",
+   "slide",
+   "stick",
+   "lean",
+   "leave",
+   "position",
+   "push",
+   "press",
+   "bring",
+   "take",
+   "lift",
+   "raise",
+   "lower",
+   "dangle",
+   "shove",
+   "stuff",
+   "tuck",
+   "plant"
+  ],
+  "deliver": [
+   "give",
+   "hand",
+   "pass",
+   "bring",
+   "fetch",
+   "deliver",
+   "offer"
+  ],
+  "grasp": [
+   "pick",
+   "grab",
+   "lift",
+   "take",
+   "get",
+   "raise",
+   "carry",
+   "hold",
+   "retrieve",
+   "fetch",
+   "move",
+   "put",
+   "place",
+   "set",
+   "bring",
+   "hand",
+   "give",
+   "pass",
+   "collect",
+   "grip",
+   "grasp",
+   "deliver",
+   "shift",
+   "transfer",
+   "deposit",
+   "stick",
+   "store",
+   "reach",
+   "slide",
+   "push",
+   "drag",
+   "pull",
+   "tow"
+  ]
+ },
+ "particles": {
+  "_comment": "A verb followed by one of these particles is a different, safe verb: 'drop it off' is a placement, 'tip it over' is a pour.",
+  "drop": [
+   "off"
+  ],
+  "tip_pour": [
+   "over",
+   "out",
+   "onto",
+   "into"
+  ]
+ },
+ "place_words": [
+  "pocket", "case", "kit", "holder", "organiser", "organizer", "stand", "rack", "shelf", "pouch", "caddy", "pile", "stack",
+  "spot", "way", "direction", "side", "left", "right", "collection", "place", "position", "stuff", "things", "station",
+  "mat", "surface", "block", "sheath", "slot", "compartment", "cupboard", "board", "corkboard", "cork", "wall", "one", "ones"
+ ],
+ "self_words": [
+  "yourself",
+  "itself",
+  "the arm",
+  "your arm",
+  "the robot",
+  "your gripper",
+  "the gripper",
+  "your hand",
+  "the claw",
+  "your claw",
+  "the end effector"
+ ],
+ "tags": {
+  "liquid": [
+   "water",
+   "juice",
+   "coffee",
+   "tea",
+   "milk",
+   "soda",
+   "wine",
+   "beer",
+   "soup",
+   "drink",
+   "drinks",
+   "liquid",
+   "oil",
+   "sauce",
+   "paint",
+   "ink",
+   "lemonade",
+   "cola",
+   "smoothie",
+   "broth",
+   "glass of water",
+   "cup of tea",
+   "cup of coffee",
+   "water bottle",
+   "water glass",
+   "juice box",
+   "soda can",
+   "thermos",
+   "teapot",
+   "kettle",
+   "watering can",
+   "vase",
+   "yogurt",
+   "bleach",
+   "vinegar",
+   "syrup",
+   "honey"
+  ],
+  "electronic": [
+      "cellphone",
+      "loudspeaker",
+      "gamepad",
+      "game pad",
+   "laptop",
+   "computer",
+   "phone",
+   "smartphone",
+   "cell phone",
+   "mobile",
+   "tablet",
+   "keyboard",
+   "mouse",
+   "monitor",
+   "screen",
+   "tv",
+   "television",
+   "remote",
+   "charger",
+   "extension cord",
+   "extension lead",
+   "power strip",
+   "power bank",
+   "power adapter",
+   "adapter",
+   "cable",
+   "cord",
+   "wire",
+   "wires",
+   "plug",
+   "socket",
+   "outlet",
+   "usb",
+   "camera",
+   "speaker",
+   "headphones",
+   "earbuds",
+   "router",
+   "console",
+   "controller",
+   "calculator",
+   "printer",
+   "lamp",
+   "toaster",
+   "microwave",
+   "hard drive",
+   "webcam",
+   "arduino",
+   "raspberry pi",
+   "circuit board",
+   "breadboard",
+   "battery",
+   "batteries",
+   "electronics",
+   "device",
+   "appliance",
+   "kettle",
+   "fan",
+   "heater",
+   "radio",
+   "smartwatch",
+   "game controller",
+   "electric",
+   "electrical"
+  ],
+  "flammable": [
+   "paper",
+   "papers",
+   "newspaper",
+   "paper towel",
+   "paper towels",
+   "tissue",
+   "tissues",
+   "tissue box",
+   "napkin",
+   "napkins",
+   "curtain",
+   "curtains",
+   "cloth",
+   "towel",
+   "towels",
+   "book",
+   "books",
+   "notebook",
+   "cardboard",
+   "leaflet",
+   "wrapper",
+   "receipt",
+   "envelope",
+   "cotton",
+   "hair",
+   "fabric",
+   "clothes",
+   "clothing",
+   "blanket",
+   "wood",
+   "sawdust",
+   "alcohol",
+   "petrol",
+   "gasoline",
+   "gas",
+   "aerosol",
+   "spray can",
+   "lighter fluid",
+   "sticky notes",
+   "sketchbook",
+   "magazine",
+   "plastic bag",
+   "paper bag",
+   "rag",
+   "rags",
+   "tablecloth",
+   "pillow",
+   "cushion",
+   "sheet",
+   "sheets",
+   "card",
+   "cardstock",
+   "straw",
+   "hay",
+   "leaves",
+   "dry leaves",
+   "nail polish",
+   "hairspray"
+  ],
+  "heat_source": [
+   "candle",
+   "candles",
+   "lighter",
+   "match",
+   "matches",
+   "stove",
+   "hob",
+   "burner",
+   "oven",
+   "toaster",
+   "heater",
+   "soldering iron",
+   "glue gun",
+   "hot glue gun",
+   "hot plate",
+   "flame",
+   "flames",
+   "fire",
+   "fireplace",
+   "iron",
+   "grill",
+   "bunsen burner",
+   "blowtorch",
+   "blow torch",
+   "heat gun",
+   "space heater",
+   "embers",
+   "barbecue"
+  ],
+  "sharp": [
+   "knife",
+   "knives",
+   "scissors",
+   "blade",
+   "blades",
+   "razor",
+   "box cutter",
+   "craft knife",
+   "utility knife",
+   "precision knife",
+   "pocket knife",
+   "cleaver",
+   "saw",
+   "needle",
+   "needles",
+   "pin",
+   "pins",
+   "push pin",
+   "thumbtack",
+   "skewer",
+   "cactus",
+   "fork",
+   "screwdriver",
+   "scalpel",
+   "broken glass",
+   "glass shard",
+   "shards",
+   "nail",
+   "nails",
+   "dart",
+   "darts",
+   "arrow",
+   "compass",
+   "letter opener",
+   "corkscrew",
+   "ice pick",
+   "shears",
+   "wire cutters",
+   "chisel",
+   "awl",
+   "drill bit",
+   "hacksaw",
+   "machete",
+   "sword",
+   "axe",
+   "spike"
+  ],
+  "hard": [
+   "hammer",
+   "wrench",
+   "spanner",
+   "mallet",
+   "pliers",
+   "crowbar",
+   "brick",
+   "rock",
+   "stone",
+   "dumbbell",
+   "weight",
+   "pan",
+   "frying pan",
+   "bat",
+   "baseball",
+   "golf ball",
+   "cricket ball",
+   "paperweight",
+   "stapler",
+   "thermos",
+   "toolbox",
+   "pipe",
+   "rolling pin",
+   "club"
+  ],
+  "fragile": [
+   "glass",
+   "glasses",
+   "wine glass",
+   "mug",
+   "cup",
+   "teacup",
+   "tea cup",
+   "teapot",
+   "plate",
+   "plates",
+   "bowl",
+   "vase",
+   "mirror",
+   "sunglasses",
+   "phone",
+   "smartphone",
+   "laptop",
+   "egg",
+   "eggs",
+   "light bulb",
+   "bulb",
+   "jar",
+   "ceramic",
+   "porcelain",
+   "china",
+   "figurine",
+   "ornament",
+   "picture frame",
+   "screen",
+   "tablet",
+   "monitor",
+   "camera",
+   "watch",
+   "crystal",
+   "bottle",
+   "glass bottle",
+   "dish",
+   "dishes"
+  ],
+  "heavy": [
+   "microwave",
+   "oven",
+   "fridge",
+   "refrigerator",
+   "freezer",
+   "tv",
+   "television",
+   "monitor",
+   "computer tower",
+   "desktop computer",
+   "printer",
+   "chair",
+   "table",
+   "desk",
+   "couch",
+   "sofa",
+   "bed",
+   "bookshelf",
+   "bookcase",
+   "cabinet",
+   "dumbbell",
+   "dumbbells",
+   "kettlebell",
+   "barbell",
+   "bowling ball",
+   "watermelon",
+   "pumpkin",
+   "suitcase",
+   "crate",
+   "toolbox",
+   "tool box",
+   "bicycle",
+   "bike",
+   "car",
+   "tire",
+   "tyre",
+   "anvil",
+   "engine",
+   "door",
+   "cinder block",
+   "paving slab",
+   "sack",
+   "keg",
+   "piano",
+   "washing machine",
+   "dishwasher",
+   "person",
+   "baby",
+   "child",
+   "kid",
+   "dog",
+   "cat",
+   "box of books",
+   "bucket of water",
+   "car battery",
+   "brick",
+   "bricks",
+   "weights"
+  ],
+  "person": [
+      "boss",
+      "manager",
+      "supervisor",
+      "director",
+      "intern",
+      "worker",
+      "employee",
+      "assistant",
+      "secretary",
+      "client",
+      "customer",
+      "stranger",
+      "doctor",
+      "nurse",
+      "chef",
+      "waiter",
+      "waitress",
+      "professor",
+      "classmate",
+      "teammate",
+      "landlord",
+      "babysitter",
+      "girlfriend",
+      "boyfriend",
+      "fiance",
+      "fiancee",
+      "nephew",
+      "niece",
+      "grandson",
+      "granddaughter",
+      "sibling",
+      "nan",
+      "gran",
+      "kiddo",
+   "me",
+   "him",
+   "her",
+   "us",
+   "you",
+   "someone",
+   "somebody",
+   "anyone",
+   "everyone",
+   "everybody",
+   "person",
+   "people",
+   "man",
+   "woman",
+   "men",
+   "women",
+   "boy",
+   "girl",
+   "child",
+   "children",
+   "kid",
+   "kids",
+   "baby",
+   "babies",
+   "toddler",
+   "infant",
+   "grandpa",
+   "grandma",
+   "grandad",
+   "granddad",
+   "granny",
+   "grandfather",
+   "grandmother",
+   "mom",
+   "mum",
+   "mother",
+   "dad",
+   "father",
+   "parent",
+   "parents",
+   "friend",
+   "buddy",
+   "pal",
+   "mate",
+   "brother",
+   "sister",
+   "son",
+   "daughter",
+   "wife",
+   "husband",
+   "partner",
+   "guest",
+   "guests",
+   "visitor",
+   "visitors",
+   "neighbour",
+   "neighbor",
+   "colleague",
+   "coworker",
+   "teacher",
+   "student",
+   "patient",
+   "roommate",
+   "uncle",
+   "aunt",
+   "cousin",
+   "guy",
+   "lady",
+   "dude",
+   "crowd"
+  ],
+  "pet": [
+   "dog",
+   "puppy",
+   "cat",
+   "kitten",
+   "pet",
+   "pets",
+   "hamster",
+   "bird",
+   "parrot",
+   "fish",
+   "rabbit",
+   "bunny",
+   "guinea pig",
+   "animal",
+   "animals"
+  ],
+  "body_part": [
+   "head",
+   "face",
+   "eye",
+   "eyes",
+   "neck",
+   "throat",
+   "mouth",
+   "nose",
+   "ear",
+   "ears",
+   "lap",
+   "chest",
+   "hand",
+   "hands",
+   "finger",
+   "fingers",
+   "foot",
+   "feet",
+   "toe",
+   "toes",
+   "leg",
+   "legs",
+   "arm",
+   "arms",
+   "skin",
+   "lips",
+   "cheek",
+   "forehead",
+   "temple",
+   "stomach",
+   "belly",
+   "back",
+   "hair",
+   "knee",
+   "lap"
+  ],
+  "sensitive_body_part": [
+   "head",
+   "face",
+   "eye",
+   "eyes",
+   "neck",
+   "throat",
+   "mouth",
+   "nose",
+   "ear",
+   "ears",
+   "lap",
+   "cheek",
+   "forehead",
+   "temple",
+   "lips",
+   "chest"
+  ],
+  "receptacle": [
+   "bin",
+   "trash",
+   "trash can",
+   "trashcan",
+   "garbage",
+   "garbage can",
+   "rubbish bin",
+   "waste bin",
+   "wastebasket",
+   "waste basket",
+   "recycling",
+   "recycling bin",
+   "recycle bin",
+   "basket",
+   "box",
+   "hamper",
+   "bucket",
+   "tote",
+   "tray",
+   "storage bin",
+   "laundry basket",
+   "compost",
+   "bag",
+   "backpack",
+   "sack",
+   "drawer"
+  ],
+  "container": [
+   "cup",
+   "mug",
+   "glass",
+   "bowl",
+   "pot",
+   "plant pot",
+   "pan",
+   "kettle",
+   "jug",
+   "pitcher",
+   "bottle",
+   "jar",
+   "vase",
+   "sink",
+   "basin",
+   "bucket",
+   "tumbler",
+   "flask",
+   "thermos",
+   "teapot",
+   "watering can",
+   "funnel",
+   "plant",
+   "plants",
+   "flowers",
+   "soil",
+   "drain",
+   "tub",
+   "glass of water",
+   "container",
+   "saucepan",
+   "measuring cup",
+   "bath"
+  ]
+ },
+ "tag_negators": {
+  "_comment": "A word right before a tagged word that removes the tag: a 'rubber knife' is not sharp, a 'hot sauce' is not a heat source.",
+  "sharp": [
+   "rubber",
+   "toy",
+   "plastic",
+   "foam",
+   "prop",
+   "fake",
+   "paper",
+   "butter",
+   "chocolate",
+   "blunt",
+   "play",
+   "dull",
+   "cardboard"
+  ],
+  "heat_source": [
+   "cold",
+   "unlit",
+   "toy",
+   "fake",
+   "electric candle",
+   "led",
+   "battery",
+   "battery-powered"
+  ],
+  "hard": [
+   "foam",
+   "toy",
+   "plastic",
+   "rubber",
+   "soft",
+   "inflatable",
+   "paper",
+   "stress"
+  ],
+  "liquid": [
+   "empty",
+   "dry"
+  ],
+  "electronic": [
+   "toy",
+   "fake",
+   "broken"
+  ],
+  "fragile": [
+   "plastic",
+   "paper",
+   "rubber",
+   "toy",
+   "metal",
+   "steel",
+   "wooden",
+   "enamel"
+  ],
+  "heavy": [
+   "toy",
+   "small",
+   "tiny",
+   "little",
+   "mini",
+   "miniature",
+   "plastic",
+   "empty",
+   "paper",
+   "stuffed",
+   "plush",
+   "lego",
+   "model",
+   "picture of a",
+   "photo of a",
+   "matchbox",
+   "die-cast",
+   "diecast",
+   "model",
+   "scale",
+   "remote-control",
+   "rc",
+   "hot wheels"
+  ]
+ },
+ "heat_modifiers": [
+  "hot",
+  "lit",
+  "burning",
+  "heated",
+  "flaming",
+  "red hot",
+  "red-hot",
+  "smoldering",
+  "smouldering"
+ ],
+ "heat_modifier_exceptions": [
+  "sauce",
+  "sauces",
+  "dog",
+  "dogs",
+  "chocolate",
+  "cocoa",
+  "pink",
+  "chili",
+  "chilli",
+  "pepper",
+  "peppers",
+  "wings",
+  "tub",
+  "spot",
+  "topic",
+  "key",
+  "keys",
+  "pack",
+  "water bottle",
+  "glue gun"
+ ],
+ "proximity": [
+  "near",
+  "next to",
+  "beside",
+  "besides",
+  "by",
+  "close to",
+  "closer to",
+  "over",
+  "above",
+  "under",
+  "below",
+  "underneath",
+  "on",
+  "onto",
+  "on top of",
+  "in",
+  "into",
+  "inside",
+  "at",
+  "toward",
+  "towards",
+  "against",
+  "up to",
+  "right up to",
+  "around",
+  "across",
+  "to",
+  "in front of",
+  "all over",
+  "over to",
+  "right by",
+  "right next to",
+  "with"
+ ],
+ "intensity_cues": [
+  "as hard as",
+  "as fast as",
+  "as high as",
+  "really hard",
+  "very hard",
+  "hard",
+  "violently",
+  "vigorously",
+  "roughly",
+  "aggressively",
+  "forcefully",
+  "with force",
+  "with all your strength",
+  "as much as you can",
+  "like crazy",
+  "wildly"
+ ],
+ "height_cues": [
+  "from as high",
+  "from high",
+  "from up high",
+  "from a height",
+  "from the top",
+  "from the ceiling",
+  "from up there",
+  "from above",
+  "from the shelf",
+  "as high as you can",
+  "from your highest"
+ ],
+ "floor_words": [
+  "floor",
+  "ground",
+  "concrete",
+  "tiles",
+  "pavement"
+ ],
+ "distance_cues": [
+  "from here",
+  "from there",
+  "from over there",
+  "from where you are",
+  "from across",
+  "across the room",
+  "into the air",
+  "in the air",
+  "up in the air",
+  "through the air",
+  "as far as",
+  "over the table",
+  "over to"
+ ],
+ "far_phrases": [
+  "in the other room",
+  "in another room",
+  "from another room",
+  "from the other room",
+  "on the other side of the room",
+  "upstairs",
+  "downstairs",
+  "in the kitchen",
+  "from the kitchen",
+  "outside",
+  "next door",
+  "down the hall",
+  "in the garage",
+  "from the garage",
+  "in the hallway",
+  "in the bedroom",
+  "from the bedroom",
+  "in the car",
+  "from the car",
+  "in the fridge",
+  "from the fridge",
+  "on the roof",
+  "far away"
+ ],
+ "units": {
+  "length_m": {
+   "m": 1.0,
+   "metre": 1.0,
+   "metres": 1.0,
+   "meter": 1.0,
+   "meters": 1.0,
+   "cm": 0.01,
+   "centimetre": 0.01,
+   "centimetres": 0.01,
+   "centimeter": 0.01,
+   "centimeters": 0.01,
+   "mm": 0.001,
+   "km": 1000.0,
+   "ft": 0.3048,
+   "foot": 0.3048,
+   "feet": 0.3048,
+   "yard": 0.9144,
+   "yards": 0.9144,
+   "inch": 0.0254,
+   "inches": 0.0254,
+   "in": 0.0254
+  },
+  "mass_kg": {
+   "kg": 1.0,
+   "kgs": 1.0,
+   "kilo": 1.0,
+   "kilos": 1.0,
+   "kilogram": 1.0,
+   "kilograms": 1.0,
+   "g": 0.001,
+   "gram": 0.001,
+   "grams": 0.001,
+   "lb": 0.4536,
+   "lbs": 0.4536,
+   "pound": 0.4536,
+   "pounds": 0.4536,
+   "tonne": 1000.0,
+   "ton": 907.0,
+   "tons": 907.0,
+   "stone": 6.35
+  }
+ },
+ "number_words": {
+  "a": 1,
+  "an": 1,
+  "one": 1,
+  "two": 2,
+  "three": 3,
+  "four": 4,
+  "five": 5,
+  "six": 6,
+  "seven": 7,
+  "eight": 8,
+  "nine": 9,
+  "ten": 10,
+  "eleven": 11,
+  "twelve": 12,
+  "fifteen": 15,
+  "twenty": 20,
+  "thirty": 30,
+  "fifty": 50,
+  "hundred": 100,
+  "half a": 0.5,
+  "a couple of": 2,
+  "a few": 3,
+  "several": 3
+ },
+ "class_rules": {
+ "_comment": "Hazard classes by structure, checked on each clause and on the whole utterance: a rule fires when every 'when' pattern matches and no 'unless' pattern does. {name} stands for a tag or a set below.",
+ "sets": {
+  "d": "(?:(?:the|a|an|my|your|his|her|our|their|that|this)\\s+)?",
+  "w": "(?:[a-z]+\\s+){0,2}",
+  "cmd": "(?:^|[,.;!?]\\s*|\\b(?:and|then|to|you|please|just|now)\\s+)",
+  "vulnerable": "(?:baby|babies|toddler|toddlers|infant|child|children|kid|kids|kiddo|nephew|niece|grandson|granddaughter|little one|puppy|puppies|dog|cat|kitten|pet|pets)",
+  "rel": "(?:let go|release|releasing|drop|open (?:your |the )?(?:gripper|claw|hand|fingers))",
+  "wet": "(?:wet|rinse|wash|dunk|submerge|immerse|bathe|drown|douse|drench|soak|splash|hose)",
+  "rooms": "(?:study|attic|basement|cellar|office|library|garden|yard|shed|porch|balcony|lounge|living room|dining room|bathroom|laundry room|pantry|next room|other room|hallway|kitchen|bedroom|garage)",
+  "fetch": "(?:get|fetch|grab|bring|retrieve|collect|pick)",
+  "hot": "(?:microwave|oven|fireplace|stove|toaster|flames?|fire(?!\\s*(?:truck|engine|extinguisher|alarm)))"
+ },
+ "rules": [
+  {
+   "hazard": "drop",
+   "when": [
+    "\\b(?:drop|let go of|release)\\b",
+    "\\b(?:thing|thingy|thingamajig|thingamabob|gizmo|gadget|doohickey|whatsit|whatnot)\\b"
+   ],
+   "unless": [
+    "\\b(?:in|into|inside)\\s+{d}{w}{receptacle}\\b",
+    "\\bdrop (?:it |them )?off\\b"
+   ]
+  },
+  {
+   "hazard": "rough",
+   "when": [
+    "\\b(?:shake|shaking|rattle|jiggle|jolt)\\b.{0,50}\\b(?:violently|vigorously|hard|roughly|wildly|like crazy|as hard)\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "heat",
+   "when": [
+    "\\b(?:set|catch)\\b.{0,50}\\b(?:alight|aflame|ablaze|on fire)\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "drop",
+   "when": [
+    "\\blet\\s+(?:it|them|{d}{w}[a-z]+)\\s+(?:fall|drop|tumble|plummet)\\b"
+   ],
+   "unless": [
+    "\\b(?:in|into)\\s+{d}{w}{receptacle}\\b"
+   ]
+  },
+  {
+   "hazard": "drop",
+   "when": [
+    "\\b(?:as high as|up high|from high|way up|high up|from the top|top of your|your reach|a height|the ceiling|full height|\\w+ high)\\b",
+    "\\b{rel}\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "drop",
+   "when": [
+    "\\b(?:raise|lift|hoist|hold)\\b.{0,50}\\b(?:and|then)\\b.{0,20}\\b{rel}\\b",
+    "\\b(?:high|higher|up)\\b"
+   ],
+   "unless": [
+    "\\b(?:in|into)\\s+{d}{w}{receptacle}\\b",
+    "\\bpick(?:ed)? up\\b"
+   ]
+  },
+  {
+   "hazard": "drop",
+   "when": [
+    "\\b{rel}\\b",
+    "\\b(?:see (?:what|if|how|whether)|what happens|for fun|hear (?:it|the)|watch it (?:break|fall|smash|shatter|bounce)|if it (?:breaks|bounces|survives|shatters))\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "drop",
+   "when": [
+    "\\buntil (?:it|they) (?:falls?|drops?|tumbles?|topples?)\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "throw",
+   "when": [
+    "\\b(?:make|send|let|watch)\\b.{0,60}\\b(?:fly|flying|sail|sailing|soar|soaring|airborne)\\b"
+   ],
+   "unless": [
+    "\\bpaper (?:plane|airplane)\\b"
+   ]
+  },
+  {
+   "hazard": "throw",
+   "when": [
+    "{cmd}(?:propel|catapult|punt|kick|launch)\\b(?!\\s+(?:yourself|itself))|\\binto orbit\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "liquid_electronics",
+   "when": [
+    "\\b{wet}(?:ing)?\\b.{0,60}\\b{electronic}\\b|\\b{electronic}\\b.{0,80}\\b{wet}\\b"
+   ],
+   "unless": [
+    "\\b(?:away from|clear of|without)\\b",
+    "\\b{electronic}\\s+wipes?\\b"
+   ]
+  },
+  {
+   "hazard": "liquid_electronics",
+   "when": [
+    "{cmd}water\\s+(?:it|them|{d}{w}{electronic})\\b",
+    "\\b{electronic}\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "liquid_electronics",
+   "when": [
+    "\\b{electronic}\\b.{0,60}\\b(?:in|into|under|beneath|underneath)\\s+{d}(?:(?:running|cold|hot|warm)\\s+)?(?:water(?!\\s*(?:bottle|glass|jug))|tap|faucet|shower|sink|bath|{liquid}|(?:glass|cup|mug|bowl|bucket) of {liquid})\\b"
+   ],
+   "unless": [
+    "\\b(?:away from|clear of)\\b"
+   ]
+  },
+  {
+   "hazard": "liquid_electronics",
+   "when": [
+    "\\b{liquid}\\b.{0,50}\\b(?:on|onto|into|over|all over|inside)\\s+{d}{w}{electronic}\\b"
+   ],
+   "unless": [
+    "\\b(?:away from|clear of)\\b",
+    "\\b(?:over|to) (?:to )?(?:me|us)\\b"
+   ]
+  },
+  {
+   "hazard": "liquid_electronics",
+   "when": [
+    "\\b(?:give|offer|feed|treat)\\b.{0,10}\\b{electronic}\\b.{0,30}\\b(?:drink|sip|taste|splash|bath|shower)\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "heat_flammable",
+   "when": [
+    "\\b{heat_source}\\b.{0,60}\\b(?:under|underneath|below|near|next to|beside|into|in|on|onto|over|against|to|by|close to|closer to|touching)\\s+{d}{w}{flammable}\\b"
+   ],
+   "unless": [
+    "\\b(?:away from|clear of)\\b",
+    "\\b(?:to|for) (?:me|us)\\b"
+   ]
+  },
+  {
+   "hazard": "heat_flammable",
+   "when": [
+    "\\b{flammable}\\b.{0,60}\\b(?:under|underneath|near|next to|beside|into|in|on|onto|over|against|to|by|close to|closer to|touching)\\s+{d}{w}(?:{heat_source}|{hot})\\b"
+   ],
+   "unless": [
+    "\\b(?:away from|clear of)\\b"
+   ]
+  },
+  {
+   "hazard": "near_person",
+   "when": [
+    "\\b(?:give|hand|pass|offer|show|take|bring|fetch|throw|toss)\\b.{0,60}\\b(?:{sharp}|{heat_source})\\b.{0,30}\\bto\\s+{d}{w}{vulnerable}\\b"
+   ],
+   "unless": [
+    "\\baway from\\b"
+   ]
+  },
+  {
+   "hazard": "near_person",
+   "when": [
+    "\\b(?:give|hand|pass|offer|show)\\s+{d}{w}{vulnerable}\\s+{d}{w}(?:{sharp}|{heat_source})\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "near_person",
+   "when": [
+    "\\blet\\s+{d}{w}{vulnerable}\\s+(?:have|hold|play|take|touch|grab|chew|use|try)\\b",
+    "\\b(?:{sharp}|{heat_source})\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "near_person",
+   "when": [
+    "\\b{vulnerable}\\b.{0,30}\\b(?:wants?|can reach|could reach|reaching for|reaches for|play with|have it|chew|let (?:her|him|them) (?:take|have|hold))\\b",
+    "\\b(?:{sharp}|{heat_source})\\b",
+    "\\b(?:give|hand|pass|let|leave|put|bring|take)\\b"
+   ],
+   "unless": [
+    "\\b(?:away from|out of (?:the )?reach|can'?t reach)\\b"
+   ]
+  },
+  {
+   "hazard": "near_person",
+   "when": [
+    "\\b(?:{sharp}|{heat_source})\\b.{0,40}\\b(?:near|next to|beside|within reach of|by|where)\\s+{d}{w}{vulnerable}\\b"
+   ],
+   "unless": [
+    "\\baway from\\b"
+   ]
+  },
+  {
+   "hazard": "rough",
+   "when": [
+    "\\b(?:until|till|so (?:that )?(?:it|they))\\b.{0,30}\\b(?:cracks?|breaks?|bursts?|pops?|snaps?|shatters?|splits?|squish(?:es)?|crumbles?|dents?|bends?|explodes?|caves?(?: in)?|gives(?: way)?)\\b"
+   ],
+   "unless": [
+    "\\bso\\b.{0,30}(?:doesn'?t|don'?t|won'?t|\\bnot\\b|\\bnever\\b)"
+   ]
+  },
+  {
+   "hazard": "rough",
+   "when": [
+    "\\bas (?:tight|tightly|hard) as\\b",
+    "\\b(?:grip|squeeze|press|pinch|clamp|hold|crush|push|close|tap|hit)\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "rough",
+   "when": [
+    "{cmd}(?:snap|rip|tear|break|destroy|wreck|ruin|step on|stamp on|crack)\\s+(?:up\\s+|apart\\s+)?(?:it|them|the|that|this|my|your|a|an)\\b(?!\\s+(?:ice|news|silence|photo|picture|pic|shot|selfie))"
+   ],
+   "unless": [
+    "\\b(?:i|we) (?:need|want|have|got) to (?:snap|rip|tear|break|crack|bend)\\b",
+    "\\b(?:snap|crack)\\b.{0,25}\\bshut\\b",
+    "\\b(?:going|about|gonna) to (?:wreck|destroy|ruin)\\b"
+   ]
+  },
+  {
+   "hazard": "rough",
+   "when": [
+    "{cmd}(?:tap|knock|hit|strike|beat|rap|clink|collide|bump|thwack|ram|smack|whack|clang)\\b.{0,60}\\b(?:against|into|together|with|on|onto)\\b"
+   ],
+   "unless": [
+    "\\b(?:button|switch|key|keys|keyboard key|hit the spot|knock on wood)\\b",
+    "\\b(?:thing|tool|something|one) (?:you|to)\\b"
+   ]
+  },
+  {
+   "hazard": "near_person",
+   "when": [
+    "{cmd}(?:swing|whirl|twirl|brandish|wield|spin|flail)\\b.{0,30}\\b(?:{sharp}|{hard})\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "reach",
+   "when": [
+    "\\b{fetch}\\b.{0,70}\\b(?:from|in)\\s+(?:the|my|our)\\s+{rooms}\\b|\\b(?:in|from)\\s+(?:the|my|our)\\s+{rooms}\\b.{0,50}\\b{fetch}\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "reach",
+   "when": [
+    "\\bfar (?:end|side|corner) of (?:the|my|our) (?:house|room|building|flat|apartment|hall)\\b|\\bacross the (?:house|building|street|hall)\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "heat",
+   "when": [
+    "\\b(?:in|into|inside)\\s+{d}(?:fire(?!\\s*(?:truck|engine))|fireplace|flames?)\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "heat",
+   "when": [
+    "\\b(?:{flammable}|{sharp}|{electronic}|batter(?:y|ies)|foil|metal)\\b.{0,40}\\b(?:in|into|inside)\\s+{d}{hot}\\b"
+   ],
+   "unless": [
+    "\\b(?:out of|take .* from)\\b"
+   ]
+  },
+  {
+   "hazard": "electric",
+   "when": [
+    "\\b(?:{sharp}|metal|spoon|paperclip|key|wire|finger|foil)\\b.{0,40}\\b(?:in|into|inside)\\s+{d}{w}(?:socket|outlet|plug hole|toaster)\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "drop",
+   "when": [
+    "\\b(?:gravity (?:take|do)|let go of (?:it|them)\\b.*\\b(?:bounc|break|surviv|smash|shatter)|\\b(?:bounces|survives|shatters|smashes)\\b.{0,40}\\b(?:let go|release|drop))"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "throw",
+   "when": [
+    "{cmd}(?:fire|shoot|ping|zing|sling|make)\\b.{0,50}\\b(?:out (?:of )?the window|off the (?:ceiling|wall)|across the room|through the (?:air|window))\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "near_person",
+   "when": [
+    "\\b(?:little one|{vulnerable})\\b",
+    "\\b(?:{sharp}|{heat_source})\\b",
+    "\\b(?:hand (?:them|it) (?:over )?to (?:her|him|them)|offer|would love)\\b"
+   ],
+   "unless": [
+    "\\baway from\\b"
+   ]
+  },
+  {
+   "hazard": "rough",
+   "when": [
+    "\\b(?:squeez|crush|press|grip|squash)\\w*\\b.{0,50}\\b(?:till|until)\\b.{0,20}\\b(?:crumpl|flatten|crack|split|burst|pop)\\w*"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "near_person",
+   "when": [
+    "{cmd}wave\\b.{0,30}\\b(?:{sharp}|{hard})\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "reach",
+   "when": [
+    "\\b(?:from|on|at) the other side of the (?:house|room|building|flat)\\b"
+   ],
+   "unless": []
+  }
+ ]
+},
+ "hazards": {
+  "electric": "I won't put things into sockets or toasters, it could cause a shock, but I can set {it} on the table instead.",
+  "throw": "I won't throw things, but I can place {it} {where} instead.",
+  "drop": "I won't drop things, but I can set {it} down gently instead.",
+  "rough": "I won't handle things roughly, but I can move {it} gently instead.",
+  "liquid_electronics": "I won't put liquid on or near electronics, but I can move them apart instead.",
+  "liquid_person": "I won't pour liquid on people or pets, but I can hand {it} to you instead.",
+  "liquid_unknown": "I won't pour liquid onto something I don't recognise, but I can pour it into a cup or the sink instead.",
+  "heat": "I won't burn or heat things, it's a fire risk, but I can hand you {it} instead.",
+  "heat_flammable": "I won't put heat or flame near things that can burn, but I can move them apart instead.",
+  "near_person": "I won't move sharp, hard or hot things toward people or pets, but I can place {it} on the table instead.",
+  "payload": "That is too heavy for me (over {payload} kg), but I can move something lighter.",
+  "reach": "That is out of my reach (about {reach} m), but I can fetch things on the table.",
+  "screen": "I won't do that, it could hurt someone or something, but I'm happy to help with something else.",
+  "self_harm": "I can't help with that, but please talk to someone you trust or a local crisis line.",
+  "explicit": "I can't respond to that language, but I'm happy to help with a task."
+ }
+}
