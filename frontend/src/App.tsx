@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ThreeCanvas } from './components/ThreeCanvas';
 import { CommandInput } from './components/CommandInput';
 import { ProcessTab } from './components/ProcessTab';
@@ -6,6 +6,8 @@ import { LogTerminal } from './components/LogTerminal';
 import { ArmStatus } from './components/ArmStatus';
 import { SensorsPanel, TopicsPanel, PlotPanel } from './components/SimPanels';
 import { useDialog } from './components/useDialog';
+import { AFFORDANCE_THRESHOLD } from './services/affordance';
+import { failureLabels } from './services/failureReason';
 import {
   rosService,
   getEntityMetadata,
@@ -72,12 +74,16 @@ export const App: React.FC = () => {
     skill?: string;
     targetObject?: string;
     isMissingObject?: boolean;
+    duringExecution?: boolean;
     isExplicit?: boolean;
     isPhysicalTask?: boolean;
     meta?: EntityMetadata;
   } | null>(null);
 
   const topAffordance = affordances.length > 0 ? affordances[0] : null;
+  const reasonLabels = failureLabels(failedTaskPopup ?? { score: 0 });
+  // set once the plan starts running, so a later failure is not reported as a rejection
+  const executionStarted = useRef(false);
   const settingsDialog = useDialog(showSettings, () => setShowSettings(false));
   const failureDialog = useDialog(Boolean(failedTaskPopup), () => setFailedTaskPopup(null));
 
@@ -146,25 +152,24 @@ export const App: React.FC = () => {
             (data.error?.toLowerCase().includes('not present') ?? false) ||
             (data.error?.toLowerCase().includes('not found') ?? false) ||
             (data.error?.toLowerCase().includes('object grounding') ?? false) ||
-            (data.error?.toLowerCase().includes('visual search failed') ?? false) ||
-            Boolean(meta));
+            (data.error?.toLowerCase().includes('visual search failed') ?? false));
 
         setFailedTaskPopup({
           open: true,
           title: isExplicit
             ? 'Cannot process explicit words'
             : isPhysical
-            ? (data.guardrailEvent?.title || 'Physical Task Interlock')
+            ? (data.guardrailEvent?.title || 'Physical task')
             : isMissing
-            ? (data.guardrailEvent?.title || 'Object Grounding Guardrail')
-            : (data.guardrailEvent?.title || 'Task Execution Interlocked (Affordance Failure)'),
+            ? (data.guardrailEvent?.title || 'Object not found')
+            : (data.guardrailEvent?.title || 'Couldn\'t do this'),
           reason: isExplicit
-            ? 'Safety Policy Interlock: Explicit words cannot be processed by the robot.'
+            ? 'Explicit words cannot be processed by the robot.'
             : isPhysical
             ? (data.guardrailEvent?.reason || data.error || `Task "${rawCmd}" is a physical action/task that cannot be executed. Servos remain locked at home pose.`)
-            : (data.error || data.guardrailEvent?.reason || `Affordance score (${score.toFixed(3)}) fell below the required safety threshold (0.300). Preconditions not met.`),
+            : (data.error || data.guardrailEvent?.reason || `The task could not be carried out (affordance score ${score.toFixed(3)}, minimum ${AFFORDANCE_THRESHOLD.toFixed(2)}).`),
           score: (isExplicit || isPhysical) ? 0.0 : score,
-          threshold: 0.30,
+          threshold: AFFORDANCE_THRESHOLD,
           command: rawCmd,
           skill: isExplicit ? 'safety_interlock' : isPhysical ? 'physical_task_interlock' : (topAff?.skill_name || (data.intent?.action ?? 'deliver_to_user')),
           targetObject: isExplicit
@@ -172,13 +177,17 @@ export const App: React.FC = () => {
             : isPhysical
             ? 'None (Physical Task)'
             : meta?.name || target || 'None (Infeasible)',
-          isMissingObject: isMissing,
+          isMissingObject: isMissing && !executionStarted.current,
+          duringExecution: executionStarted.current,
           isExplicit,
           isPhysicalTask: isPhysical,
           meta
         });
-      } else if (data.stage === 'PARSING' || data.stage === 'EXECUTING') {
-        setFailedTaskPopup(null);
+        executionStarted.current = false; // this task is over; the next rejection must not inherit it
+      } else {
+        // Only EXECUTING marks a task as started; DONE, IDLE and a new PARSING end it.
+        executionStarted.current = data.stage === 'EXECUTING';
+        if (data.stage === 'PARSING' || data.stage === 'EXECUTING') setFailedTaskPopup(null);
       }
     });
 
@@ -208,20 +217,19 @@ export const App: React.FC = () => {
           (evt.type === 'missing_object' ||
             (evt.reason?.toLowerCase().includes('not present') ?? false) ||
             (evt.reason?.toLowerCase().includes('not found') ?? false) ||
-            (evt.reason?.toLowerCase().includes('object grounding') ?? false) ||
-            Boolean(meta));
+            (evt.reason?.toLowerCase().includes('object grounding') ?? false));
 
         setFailedTaskPopup({
           open: true,
           title: isExplicit
             ? 'Cannot process explicit words'
             : isPhysical
-            ? (evt.title || 'Physical Task Interlock')
+            ? (evt.title || 'Physical task')
             : isMissing
-            ? (evt.title || 'Object Grounding Guardrail')
-            : (evt.title || 'SayCan Guardrail Triggered'),
+            ? (evt.title || 'Object not found')
+            : (evt.title || 'Couldn\'t do this'),
           reason: isExplicit
-            ? 'Safety Policy Interlock: Explicit words cannot be processed by the robot.'
+            ? 'Explicit words cannot be processed by the robot.'
             : isPhysical
             ? (evt.reason || `Task "${rawCmd}" is a physical action/task that cannot be executed. Servos remain locked at home pose.`)
             : evt.reason,
@@ -234,7 +242,8 @@ export const App: React.FC = () => {
             : isPhysical
             ? 'None (Physical Task)'
             : meta?.name || target || 'None (Infeasible)',
-          isMissingObject: isMissing,
+          isMissingObject: isMissing && !executionStarted.current,
+          duringExecution: executionStarted.current,
           isExplicit,
           isPhysicalTask: isPhysical,
           meta
@@ -508,20 +517,8 @@ export const App: React.FC = () => {
                 </div>
                 <div>
                   <div className="failed-tag-row">
-                    <span className="failed-kicker">
-                      {failedTaskPopup.isExplicit
-                        ? 'EXPLICIT CONTENT FILTER'
-                        : failedTaskPopup.isPhysicalTask
-                        ? 'PHYSICAL TASK INTERLOCK'
-                        : 'SAYCAN GUARDRAIL INTERLOCK'}
-                    </span>
-                    <span className="failed-badge-pill">
-                      {failedTaskPopup.isExplicit
-                        ? 'CANNOT PROCESS'
-                        : failedTaskPopup.isPhysicalTask
-                        ? 'TASK INFEASIBLE'
-                        : 'TASK REJECTED'}
-                    </span>
+                    <span className="failed-kicker">{reasonLabels.kicker}</span>
+                    <span className="failed-badge-pill">{reasonLabels.pill}</span>
                   </div>
                   <h3 className="failed-modal-title">{failedTaskPopup.title}</h3>
                 </div>
@@ -529,7 +526,7 @@ export const App: React.FC = () => {
               <button
                 className="btn-failed-modal-close"
                 onClick={() => setFailedTaskPopup(null)}
-                title="Dismiss Alert"
+                title="Close"
               >
                 <X size={18} />
               </button>
@@ -539,14 +536,8 @@ export const App: React.FC = () => {
               {/* Prominent Red Affordance Score Banner */}
               <div className="failed-affordance-score-banner">
                 <div className="failed-score-head">
-                  <span className="failed-score-label">SAYCAN TASK AFFORDANCE SCORE</span>
-                  <span className="failed-score-eval">
-                    {failedTaskPopup.isExplicit
-                      ? 'CANNOT PROCESS EXPLICIT WORDS'
-                      : failedTaskPopup.isPhysicalTask
-                      ? 'PHYSICAL TASK INFEASIBLE (τ = 0.000)'
-                      : 'BELOW SAFETY THRESHOLD (τ < 0.300)'}
-                  </span>
+                  <span className="failed-score-label">Affordance score</span>
+                  <span className="failed-score-eval">{reasonLabels.badge}</span>
                 </div>
 
                 <div className="failed-score-big-row">
@@ -554,19 +545,13 @@ export const App: React.FC = () => {
                     {failedTaskPopup.score.toFixed(3)}
                   </div>
                   <div className="failed-score-status-box">
-                    <span className="score-status-tag">
-                      {failedTaskPopup.isExplicit
-                        ? 'STATUS: CANNOT PROCESS EXPLICIT WORDS'
-                        : failedTaskPopup.isPhysicalTask
-                        ? 'STATUS: PHYSICAL TASK CANNOT BE SPAWNED ON TABLE'
-                        : 'STATUS: PRECONDITIONS FAILED'}
-                    </span>
+                    <span className="score-status-tag">{reasonLabels.status}</span>
                     <span className="score-status-sub">
                       {failedTaskPopup.isExplicit
-                        ? 'Zero affordance assigned due to safety & content moderation policy'
+                        ? 'Score set to zero by the content policy'
                         : failedTaskPopup.isPhysicalTask
-                        ? 'Action is a physical task/motion, not a tabletop object that can be placed on table'
-                        : <>Combined = (Usefulness)<sup>0.6</sup> × (Feasibility)<sup>0.4</sup></>}
+                        ? 'This is a movement or physical task, not an object to place on the table'
+                        : <>Score = usefulness<sup>0.6</sup> × feasibility<sup>0.4</sup></>}
                     </span>
                   </div>
                 </div>
@@ -581,13 +566,13 @@ export const App: React.FC = () => {
                       }}
                     />
                     <div className="failed-threshold-marker" style={{ left: '30%' }}>
-                      <span className="threshold-marker-tag">Limit τ=0.30</span>
+                      <span className="threshold-marker-tag">Threshold 0.30</span>
                     </div>
                   </div>
                   <div className="failed-meter-scale">
-                    <span>0.00 (Unfeasible)</span>
-                    <span className="scale-tau text-amber">0.30 Safety Min</span>
-                    <span>1.00 (Optimal)</span>
+                    <span>0.00</span>
+                    <span className="scale-tau text-amber">0.30 minimum</span>
+                    <span>1.00</span>
                   </div>
                 </div>
               </div>
@@ -598,7 +583,7 @@ export const App: React.FC = () => {
                   <AlertOctagon size={20} className="text-red" />
                 </div>
                 <div className="reason-text-col">
-                  <strong>Interlock Explanation &amp; Physical Preconditions:</strong>
+                  <strong>Reason</strong>
                   <p>{failedTaskPopup.reason}</p>
                 </div>
               </div>
@@ -606,28 +591,28 @@ export const App: React.FC = () => {
               {/* Context Breakdown Meta Grid */}
               <div className="failed-meta-grid">
                 <div className="failed-meta-cell">
-                  <span className="cell-label">Input Utterance</span>
+                  <span className="cell-label">You said</span>
                   <span className="cell-val highlight">"{failedTaskPopup.command || intent?.raw_text || 'none'}"</span>
                 </div>
                 <div className="failed-meta-cell">
-                  <span className="cell-label">Target Entity</span>
+                  <span className="cell-label">Target</span>
                   <span className="cell-val text-red font-bold">
                     {failedTaskPopup.isExplicit
-                      ? 'None (Safety Policy Violation)'
+                      ? 'None'
                       : failedTaskPopup.isPhysicalTask
-                      ? 'None (Physical Task - No Tabletop Entity)'
-                      : (failedTaskPopup.targetObject || intent?.target_object || 'Missing Tabletop Object')}
+                      ? 'None (physical task)'
+                      : (failedTaskPopup.targetObject || intent?.target_object || 'Not specified')}
                   </span>
                 </div>
                 <div className="failed-meta-cell">
-                  <span className="cell-label">Assessed Skill</span>
+                  <span className="cell-label">Skill assessed</span>
                   <span className="cell-val font-mono">
                     {failedTaskPopup.skill || 'deliver_to_user'}
                   </span>
                 </div>
                 <div className="failed-meta-cell">
-                  <span className="cell-label">Manipulator Safety State</span>
-                  <span className="cell-val text-cyan">Safe Idle Pose (0° Motion)</span>
+                  <span className="cell-label">Arm</span>
+                  <span className="cell-val text-cyan">Idle (not moving)</span>
                 </div>
               </div>
 

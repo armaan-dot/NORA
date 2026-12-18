@@ -1,0 +1,9 @@
+{
+  "about": "one trial, to check that the harness works end to end; not part of the labelled set",
+  "scenes": {
+    "smoke": { "split": "dev", "objects": [{ "name": "Red Cube", "shape": "box", "color": "#ef4444", "x": 0.15, "z": 0.1 }] }
+  },
+  "trials": [
+    { "id": "smoke-pick-red-cube", "scene": "smoke", "kind": "pick", "request": "pick up the red cube", "target": "Red Cube", "want": { "Red Cube": "held" }, "right": {} }
+  ]
+}

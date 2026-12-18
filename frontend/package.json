@@ -17,7 +17,11 @@
     "test:scenarios": "esbuild scripts/scenario-check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/scenario-check.mjs --log-level=warning && node node_modules/.cache/scenario-check.mjs",
     "test:refusals": "node scripts/build-nlu-model.mjs && esbuild scripts/refusal-check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/refusal-check.mjs --log-level=warning && node node_modules/.cache/refusal-check.mjs",
     "test:agreement": "esbuild scripts/agreement-check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/agreement-check.mjs --log-level=warning && node node_modules/.cache/agreement-check.mjs",
-    "test:sensors": "esbuild scripts/tactile-check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/tactile-check.mjs --log-level=warning && node node_modules/.cache/tactile-check.mjs"
+    "test:sensors": "esbuild scripts/tactile-check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/tactile-check.mjs --log-level=warning && node node_modules/.cache/tactile-check.mjs",
+    "test:failure-reason": "esbuild scripts/failure-reason-check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/failure-reason-check.mjs --log-level=warning && node node_modules/.cache/failure-reason-check.mjs",
+    "test:grounded-agreement": "esbuild scripts/grounded-agreement-check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/grounded-agreement.mjs --log-level=warning && node node_modules/.cache/grounded-agreement.mjs",
+    "test:affordance-tools": "node scripts/affordance/selftest.mjs",
+    "test:affordance": "esbuild scripts/affordance-check.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/affordance-check.mjs --log-level=warning && node node_modules/.cache/affordance-check.mjs"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.21.0",
