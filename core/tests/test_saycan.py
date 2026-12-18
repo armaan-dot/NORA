@@ -63,6 +63,17 @@ class TestSayCanPlanner:
         assert first_step.option.target_object in {"water", "water_glass"}
         assert plan.completed is True
 
+    def test_thirsty_falls_back_to_coke_without_water(self) -> None:
+        world = WorldState.default()
+        for name in ("water", "water_glass"):
+            del world.objects[name]
+        plan = self.planner.plan("I am thirsty", initial_world_state=world)
+        assert plan.steps[0].option.target_object == "coke"
+
+    def test_plan_stops_after_the_object_is_placed(self) -> None:
+        plan = self.planner.plan("bring me the coke")
+        assert [s.option.action_type for s in plan.steps] == ["pick", "place", "done"]
+
     def test_spill_sequential_plan(self) -> None:
         plan = self.planner.plan("I spilled my drink, can you help?")
         assert len(plan.steps) >= 2

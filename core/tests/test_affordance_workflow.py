@@ -148,6 +148,16 @@ class TestAffordanceWorkflow:
         assert result.executed_skill is None
         assert "No viable skill passed affordance threshold" in result.message
 
+    def test_pick_refused_while_holding_another_object(self) -> None:
+        workflow = AffordanceWorkflow(world_state=WorldState.with_held_object("water_glass"))
+
+        result = workflow.run("pick up the apple")
+
+        assert result.success is False
+        assert result.executed_skill is None
+        assert "Requested skill was 'pick'" in result.message
+        assert workflow.world_state.robot.held_object == "water_glass"
+
     def test_metrics_logger_saves_valid_csv(self) -> None:
         logger = AffordanceMetricsLogger()
         workflow = AffordanceWorkflow(metrics_logger=logger)

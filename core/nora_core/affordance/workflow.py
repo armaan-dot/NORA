@@ -232,14 +232,26 @@ class AffordanceWorkflow:
         # Filter plans below feasibility/usefulness threshold
         viable_plans = [p for p in all_plans if p.score >= self.score_threshold]
 
+        # A request for a skill that cannot be done is refused, not replaced by another skill
+        action = intent.action.value if hasattr(intent.action, "value") else str(intent.action)
+        asked = next((s for s in scores if s.skill_name == action), None)
+        if asked is not None and asked.combined_score < self.score_threshold:
+            viable_plans = []
+
         executed_skill: str | None = None
         success = False
         message = ""
 
         if not viable_plans:
+            name, score = (
+                (asked.skill_name, asked.combined_score)
+                if asked is not None
+                else (all_plans[0].skill_name, all_plans[0].score)
+            )
+            label = "Requested skill" if asked is not None else "Top candidate"
             message = (
                 f"No viable skill passed affordance threshold ({self.score_threshold}). "
-                f"Top candidate was '{all_plans[0].skill_name}' with score {all_plans[0].score:.3f}."
+                f"{label} was '{name}' with score {score:.3f}."
             )
             final_state = state_copy
         else:
