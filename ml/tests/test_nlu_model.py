@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import sys
+
+import pytest
 
 # Ensure src is importable
 SRC_DIR = Path(__file__).parent.parent / "src"
@@ -20,6 +23,23 @@ class TestNLUModel:
     def setup_class(cls) -> None:
         model_path = Path(__file__).parent.parent / "models" / "nora_nlu_model.json"
         cls.parser = NLUParser(model_path=model_path)
+
+    @pytest.mark.parametrize(
+        "case",
+        json.loads(Path(__file__).with_name("command_regressions.json").read_text(encoding="utf-8")),
+        ids=lambda case: case["text"],
+    )
+    def test_command_regressions(self, case: dict) -> None:
+        result = self.parser.parse(case["text"])
+        if "hazard" in case:
+            assert result["action"] == "unknown"
+            assert result["parameters"]["reason"] == "refused"
+            assert result["parameters"]["hazard"] == case["hazard"]
+            assert "steps" not in result["parameters"]
+        else:
+            assert result["action"] == case["action"]
+            if "object" in case:
+                assert result["target_object"] == case["object"]
 
     def test_direct_pick_intent(self) -> None:
         res = self.parser.parse("pick up the red cube")

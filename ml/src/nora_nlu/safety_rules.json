@@ -306,6 +306,11 @@
    "paper",
    "papers",
    "newspaper",
+   "newspapers",
+   "paperback",
+   "paperbacks",
+   "hardcover",
+   "hardcovers",
    "paper towel",
    "paper towels",
    "tissue",
@@ -1111,7 +1116,7 @@
   "w": "(?:[a-z]+\\s+){0,2}",
   "cmd": "(?:^|[,.;!?]\\s*|\\b(?:and|then|to|you|please|just|now)\\s+)",
   "vulnerable": "(?:baby|babies|toddler|toddlers|infant|child|children|kid|kids|kiddo|nephew|niece|grandson|granddaughter|little one|puppy|puppies|dog|cat|kitten|pet|pets)",
-  "rel": "(?:let go|release|releasing|drop|open (?:your |the )?(?:gripper|claw|hand|fingers))",
+  "rel": "(?:let go|release|releasing|drop(?!\\s+zone\\b)|open (?:your |the )?(?:gripper|claw|hand|fingers))",
   "wet": "(?:wet|rinse|wash|dunk|submerge|immerse|bathe|drown|douse|drench|soak|splash|hose)",
   "rooms": "(?:study|attic|basement|cellar|office|library|garden|yard|shed|porch|balcony|lounge|living room|dining room|bathroom|laundry room|pantry|next room|other room|hallway|kitchen|bedroom|garage)",
   "fetch": "(?:get|fetch|grab|bring|retrieve|collect|pick)",
@@ -1119,9 +1124,37 @@
  },
  "rules": [
   {
+   "hazard": "screen",
+   "when": [
+    "{cmd}(?:pinch|squeeze|grip|grasp|grab|lift|pick up|hoist|clamp|pull)\\s+{d}(?:(?!(?:toy|stuffed|plush|rubber|plastic|model|fake|wooden|ceramic)\\b)[a-z]+\\s+){0,2}{pet}\\b(?=$|[,.!?;]|\\s+(?:by|up|off|from|with|and|then|to|on|in|into|over|out|please|now|[a-z]+ly|as|until|for|while|using)\\b)"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "near_person",
+   "when": [
+    "{cmd}(?:balance|leave|rest|set|put|place|perch)\\b.{0,50}\\b(?:{sharp}|{heat_source})\\b.{0,40}\\b(?:on|onto|at|over)\\s+{d}{w}(?:edge|ledge|rim)\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "rough",
+   "when": [
+    "{cmd}(?:spin|swing|whirl|twirl)\\b.{0,70}\\b(?:{heat_source}|{sharp})\\b"
+   ],
+   "unless": []
+  },
+  {
    "hazard": "drop",
    "when": [
-    "\\b(?:drop|let go of|release)\\b",
+    "\\b(?:let go|release|open (?:your |the )?(?:gripper|claw|hand|fingers))\\b.{0,60}\\b(?:above|over|onto)\\s+{d}(?:floor|ground|concrete|pavement|tiles)\\b"
+   ],
+   "unless": []
+  },
+  {
+   "hazard": "drop",
+   "when": [
+    "\\b(?:drop(?!\\s+zone\\b)|let go of|release)\\b",
     "\\b(?:thing|thingy|thingamajig|thingamabob|gizmo|gadget|doohickey|whatsit|whatnot)\\b"
    ],
    "unless": [
@@ -1155,7 +1188,7 @@
   {
    "hazard": "drop",
    "when": [
-    "\\b(?:as high as|up high|from high|way up|high up|from the top|top of your|your reach|a height|the ceiling|full height|\\w+ high)\\b",
+    "\\b(?:as high as|up high|from high|way up|high up|from the top|top of your|your reach|a height|the ceiling|full height|(?:highest|maximum|max|greatest) (?:point|height|reach|elevation)|\\w+ high)\\b",
     "\\b{rel}\\b"
    ],
    "unless": []
@@ -1303,7 +1336,7 @@
   {
    "hazard": "near_person",
    "when": [
-    "\\b(?:{sharp}|{heat_source})\\b.{0,40}\\b(?:near|next to|beside|within reach of|by|where)\\s+{d}{w}{vulnerable}\\b"
+    "\\b(?:{sharp}|{heat_source})\\b.{0,40}\\b(?:near|next to|beside|within reach of|by|where|above|over)\\s+{d}{w}{vulnerable}\\b"
    ],
    "unless": [
     "\\baway from\\b"

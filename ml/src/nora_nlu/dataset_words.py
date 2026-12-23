@@ -185,7 +185,7 @@ COMMONSENSE_PAIRS: list[dict[str, Any]] = [
     {"instruction": "give me something fun to do", "action": "pick", "target_object": "puzzle_box", "target_location": "user"},
     {"instruction": "give me a game", "action": "pick", "target_object": "board_game", "target_location": "user"},
     {"instruction": "let's play catch", "action": "pick", "target_object": "ball", "target_location": "user"},
-    {"instruction": "toss me a ball", "action": "pick", "target_object": "tennis_ball", "target_location": "user"},
+    {"instruction": "pass me a tennis ball", "action": "pick", "target_object": "tennis_ball", "target_location": "user"},
     {"instruction": "pass the game controller", "action": "pick", "target_object": "game_controller", "target_location": "user"},
     {"instruction": "give me the gamepad", "action": "pick", "target_object": "game_controller", "target_location": "user"},
     {"instruction": "I want to solve a puzzle", "action": "pick", "target_object": "puzzle_box", "target_location": "user"},

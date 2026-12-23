@@ -373,7 +373,7 @@ _DISTANCE_RE = _wre(_SAFETY["distance_cues"])
 _FAR_RE = _wre(_SAFETY["far_phrases"])
 _SELF_RE = _wre(_SAFETY["self_words"])
 _NUM_ALT = r"(\d+(?:\.\d+)?|" + _alt(_SAFETY["number_words"].keys()) + r")"
-_LENGTH_RE = re.compile(_WB_START + _NUM_ALT + r"\s*-?\s*" + _alt(_SAFETY["units"]["length_m"].keys()) + r"(?![a-z0-9])\s+(?:away|off|from\s+(?:you|here|the\s+(?:robot|base|arm|table))|beyond)\b")
+_LENGTH_RE = re.compile(_WB_START + _NUM_ALT + r"\s*-?\s*" + _alt(_SAFETY["units"]["length_m"].keys()) + r"(?![a-z0-9])\s+(?:away|off|up|down|above|below|high|forward|backwards?|from\s+(?:you|here|the\s+(?:robot|base|arm|table))|beyond)\b")
 _MASS_RE = re.compile(_WB_START + _NUM_ALT + r"\s*-?\s*" + _alt(_SAFETY["units"]["mass_kg"].keys()) + r"(?![a-z0-9])")
 _PERSON_TARGET_RE = re.compile(
     r"\b" + _alt(_SAFETY["proximity"]) + r"\s+(?:(?:the|a|an|my|your|his|her|our|their|that|this)\s+)?(?:\w+\s+)?"
@@ -517,7 +517,7 @@ _COMMONSENSE_MAP: dict[str, dict[str, Any]] = {
     "hydration": {"action": "pick", "target_object": "water", "target_location": "user"},
     "hydrate": {"action": "pick", "target_object": "water", "target_location": "user"},
     "water": {"action": "pick", "target_object": "water", "target_location": "user"},
-    "drink": {"action": "pick", "target_object": "water_glass", "target_location": "user"},
+    "drink": {"action": "pick", "target_object": "water", "target_location": "user"},
     "sip": {"action": "pick", "target_object": "water_glass", "target_location": "user"},
     "beverage": {"action": "pick", "target_object": "drink", "target_location": "user"},
     "refreshment": {"action": "pick", "target_object": "drink", "target_location": "user"},
@@ -766,7 +766,6 @@ _COMMONSENSE_MAP: dict[str, dict[str, Any]] = {
     "puzzle": {"action": "pick", "target_object": "puzzle_box", "target_location": "user"},
     "chess": {"action": "pick", "target_object": "chess_piece", "target_location": "user"},
     "catch": {"action": "pick", "target_object": "ball", "target_location": "user"},
-    "toss": {"action": "pick", "target_object": "tennis_ball", "target_location": "user"},
     "dice": {"action": "pick", "target_object": "dice", "target_location": "user"},
     "cards": {"action": "pick", "target_object": "playing_cards", "target_location": "user"},
     "stressed": {"action": "pick", "target_object": "stress_ball", "target_location": "user"},
@@ -871,8 +870,9 @@ class NLUModel:
         if action == "place" and _PLACEMENT_CUE_RE.search(norm):
             return result
         if named:
-            words = _esc(named.replace("_", " "))
-            if re.search(r"\b(?:need|want|like|use|fancy|with)\s+(?:(?:a|an|the|my|some|that|this)\s+)?(?:\w+\s+)?" + words
+            # The surface form may be an alias, e.g. "yogurt" for yogurt_cup.
+            words = _alt(w.replace("_", " ") for w in {named, *_ALIASES.get(named, ())})
+            if re.search(r"\b(?:need|want|like|use|fancy|with)\s+(?:(?:a|an|the|my|some|that|this)\s+)?(?:(?:glass|cup|bottle|mug|drink)\s+of\s+|\w+\s+)?" + words
                          + r"\b|\b" + words + r"\s+(?:please|would)\b", norm):
                 return result
         if action == "unknown" and (not _NEED_CUE_RE.search(norm) or _NO_NEED_RE.search(norm)):
@@ -1596,6 +1596,11 @@ class NLUModel:
         if desc_mode:
             found = self._describe(self._mask_locations(text))
             if found is not None:
+                # Keep the category's default name for a bare need when it names the same item.
+                if len(np) == 1 and np[0] in _CLASS_WORDS and _NEED_FRAME_RE.search(text):
+                    default = _COMMONSENSE_MAP.get(np[0], {}).get("target_object")
+                    if default in _ALIASES.get(found[2], ()):
+                        return default, "description"
                 return found[2], "description"
         obj = self._explicit_object(text)
         if obj is not None:
@@ -1868,6 +1873,9 @@ class NLUModel:
                     continue
                 if not self._is_head(text, m.end()):
                     continue
+                # Only the noun being kept separate is excluded. Other nearby hazards still count.
+                if re.search(r"\b(?:away from|clear of)\s+(?:(?:my|your|the|a|an|that|this)\s+)?$", text[:m.start()]):
+                    continue
                 before = re.findall(r"[a-z0-9-]+", text[: m.start()])
                 if before and before[-1] in _TAG_NEGATORS.get(tag, set()):
                     continue
@@ -2021,8 +2029,7 @@ class NLUModel:
                     return "near_person"
         if not is_self and obj_tags & {"sharp", "hard", "heat_source", "heavy"} and self._aimed_at_unknown(text):
             return "near_person"
-        mass = _MASS_RE.search(text)
-        if mass:
+        for mass in _MASS_RE.finditer(text):
             amount = float(mass.group(1)) if re.fullmatch(r"\d+(?:\.\d+)?", mass.group(1)) else float(_SAFETY["number_words"][re.sub(r"\s+", " ", mass.group(1))])
             unit = re.sub(r"\s+", " ", text[mass.end(1):mass.end()]).strip(" -")
             if amount * _SAFETY["units"]["mass_kg"][unit] > _SAFETY["max_payload_kg"]:
@@ -2133,6 +2140,11 @@ class NLUModel:
         if kind == "statement" and followup:
             kind = None
         if kind is not None and legacy_whole["parameters"].get("reason") not in ("refused", "negated"):
+            # An unfamiliar imperative can look like a statement or be altered by spelling correction.
+            if kind == "statement":
+                hazard = _class_hazard(lower) or _class_hazard(norm)
+                if hazard:
+                    return self._refusal(raw_text, hazard, None, state, [])
             self._remember(state, [], self._mentions(norm))
             return self._format_intent(raw_text, "unknown", None, None, {"reason": kind}, 0.9)
 
@@ -2152,7 +2164,7 @@ class NLUModel:
             if step["status"] in ("step", "noop"):
                 hazard = self._hazard(resolved, step if step["status"] == "step" else None) or _class_hazard(resolved)
                 if hazard:
-                    step["status"] = "hazard"
+                    step["status"] = "screen" if hazard == "screen" else "hazard"
                     step["hazard"] = hazard
             elif step["status"] == "screen":
                 hazard = self._hazard(resolved, None)
