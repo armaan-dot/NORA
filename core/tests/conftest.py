@@ -1,4 +1,4 @@
-"""Put the trained parser on the path; without it AffordanceWorkflow uses a fallback that finds no target object."""
+"""Put the shared NLU on the path for offline planning tests."""
 
 import sys
 from pathlib import Path

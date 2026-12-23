@@ -35,6 +35,10 @@ class RobotState:
     reach_radius_min: float = 0.15
     reach_radius_max: float = 0.85
 
+    def holds(self, target: str | None) -> bool:
+        """An unnamed placement refers to whatever is in the gripper."""
+        return self.held_object is not None and (not target or self.held_object == target)
+
     def is_reachable(self, x: float, y: float, z: float = 0.0) -> bool:
         """Check whether coordinates (x, y, z) are within the robot workspace."""
         dist = math.sqrt(x**2 + y**2 + z**2)
@@ -68,6 +72,10 @@ class WorldObject:
     is_graspable: bool = True
     is_obstructed: bool = False
 
+    @property
+    def available_for_pick(self) -> bool:
+        return self.is_visible and self.is_graspable and not self.is_grasped
+
 
 @dataclass
 class Location:
@@ -86,6 +94,9 @@ class Location:
     name: str
     position: tuple[float, float, float] = (0.50, -0.25, 0.05)
     reachable: bool = True
+
+    def in_reach(self, robot: RobotState) -> bool:
+        return self.reachable and robot.is_reachable(*self.position)
 
 
 @dataclass
@@ -186,8 +197,13 @@ class WorldState:
             self.objects[name] = WorldObject(name=name, position=(0.45, 0.05, 0.04))
         return self.objects[name]
 
+    def placement_location(self, name: str | None) -> Location:
+        """Preview the simulated destination without registering it during scoring."""
+        name = name or "table"
+        return self.locations.get(name) or Location(name=name, position=(0.40, -0.20, 0.05))
+
     def get_or_create_location(self, name: str) -> Location:
-        """Retrieve existing location or register reachable default."""
+        """Register a new simulated destination only when placing there."""
         if name not in self.locations:
-            self.locations[name] = Location(name=name, position=(0.40, -0.20, 0.05), reachable=True)
+            self.locations[name] = self.placement_location(name)
         return self.locations[name]

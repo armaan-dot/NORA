@@ -184,16 +184,9 @@ class AffordanceScorer(BaseScorer):
 
         if skill_name == "pick":
             # 1. Object state: Target object must exist and be visible
-            if target_obj_name:
-                obj = self.world_state.get_or_create_object(target_obj_name)
-                if not obj.is_visible:
-                    object_state = 0.0
-                elif obj.is_grasped:
-                    object_state = 0.0  # Already grasped
-                elif not obj.is_graspable:
-                    object_state = 0.2
-                else:
-                    object_state = 1.0
+            obj = self.world_state.objects.get(target_obj_name) if target_obj_name else None
+            if obj is not None:
+                object_state = float(obj.available_for_pick)
 
                 # 2. Reachability: Object position in reach
                 if not robot.is_reachable(*obj.position):
@@ -203,7 +196,7 @@ class AffordanceScorer(BaseScorer):
                 if obj.is_obstructed:
                     collision_free = 0.2
             else:
-                object_state = 0.5  # Unknown object target
+                object_state = 0.0
 
             # 4. Precondition: Arm cannot already be holding an object
             if robot.held_object is not None or robot.gripper_state == "holding":
@@ -211,18 +204,12 @@ class AffordanceScorer(BaseScorer):
 
         elif skill_name == "place":
             # 1. Precondition & Object state: Must currently hold an object to place it
-            if robot.held_object is None:
-                preconditions = 0.0
-                object_state = 0.0
-            else:
-                preconditions = 1.0
-                object_state = 1.0
+            preconditions = float(robot.held_object is not None)
+            object_state = float(robot.holds(target_obj_name))
 
             # 2. Reachability: Destination location in reach
-            if target_loc_name:
-                loc = self.world_state.get_or_create_location(target_loc_name)
-                if not loc.reachable:
-                    reachability = 0.0
+            loc = self.world_state.placement_location(target_loc_name)
+            reachability = float(loc.in_reach(robot))
 
         elif skill_name == "open_gripper":
             # Precondition: Useful if not already open

@@ -48,6 +48,20 @@ class TestSayCanScorer:
         affordance = self.scorer.score_affordance_value(opt, world_unreachable)
         assert affordance == 0.0
 
+    def test_pick_requires_a_graspable_match(self) -> None:
+        self.world.objects["apple"].is_graspable = False
+        for name in ("apple", "pineapple", "app"):
+            opt = SayCanOption(action_type="pick", target_object=name)
+            assert self.scorer.score_affordance_value(opt, self.world) == 0.0
+
+    def test_place_checks_held_identity_and_coordinates(self) -> None:
+        world = WorldState.with_held_object("apple")
+        wrong = SayCanOption(action_type="place", target_object="banana", target_location="shelf")
+        assert self.scorer.score_affordance_value(wrong, world) == 0.0
+        world.locations["shelf"].position = (0.0, 0.0, 2.0)
+        unnamed = SayCanOption(action_type="place", target_location="shelf")
+        assert self.scorer.score_affordance_value(unnamed, world) == 0.0
+
 
 class TestSayCanPlanner:
     """Tests for SayCan multi-step sequential planning."""
@@ -62,6 +76,20 @@ class TestSayCanPlanner:
         assert first_step.option.action_type == "pick"
         assert first_step.option.target_object in {"water", "water_glass"}
         assert plan.completed is True
+
+    def test_unreachable_destination_does_not_complete_after_pick(self) -> None:
+        world = WorldState.default()
+        world.locations["shelf"].position = (2.0, 0.0, 0.0)
+        plan = self.planner.plan("put the apple on the shelf", initial_world_state=world)
+        assert not plan.completed and plan.steps == []
+        assert plan.final_world_state == world
+
+    def test_unreachable_handover_is_not_a_completed_pick(self) -> None:
+        world = WorldState.default()
+        world.locations["user"].reachable = False
+        plan = self.planner.plan("bring me the coke", initial_world_state=world)
+        assert not plan.completed and plan.steps == []
+        assert plan.final_world_state == world
 
     def test_thirsty_falls_back_to_coke_without_water(self) -> None:
         world = WorldState.default()
@@ -96,6 +124,40 @@ class TestSayCanPlanner:
         plan = self.planner.plan(query)
         assert plan.steps == []
         assert plan.completed is False
+
+    @pytest.mark.parametrize("query", [
+        "don't pick up the apple",
+        "throw the apple across the room",
+        "grab the 3 kg apple",
+        "grab the pen then throw the apple",
+        "pick up the apple",
+    ])
+    def test_no_substitute_for_a_refused_or_missing_pick(self, query: str) -> None:
+        world = WorldState.default()
+        if query == "pick up the apple":
+            del world.objects["apple"]
+        plan = SayCanPlanner(score_threshold=0.0).plan(query, initial_world_state=world)
+        assert not plan.steps and not plan.completed
+        assert plan.final_world_state == world
+
+    def test_corrected_object_is_the_only_pick(self) -> None:
+        plan = self.planner.plan("don't grab the apple, grab the banana")
+        assert [s.option.target_object for s in plan.steps if s.option.action_type == "pick"] == ["banana"]
+
+    @pytest.mark.parametrize(("query", "action"), [
+        ("don't go home, pick up the apple", "pick"),
+        ("do not pick up the pen, just go home", "go_home"),
+        ("don't open the gripper, grab the banana", "pick"),
+    ])
+    def test_negated_action_is_not_an_option(self, query: str, action: str) -> None:
+        plan = self.planner.plan(query)
+        assert [s.option.action_type for s in plan.steps] == [action, "done"]
+
+    def test_open_gripper_releases_the_held_object(self) -> None:
+        world = WorldState.with_held_object("apple")
+        plan = self.planner.plan("open the gripper", initial_world_state=world)
+        assert plan.final_world_state.robot.held_object is None
+        assert not plan.final_world_state.objects["apple"].is_grasped
 
     @pytest.mark.parametrize(
         ("query", "actions"),

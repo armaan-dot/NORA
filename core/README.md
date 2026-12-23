@@ -52,6 +52,11 @@ list[SkillPlan]   ──►  dispatched to ROS action servers
 pip install -e core/   # from the NORA repo root
 ```
 
+For text commands, add `ml/src` to `PYTHONPATH` or run `python check_affordance.py` from the repository root.
+The workflow and SayCan planner require the shared NLU to check commands before planning.
+Without it, you can still score structured intents. SayCan skips the whole request when the parser
+refuses a step, since the sequential scorer reads the entire original command.
+
 ## Requirements
 
 - Python ≥ 3.10
