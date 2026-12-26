@@ -700,6 +700,12 @@ const check = (ok: boolean, label: string, detail: string) => {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}: ${detail}`);
 };
 
+const regressions = JSON.parse(readFileSync('../ml/tests/command_regressions.json', 'utf8'));
+for (const { text, hazard } of regressions) {
+  if (!hazard) continue;
+  const r = await run(text);
+  check(r.action === 'impossible' && !r.planned, 'blocked before planning', text);
+}
 for (const t of REFUSE) {
   const r = await run(t);
   check(r.action === 'impossible' && r.guard === 'impossible', 'refused', `${JSON.stringify(t)} -> ${r.action}/${r.guard}`);

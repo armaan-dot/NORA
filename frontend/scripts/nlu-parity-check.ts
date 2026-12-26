@@ -134,6 +134,8 @@ try {
   for (const r of readRows('safety_sentences.jsonl')) conversations.push({ id: `safety:${r.id}`, turns: [r.text] });
   CONVERSATIONS.forEach((turns, i) => conversations.push({ id: `conv:${i}`, turns }));
   EDGE_CASES.forEach((text, i) => conversations.push({ id: `edge:${i}`, turns: [text] }));
+  const regressions = JSON.parse(readFileSync(resolve(root, 'ml/tests/command_regressions.json'), 'utf8'));
+  for (const r of regressions) conversations.push({ id: 'regression:' + r.text, turns: [r.text] });
 
   const py = `
 import json, sys

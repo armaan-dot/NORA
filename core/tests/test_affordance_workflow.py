@@ -108,6 +108,41 @@ class TestAffordanceScoring:
 class TestAffordanceWorkflow:
     """Test end-to-end execution of AffordanceWorkflow."""
 
+    @pytest.mark.parametrize("threshold", [0.0, 0.25])
+    @pytest.mark.parametrize("condition", ["missing", "hidden", "ungraspable", "grasped"])
+    def test_invalid_pick_never_changes_world(self, condition: str, threshold: float) -> None:
+        world = WorldState.default()
+        if condition == "missing":
+            del world.objects["apple"]
+        elif condition == "hidden":
+            world.objects["apple"].is_visible = False
+        elif condition == "ungraspable":
+            world.objects["apple"].is_graspable = False
+        else:
+            world.objects["apple"].is_grasped = True
+        workflow = AffordanceWorkflow(world_state=world, score_threshold=threshold)
+        result = workflow.run("pick up the apple")
+        assert not result.success and result.executed_skill is None and not result.plan
+        assert result.final_world_state == world
+
+    @pytest.mark.parametrize("target", ["banana", "apple"])
+    def test_invalid_place_keeps_object_in_gripper(self, target: str) -> None:
+        world = WorldState.with_held_object("apple")
+        if target == "apple":
+            world.locations["shelf"].position = (2.0, 0.0, 0.0)
+        workflow = AffordanceWorkflow(world_state=world, score_threshold=0.0)
+        result = workflow.run(f"place the {target} on the shelf")
+        assert not result.success and result.executed_skill is None and not result.plan
+        assert result.final_world_state == world
+
+    def test_scoring_does_not_register_a_destination(self) -> None:
+        world = WorldState.with_held_object("apple")
+        workflow = AffordanceWorkflow(world_state=world)
+        preview = workflow.run("place the apple in the tray", execute=False)
+        assert preview.success and preview.final_world_state == world
+        assert workflow.run("place the apple in the tray").success
+        assert workflow.world_state.objects["apple"].position == workflow.world_state.locations["tray"].position
+
     def test_commonsense_thirsty_workflow(self) -> None:
         workflow = AffordanceWorkflow()
         result = workflow.run("I am thirsty")
@@ -118,6 +153,19 @@ class TestAffordanceWorkflow:
         assert result.plan[0].skill_name == "pick"
         assert result.final_world_state.robot.gripper_state == "holding"
         assert result.final_world_state.robot.held_object == "water"
+
+    def test_parser_refusal_reaches_workflow(self) -> None:
+        result = AffordanceWorkflow().run("grab the 3 kg apple")
+        assert not result.success and result.executed_skill is None
+        assert result.intent.parameters["hazard"] == "payload"
+        assert result.intent.parameters["message"] in result.message
+
+    def test_missing_parser_cannot_trigger_keyword_actions(self, monkeypatch) -> None:
+        monkeypatch.setattr("nora_core.affordance.workflow.load_parser", lambda path: None)
+        world = WorldState.with_held_object("apple")
+        result = AffordanceWorkflow(world_state=world).run("do not open the gripper")
+        assert not result.plan and result.final_world_state == world
+        assert "Shared NLU unavailable" in result.message
 
     def test_pick_and_then_place_workflow_sequence(self) -> None:
         workflow = AffordanceWorkflow()

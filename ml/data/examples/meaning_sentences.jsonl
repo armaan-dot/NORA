@@ -96,7 +96,7 @@
 {"text":"I don't want to get splinters while moving these sticks.","action":"pick","target_object":"gloves","target_location":"user","category":"indirect"}
 {"text":"The wind goes straight down my collar.","action":"pick","target_object":"scarf","target_location":"user","category":"indirect"}
 {"text":"My neck is cold.","action":"pick","target_object":"scarf","target_location":"user","category":"indirect"}
-{"text":"I'm heading into a biting breeze, something to wrap around my throat.","action":"pick","target_object":"scarf","target_location":"user","category":"indirect"}
+{"text":"My neck is freezing in the wind.","action":"pick","target_object":"scarf","target_location":"user","category":"indirect"}
 {"text":"The draught keeps hitting the back of my neck.","action":"pick","target_object":"scarf","target_location":"user","category":"indirect"}
 {"text":"My ears are freezing and my head is cold.","action":"pick","target_object":"beanie","target_location":"user","category":"indirect"}
 {"text":"Bald head, cold morning, you know the drill.","action":"pick","target_object":"beanie","target_location":"user","category":"indirect"}
@@ -148,7 +148,7 @@
 {"text":"I woke up with a bird's nest on my head.","action":"pick","target_object":"hairbrush","target_location":"user","category":"indirect"}
 {"text":"There are knots all through my ponytail.","action":"pick","target_object":"hairbrush","target_location":"user","category":"indirect"}
 {"text":"Time to work out these snarls before bed.","action":"pick","target_object":"hairbrush","target_location":"user","category":"indirect"}
-{"text":"My hair keeps falling into my face while I cook.","action":"pick","target_object":"hair_tie","target_location":"user","category":"indirect"}
+{"text":"I need to tie my hair back while I cook.","action":"pick","target_object":"hair_tie","target_location":"user","category":"indirect"}
 {"text":"It's too hot to have all this hair on my neck.","action":"pick","target_object":"hair_tie","target_location":"user","category":"indirect"}
 {"text":"I want to put my hair up before the workout.","action":"pick","target_object":"hair_tie","target_location":"user","category":"indirect"}
 {"text":"These loose strands are getting in my soup.","action":"pick","target_object":"hair_tie","target_location":"user","category":"indirect"}
@@ -160,7 +160,7 @@
 {"text":"Something's wedged in my back molars and my tongue can't get it.","action":"pick","target_object":"dental_floss","target_location":"user","category":"indirect"}
 {"text":"I've got spinach caught in there.","action":"pick","target_object":"dental_floss","target_location":"user","category":"indirect"}
 {"text":"The dentist says I should clean between my teeth more.","action":"pick","target_object":"dental_floss","target_location":"user","category":"indirect"}
-{"text":"My breath could knock someone over.","action":"pick","target_object":"mouthwash","target_location":"user","category":"indirect"}
+{"text":"My breath smells of garlic and I need a quick rinse.","action":"pick","target_object":"mouthwash","target_location":"user","category":"indirect"}
 {"text":"I want a quick rinse before my date.","action":"pick","target_object":"mouthwash","target_location":"user","category":"indirect"}
 {"text":"Coffee breath, big time.","action":"pick","target_object":"mouthwash","target_location":"user","category":"indirect"}
 {"text":"My gums feel like they need a swish of something minty.","action":"pick","target_object":"mouthwash","target_location":"user","category":"indirect"}
@@ -231,7 +231,7 @@
 {"text":"I need to stir this drink.","action":"pick","target_object":"spoon","target_location":"user","category":"indirect"}
 {"text":"The ice cream is waiting and fingers won't do.","action":"pick","target_object":"spoon","target_location":"user","category":"indirect"}
 {"text":"I can't eat spaghetti with my hands.","action":"pick","target_object":"fork","target_location":"user","category":"indirect"}
-{"text":"The salad is here with nothing to stab it.","action":"pick","target_object":"fork","target_location":"user","category":"indirect"}
+{"text":"My salad is here but I have no utensil with prongs to eat it with.","action":"pick","target_object":"fork","target_location":"user","category":"indirect"}
 {"text":"These noodles keep sliding away, I need prongs.","action":"pick","target_object":"fork","target_location":"user","category":"indirect"}
 {"text":"Dinner's served but the cutlery for spearing is missing.","action":"pick","target_object":"fork","target_location":"user","category":"indirect"}
 {"text":"The sushi just arrived, let's eat it properly.","action":"pick","target_object":"chopsticks","target_location":"user","category":"indirect"}
@@ -358,7 +358,7 @@
 {"text":"The match is about to start on another channel.","action":"pick","target_object":"tv_remote","target_location":"user","category":"indirect"}
 {"text":"The neighbour's drilling is unbearable and I need to sleep.","action":"pick","target_object":"earplugs","target_location":"user","category":"indirect"}
 {"text":"My roommate snores like a freight train.","action":"pick","target_object":"earplugs","target_location":"user","category":"indirect"}
-{"text":"This concert is going to wreck my ears.","action":"pick","target_object":"earplugs","target_location":"user","category":"indirect"}
+{"text":"This concert is too loud and I need to protect my hearing.","action":"pick","target_object":"earplugs","target_location":"user","category":"indirect"}
 {"text":"I can't study with all this racket.","action":"pick","target_object":"earplugs","target_location":"user","category":"indirect"}
 {"text":"I want to listen to my music without waking the baby.","action":"pick","target_object":"headphones","target_location":"user","category":"indirect"}
 {"text":"I have a call and the room is too noisy to hear them.","action":"pick","target_object":"headphones","target_location":"user","category":"indirect"}
@@ -419,7 +419,7 @@
 {"text":"I want the key lines in this textbook to jump out.","action":"pick","target_object":"highlighter","target_location":"user","category":"indirect"}
 {"text":"I keep losing the important clause in this contract, mark it in bright colour.","action":"pick","target_object":"highlighter","target_location":"user","category":"indirect"}
 {"text":"These study notes all look the same, I need to flag the good bits.","action":"pick","target_object":"highlighter","target_location":"user","category":"indirect"}
-{"text":"Revision time, make the definitions stand out.","action":"pick","target_object":"highlighter","target_location":"user","category":"indirect"}
+{"text":"I'm studying and want to mark the important definitions in bright ink.","action":"pick","target_object":"highlighter","target_location":"user","category":"indirect"}
 {"text":"I have to label these moving boxes in big letters.","action":"pick","target_object":"marker","target_location":"user","category":"indirect"}
 {"text":"The yard sale sign needs thick bold writing.","action":"pick","target_object":"marker","target_location":"user","category":"indirect"}
 {"text":"My name should go on this container so nobody takes it.","action":"pick","target_object":"marker","target_location":"user","category":"indirect"}
@@ -479,7 +479,7 @@
 {"text":"The teacher wants the essay attached at the corner.","action":"pick","target_object":"stapler","target_location":"user","category":"indirect"}
 {"text":"I want to keep these two pages together for now without making holes.","action":"pick","target_object":"paper_clip","target_location":"user","category":"indirect"}
 {"text":"The photo needs to stay attached to the form temporarily.","action":"pick","target_object":"paper_clip","target_location":"user","category":"indirect"}
-{"text":"I need to poke the tiny reset hole on this router.","action":"pick","target_object":"paper_clip","target_location":"user","category":"indirect"}
+{"text":"I need a small wire clip I can straighten for the router reset button.","action":"pick","target_object":"paper_clip","target_location":"user","category":"indirect"}
 {"text":"The SIM tray won't pop out without a thin bit of wire.","action":"pick","target_object":"paper_clip","target_location":"user","category":"indirect"}
 {"text":"This thick stack of paper is too fat for a staple.","action":"pick","target_object":"binder_clip","target_location":"user","category":"indirect"}
 {"text":"My manuscript keeps fanning out, hold it tight.","action":"pick","target_object":"binder_clip","target_location":"user","category":"indirect"}
@@ -646,7 +646,7 @@
 {"text":"The basket on my bike keeps rattling off the handlebars.","action":"pick","target_object":"zip_tie","target_location":"user","category":"indirect"}
 {"text":"I want these cords bundled for good.","action":"pick","target_object":"zip_tie","target_location":"user","category":"indirect"}
 {"text":"I'm about to sand this and bits fly everywhere.","action":"pick","target_object":"safety_glasses","target_location":"user","category":"indirect"}
-{"text":"Chips keep flinging toward my face when I trim the tile.","action":"pick","target_object":"safety_glasses","target_location":"user","category":"indirect"}
+{"text":"I need eye protection from flying chips when I trim tile.","action":"pick","target_object":"safety_glasses","target_location":"user","category":"indirect"}
 {"text":"I'm trimming wire and the ends ping off, protect my eyes.","action":"pick","target_object":"safety_glasses","target_location":"user","category":"indirect"}
 {"text":"I don't want sawdust in my eye while drilling.","action":"pick","target_object":"safety_glasses","target_location":"user","category":"indirect"}
 {"text":"All this sawdust is going up my nose.","action":"pick","target_object":"dust_mask","target_location":"user","category":"indirect"}
@@ -1147,7 +1147,7 @@
 {"text":"The peanut butter is new and the lid is winning.","action":"pick","target_object":"jar_gripper","target_location":"user","category":"distractor"}
 {"text":"The doorbell rang mid-chapter.","action":"pick","target_object":"bookmark","target_location":"user","category":"distractor"}
 {"text":"My phone's dead and she's about to dictate the directions.","action":"pick","target_object":"notepad","target_location":"user","category":"distractor"}
-{"text":"I've written Grandma a letter and it's just lying there naked.","action":"pick","target_object":"envelope","target_location":"user","category":"distractor"}
+{"text":"I've written Grandma a letter and need something to seal it in for the mail.","action":"pick","target_object":"envelope","target_location":"user","category":"distractor"}
 {"text":"The postcard is written and addressed, what's it missing to get delivered?","action":"pick","target_object":"stamp","target_location":"user","category":"distractor"}
 {"text":"The coat is warm but the wind gets in at the neckline.","action":"pick","target_object":"scarf","target_location":"user","category":"distractor"}
 {"text":"The sun lotion's on but my scalp is exposed.","action":"pick","target_object":"cap","target_location":"user","category":"distractor"}
@@ -1177,7 +1177,7 @@
 {"text":"Lunch got cancelled and I'm running on empty.","action":"pick","target_object":"snack_bar","target_location":"user","category":"indirect"}
 {"text":"I've got goosebumps all up my arms sitting here.","action":"pick","target_object":"blanket","target_location":"user","category":"indirect"}
 {"text":"I can't feel my toes anymore.","action":"pick","target_object":"socks","target_location":"user","category":"indirect"}
-{"text":"There's a weird noise in the crawl space and no light in there.","action":"pick","target_object":"flashlight","target_location":"user","category":"indirect"}
+{"text":"I can't see in the dark crawl space and need a portable beam of light.","action":"pick","target_object":"flashlight","target_location":"user","category":"indirect"}
 {"text":"I need to fill in this visitor's book.","action":"pick","target_object":"pen","target_location":"user","category":"indirect"}
 {"text":"This zip tie won't come off and I can't break it.","action":"pick","target_object":"scissors","target_location":"user","category":"indirect"}
 {"text":"The screen just dimmed to save power.","action":"pick","target_object":"phone_charger","target_location":"user","category":"indirect"}

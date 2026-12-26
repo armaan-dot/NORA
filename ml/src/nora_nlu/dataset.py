@@ -81,6 +81,16 @@ def load_meaning(part: str = "train") -> list[dict[str, Any]]:
     return out
 
 
+def validation_split(training: list[dict], candidates: list[dict]) -> list[dict]:
+    """Exclude repeats from both the action model and the separately fitted needs scorer."""
+    def forms(row: dict) -> set[str]:
+        return {row["instruction"], row.get("clean", row["instruction"])}
+
+    seen = Index([text for row in training for text in forms(row)] +
+                 [row["text"] for row in load_meaning()])
+    return [row for row in candidates if not any(seen.near(text) for text in forms(row))]
+
+
 class _Unique(Index):
     """overlap.py's index, grown one accepted sentence at a time."""
 

@@ -15,7 +15,9 @@ import sys
 # Ensure src is on sys.path
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-from nora_nlu.dataset import DEFAULT_SAMPLES, NEED_TERMS_FILE, generate_dataset, load_meaning  # noqa: E402
+from nora_nlu.dataset import (  # noqa: E402
+    DEFAULT_SAMPLES, NEED_TERMS_FILE, generate_dataset, load_meaning, validation_split,
+)
 from nora_nlu.model import NLUModel  # noqa: E402
 
 
@@ -86,7 +88,11 @@ def main() -> None:
 
     # 3. Validation evaluation
     print("\n3. Evaluating on fresh examples (same generator, another seed)...")
-    val_data = generate_dataset(num_samples=1500, seed=args.seed + 1000)
+    candidates = generate_dataset(num_samples=1500, seed=args.seed + 1000)
+    val_data = validation_split(dataset, candidates)
+    print(f"   Removed {len(candidates) - len(val_data)} training overlaps, kept {len(val_data)} examples")
+    if not val_data:
+        raise ValueError("No independent validation examples remain")
     correct_actions = sum(model.predict(s["instruction"])["action"] == s["intent"]["action"] for s in val_data)
     accuracy = correct_actions / len(val_data)
     print(f"   Validation Action Accuracy: {accuracy * 100:.2f}% ({correct_actions}/{len(val_data)})")

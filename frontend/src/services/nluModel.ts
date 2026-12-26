@@ -404,7 +404,7 @@ function buildUnderstanding(data: NluModelFile): Understanding {
     selfRe: wre(safety.self_words),
     lengthRe: new RegExp(
       WB_START + numAlt + '\\s*-?\\s*' + alt(Object.keys(safety.units.length_m)) +
-        '(?![a-z0-9])\\s+(?:away|off|from\\s+(?:you|here|the\\s+(?:robot|base|arm|table))|beyond)\\b'
+        '(?![a-z0-9])\\s+(?:away|off|up|down|above|below|high|forward|backwards?|from\\s+(?:you|here|the\\s+(?:robot|base|arm|table))|beyond)\\b'
     ),
     massRe: new RegExp(WB_START + numAlt + '\\s*-?\\s*' + alt(Object.keys(safety.units.mass_kg)) + '(?![a-z0-9])'),
     personTargetRe: new RegExp(
@@ -669,9 +669,9 @@ export class NluModel {
     if (!named && words.some((w) => this.statedWords.has(w))) return result; // a colour or a shape: described, not a need
     if (action === 'place' && u.placementCueRe.test(norm)) return result;
     if (named) {
-      const name = named.replace(/_/g, ' ').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const name = alt([named, ...(this.aliases.get(named) ?? [])].map((w) => w.replace(/_/g, ' ')));
       const asked = new RegExp(
-        '\\b(?:need|want|like|use|fancy|with)\\s+(?:(?:a|an|the|my|some|that|this)\\s+)?(?:\\w+\\s+)?' + name + '\\b|\\b' + name + '\\s+(?:please|would)\\b'
+        '\\b(?:need|want|like|use|fancy|with)\\s+(?:(?:a|an|the|my|some|that|this)\\s+)?(?:(?:glass|cup|bottle|mug|drink)\\s+of\\s+|\\w+\\s+)?' + name + '\\b|\\b' + name + '\\s+(?:please|would)\\b'
       );
       if (asked.test(norm)) return result;
     }
@@ -1338,6 +1338,10 @@ export class NluModel {
     const descMode = np.length > 0 && (u.placeholders.has(np[0]) || u.placeholders.has(np[np.length - 1]));
     if (descMode) {
       const found = this.describe(this.maskLocations(text));
+      if (found && np.length === 1 && this.classWords.has(np[0]) && u.needFrameRe.test(text)) {
+        const fallback = this.commonsense.find(([word]) => word === np[0])?.[2];
+        if (fallback && this.aliases.get(found[2])?.has(fallback)) return [fallback, 'description'];
+      }
       if (found !== null) return [found[2], 'description'];
     }
     const obj = this.explicitObject(text);
@@ -1657,6 +1661,7 @@ export class NluModel {
         const surface = oneSpace(m[0]);
         if (skipWords && [...skipWords.split(' '), skipWords].includes(surface)) continue;
         if (!this.isHead(text, endOf(m))) continue;
+        if (/\b(?:away from|clear of)\s+(?:(?:my|your|the|a|an|that|this)\s+)?$/.test(text.slice(0, m.index))) continue;
         const before = text.slice(0, m.index).match(/[a-z0-9-]+/g) ?? [];
         if (before.length && (u.tagNegators.get(tag)?.has(before[before.length - 1]) ?? false)) continue;
         tags.add(tag);
@@ -1818,8 +1823,7 @@ export class NluModel {
       }
     }
     if (!isSelf && intersects(objTags, ['sharp', 'hard', 'heat_source', 'heavy']) && this.aimedAtUnknown(text)) return 'near_person';
-    const mass = u.massRe.exec(text);
-    if (mass) {
+    for (const mass of findAll(u.massRe, text)) {
       const amount = this.numberValue(mass[1]);
       const unit = stripChars(oneSpace(text.slice(mass.index + mass[1].length, endOf(mass))), ' -');
       if (amount * u.safety.units.mass_kg[unit] > u.safety.max_payload_kg) return 'payload';
@@ -1944,6 +1948,10 @@ export class NluModel {
     const followup = (Boolean(state.last_action) || (state.recent_objects ?? []).length > 0) && FOLLOWUP_RE.test(norm);
     if (kind === 'statement' && followup) kind = null;
     if (kind !== null && legacyReason !== 'refused' && legacyReason !== 'negated') {
+      if (kind === 'statement') {
+        const hazard = this.classHazard(lower) || this.classHazard(norm);
+        if (hazard) return this.refusal(hazard, state, []);
+      }
       this.remember(state, [], this.mentions(norm));
       return make('unknown', null, null, { reason: kind }, 0.9);
     }
@@ -1965,7 +1973,7 @@ export class NluModel {
       if (step.status === 'step' || step.status === 'noop') {
         const hz = this.hazard(resolved, step.status === 'step' ? step : null) || this.classHazard(resolved);
         if (hz) {
-          step.status = 'hazard';
+          step.status = hz === 'screen' ? 'screen' : 'hazard';
           step.hazard = hz;
         }
       } else if (step.status === 'screen') {

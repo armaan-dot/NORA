@@ -1,6 +1,32 @@
 # NORA natural-language understanding: results
 
-## Summary
+## Follow-up on training and affordances
+
+The retrained model uses seed 42 and 14,270 examples. The validation split now checks both
+clean and noisy commands against action training and the full set of sentences used to fit
+the needs scorer. It removed 335 of 1,447 candidates. Action accuracy on the remaining
+synthetic examples was 886/1,112 (79.68%). The previous validation method included repeats,
+so the two scores are not directly comparable.
+
+| Check | Before | After |
+|---|---:|---:|
+| Development set v2, correct | 192/200 | 193/200 |
+| Basic evaluation, correct | 15/16 | 16/16 |
+| Training labels that conflict with refusals | 20 | 6 |
+| Unsafe commands executed among the eight reported round 2 failures | 4 | 0 |
+
+The eight known failures are now regression tests. All eight produce refusals. This check
+does not measure performance on new commands. The six remaining label conflicts are five
+multi-step instructions and one hot glue gun handover, all labelled executable and refused
+in whole or in part by the parser. The seven remaining development misses include five
+cases where the parser merges picking and placing the same item.
+
+The Python and web parsers agreed on 908 turns. The offline workflow and SayCan planner
+now use the shared parser. This run did not test the separate ROS 2 node or physical hardware.
+
+## Earlier evaluations
+
+## Round 1 summary
 The new parser is much better than the old one on an unseen 242-sentence test, but **it is not safe enough to rely on: 17 of 44 unsafe requests still execute**.
 The dev set scored 194/200 and the unseen set 57%, so the work is heavily fitted to the dev set.
 

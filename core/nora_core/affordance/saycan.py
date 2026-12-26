@@ -20,6 +20,7 @@ from typing import Any
 
 from nora_core.affordance.environment import WorldState
 from nora_core.affordance.fusion import WeightedProductFusion
+from nora_core.affordance.parser import load_parser
 
 
 # ── Official SayCan Few-Shot Prompt Exemplars ────────────────────────────────
@@ -272,7 +273,7 @@ class SayCanScorer:
 
         # 2. Check direct object mention in query
         obj = (option.target_object or "").replace("_", " ")
-        obj_mentioned = bool(obj and re.search(rf"\b{obj}\b", lower))
+        obj_mentioned = bool(obj and re.search(rf"\b{re.escape(obj)}\b", lower))
 
         # 3. Check action match
         action_prob = 0.15
@@ -338,20 +339,8 @@ class SayCanScorer:
             # Grounding check: target object MUST physically exist in world_state.objects!
             # If the object is not detected/present on the tabletop, affordance is strictly 0.0.
             target_key = target if target in world_state.objects else target.lower().replace(" ", "_")
-            if target_key not in world_state.objects:
-                # Check if any detected object matches target
-                matched_obj = None
-                for name, o in world_state.objects.items():
-                    if name.lower() == target.lower() or target.lower() in name.lower() or name.lower() in target.lower():
-                        matched_obj = o
-                        break
-                if matched_obj is None:
-                    return 0.0
-                obj = matched_obj
-            else:
-                obj = world_state.objects[target_key]
-
-            if not obj.is_visible or obj.is_grasped:
+            obj = world_state.objects.get(target_key)
+            if obj is None or not obj.available_for_pick:
                 return 0.0
             if not robot.is_reachable(*obj.position):
                 return 0.0
@@ -361,15 +350,12 @@ class SayCanScorer:
 
         if option.action_type == "place":
             # Feasibility: Robot MUST be holding the target object (or any object)
-            if robot.held_object is None:
+            if not robot.holds(option.target_object):
                 return 0.0
 
             # Destination location reachability
-            loc_name = option.target_location or "table"
-            loc = world_state.get_or_create_location(loc_name)
-            if not loc.reachable:
-                return 0.0
-            return 1.0
+            loc = world_state.placement_location(option.target_location)
+            return float(loc.in_reach(robot))
 
         if option.action_type == "open_gripper":
             return 1.0 if robot.gripper_state != "open" else 0.3
@@ -422,6 +408,7 @@ class SayCanPlanner:
         self.max_steps = max_steps
         self.score_threshold = score_threshold
         self.scorer = SayCanScorer()
+        self._parser = load_parser()
 
     def generate_option_space(
         self, world_state: WorldState, destination: str | None = None
@@ -463,6 +450,26 @@ class SayCanPlanner:
     ) -> SayCanPlan:
         """Run the multi-step SayCan sequential planning loop."""
         state = copy.deepcopy(initial_world_state if initial_world_state is not None else WorldState.default())
+        # This scorer reads the original query, including any refused clauses.
+        parsed = self._parser.parse(query) if self._parser else None
+        if (not parsed or parsed["action"] in {"unknown", "explicit_blocked"}
+                or "refused_step" in parsed["parameters"]):
+            return SayCanPlan(query=query, final_world_state=state)
+
+        # Score only actions that survived negation and corrections. A placement can
+        # require a pick first, and bringing something to the user requires a placement.
+        steps = parsed["parameters"].get("steps") or [parsed]
+        allowed = {step["action"] for step in steps} | {"done"}
+        if any(step.get("target_location") == "user" for step in steps):
+            allowed.add("place")
+        if "place" in allowed:
+            allowed.add("pick")
+        # Only constrain explicit names. An indirect need may have several solutions.
+        named = {
+            target for step in steps
+            if (target := step.get("target_object"))
+            and re.search(rf"\b{re.escape(target.replace('_', ' '))}\b", query.lower())
+        }
         plan_steps: list[SayCanStepResult] = []
         action_history: list[str] = []
         destination = requested_location(query, state.locations)
@@ -472,15 +479,28 @@ class SayCanPlanner:
             scored_candidates: list[SayCanStepResult] = []
 
             for opt in options:
+                if opt.action_type not in allowed:
+                    continue
+                if named and opt.action_type in {"pick", "place"} and opt.target_object not in named:
+                    continue
                 step_res = self.scorer.evaluate_option(query, opt, state, action_history)
-                scored_candidates.append(step_res)
+                if step_res.language_prob > _NOT_REQUESTED and step_res.feasible:
+                    scored_candidates.append(step_res)
 
             # Rank by combined score descending
+            if not scored_candidates:
+                break
             scored_candidates.sort(key=lambda s: s.combined_score, reverse=True)
             best_candidate = scored_candidates[0]
 
             # Stop if best candidate score is below threshold or no feasible candidate
-            if best_candidate.combined_score < self.score_threshold or not best_candidate.feasible:
+            if best_candidate.combined_score < self.score_threshold:
+                break
+
+            # A pick must not be reported as a completed delivery to an unreachable destination.
+            if (best_candidate.option.action_type == "pick"
+                    and "place" in allowed
+                    and not state.placement_location(destination).in_reach(state.robot)):
                 break
 
             plan_steps.append(best_candidate)
@@ -521,11 +541,12 @@ class SayCanPlanner:
             robot.gripper_state = "open"
             robot.held_object = None
             if held and held in state.objects and option.target_location:
-                loc = state.locations.get(option.target_location)
-                if loc:
-                    state.objects[held].is_grasped = False
-                    state.objects[held].position = loc.position
+                loc = state.get_or_create_location(option.target_location)
+                state.objects[held].is_grasped = False
+                state.objects[held].position = loc.position
         elif option.action_type == "open_gripper":
+            if robot.held_object in state.objects:
+                state.objects[robot.held_object].is_grasped = False
             robot.gripper_state = "open"
             robot.held_object = None
         elif option.action_type == "close_gripper":

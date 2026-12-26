@@ -24,6 +24,7 @@ from typing import Any
 
 from nora_core.affordance.environment import WorldState
 from nora_core.affordance.metrics import AffordanceMetricsLogger
+from nora_core.affordance.parser import load_parser
 from nora_core.affordance.scoring import AffordanceScore, AffordanceScorer
 from nora_core.intent import Intent
 from nora_core.planner import Planner, SkillPlan
@@ -105,7 +106,7 @@ class AffordanceWorkflow:
     ----------
     nlu_model_path:
         Optional path to ``nora_nlu_model.json``. If omitted, attempts to locate
-        the model at ``ml/models/nora_nlu_model.json`` or falls back to heuristic parsing.
+        the model at ``ml/models/nora_nlu_model.json`` using the shared NLU.
     world_state:
         Optional initial WorldState. Defaults to :meth:`WorldState.default()`.
     top_k:
@@ -130,32 +131,8 @@ class AffordanceWorkflow:
         self.metrics_logger = metrics_logger or AffordanceMetricsLogger()
 
         # Load local ML parser
-        self._parser = self._init_parser(nlu_model_path)
+        self._parser = load_parser(nlu_model_path)
         self._planner = Planner(top_k=top_k)
-
-    def _init_parser(self, path: str | Path | None) -> Any:
-        """Initialize local parser with graceful resolution."""
-        # Check standard model locations if no path specified
-        if path is None:
-            candidates = [
-                Path("ml/models/nora_nlu_model.json"),
-                Path(__file__).resolve().parents[3] / "ml" / "models" / "nora_nlu_model.json",
-            ]
-            for c in candidates:
-                if c.exists():
-                    path = c
-                    break
-
-        try:
-            from ros2_ws.src.nora_nlu_node.nora_nlu_node.local_parser import LocalMLParser
-            return LocalMLParser(model_path=str(path) if path else "")
-        except ImportError:
-            # Fallback to direct inference import from ml
-            try:
-                from nora_nlu.inference import NLUParser
-                return NLUParser(model_path=path)
-            except ImportError:
-                return None
 
     def parse_intent(self, utterance: str) -> Intent:
         """Parse natural language command into validated Intent."""
@@ -167,24 +144,11 @@ class AffordanceWorkflow:
                 raw_dict = {**raw_dict, "action": "unknown", "parameters": parameters}
             return Intent.from_dict(raw_dict)
 
-        # Basic fallback parser if no ML parser is loaded
-        action = "unknown"
-        lower = utterance.lower()
-        if "pick" in lower or "grab" in lower or "thirsty" in lower:
-            action = "pick"
-        elif "place" in lower or "put" in lower:
-            action = "place"
-        elif "open" in lower:
-            action = "open_gripper"
-        elif "close" in lower:
-            action = "close_gripper"
-        elif "home" in lower:
-            action = "go_home"
-
         return Intent.from_dict({
             "raw_text": utterance,
-            "action": action,
-            "confidence": 0.85,
+            "action": "unknown",
+            "parameters": {"error": "Shared NLU unavailable. Add ml/src to PYTHONPATH."},
+            "confidence": 0.0,
         })
 
     def run(
@@ -240,22 +204,22 @@ class AffordanceWorkflow:
         asked = next((s for s in scores if s.skill_name == action), None)
         refusal = ""
         if asked is None:
-            reason = intent.parameters.get("error") or (
+            reason = intent.parameters.get("error") or intent.parameters.get("message") or (
                 f"no skill matches the request (parsed as '{action}')."
             )
             refusal = f"Nothing executed: {reason}"
-        elif asked.combined_score < self.score_threshold:
+        elif action == "pick" and not intent.target_object:
+            refusal = "Nothing executed: the request does not name an object to pick."
+        elif asked.combined_score <= 0 or asked.combined_score < self.score_threshold:
             refusal = (
                 f"No viable skill passed affordance threshold ({self.score_threshold}). "
                 f"Requested skill was '{action}' with score {asked.combined_score:.3f}."
             )
-        elif action == "pick" and not intent.target_object:
-            refusal = "Nothing executed: the request does not name an object to pick."
 
         viable_plans: list[SkillPlan] = []
         if not refusal:
             others = [
-                p for p in all_plans if p.score >= self.score_threshold and p.skill_name != action
+                p for p in all_plans if p.score > 0 and p.score >= self.score_threshold and p.skill_name != action
             ]
             viable_plans = (self._planner.rank_skills(intent, [asked]) + others)[: self.top_k]
 
@@ -306,8 +270,10 @@ class AffordanceWorkflow:
         robot = world.robot
 
         if skill_name == "pick":
-            target = intent.target_object or "object"
-            obj = world.get_or_create_object(target)
+            target = intent.target_object
+            obj = world.objects.get(target) if target else None
+            if obj is None or not obj.available_for_pick:
+                return False, f"Execution failed: object '{target}' unavailable for pickup."
             if not robot.is_reachable(*obj.position):
                 return False, f"Execution failed: object '{target}' unreachable at {obj.position}."
             if robot.held_object is not None:
@@ -320,16 +286,17 @@ class AffordanceWorkflow:
             return True, f"Successfully executed 'pick': now holding '{target}'."
 
         elif skill_name == "place":
-            if robot.held_object is None:
-                return False, "Execution failed: gripper is not holding any object."
+            if not robot.holds(intent.target_object):
+                return False, "Execution failed: gripper is not holding the requested object."
 
             held = robot.held_object
             destination = intent.target_location or "table"
-            loc = world.get_or_create_location(destination)
-            if not loc.reachable:
+            loc = world.placement_location(destination)
+            if not loc.in_reach(robot):
                 return False, f"Execution failed: target location '{destination}' is unreachable."
 
             # Transition state
+            world.locations[destination] = loc
             robot.gripper_state = "open"
             robot.held_object = None
             if held in world.objects:
